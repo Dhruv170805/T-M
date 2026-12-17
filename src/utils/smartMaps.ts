@@ -1,21 +1,31 @@
 /**
  * Smart Map Launcher: opens Apple Maps on Apple devices (iPhone / iPad / Mac)
- * and Google Maps elsewhere, using a compact label ("Open with Map") that never wraps awkwardly.
+ * and Google Maps elsewhere, using exact venue and residence links.
  */
+
+export type MapLocationKey = 'day1' | 'day2' | 'residence';
 
 export interface SmartMapLinks {
   googleUrl: string;
   appleUrl: string;
+  title: string;
 }
 
-export const VENUE_MAP_LINKS: Record<'day1' | 'day2', SmartMapLinks> = {
+export const VENUE_MAP_LINKS: Record<MapLocationKey, SmartMapLinks> = {
   day1: {
     googleUrl: 'https://maps.app.goo.gl/tEiiVKHUGUMnJ3oB7',
     appleUrl: 'https://maps.apple.com/?q=Matrushree+Sanskrutik+Kendra+Sarsa+Umreth+Road+Ode+Gujarat',
+    title: 'Matrushree Sanskrutik Kendra, Ode',
   },
   day2: {
     googleUrl: 'https://maps.app.goo.gl/upXpwjCNZtTwhwiV9',
     appleUrl: 'https://maps.apple.com/?q=Umang+Party+Plot+Chikhodra+Chokdi+Anand+Gujarat',
+    title: 'Umang Party Plot, Anand',
+  },
+  residence: {
+    googleUrl: 'https://maps.app.goo.gl/Y262JwQ8y6KVUP7g8',
+    appleUrl: 'https://maps.apple/p/T.KVGRZZDd51q-',
+    title: '3254, Budheshwar Society, Ode',
   },
 };
 
@@ -29,35 +39,33 @@ export function isAppleDevice(): boolean {
   return isIOS || isMac;
 }
 
-export function getPreferredMapUrl(venue: 'day1' | 'day2'): string {
-  const pair = VENUE_MAP_LINKS[venue];
+export function getPreferredMapUrl(key: MapLocationKey): string {
+  const pair = VENUE_MAP_LINKS[key];
   return isAppleDevice() ? pair.appleUrl : pair.googleUrl;
 }
 
 export function initSmartMapButtons(): void {
-  const buttons = document.querySelectorAll<HTMLAnchorElement>('[data-smart-map]');
+  const elements = document.querySelectorAll<HTMLAnchorElement>('[data-smart-map]');
   const preferApple = isAppleDevice();
 
-  buttons.forEach((btn) => {
-    const venue = btn.dataset.smartMap as 'day1' | 'day2' | undefined;
-    if (!venue || !(venue in VENUE_MAP_LINKS)) return;
+  elements.forEach((el) => {
+    const key = el.dataset.smartMap as MapLocationKey | undefined;
+    if (!key || !(key in VENUE_MAP_LINKS)) return;
 
-    const targetUrl = getPreferredMapUrl(venue);
-    btn.href = targetUrl;
-    btn.title = preferApple ? 'Open in Apple Maps' : 'Open in Google Maps';
-    btn.setAttribute(
-      'aria-label',
-      preferApple ? 'Open location in Apple Maps' : 'Open location in Google Maps'
-    );
+    const info = VENUE_MAP_LINKS[key];
+    const targetUrl = getPreferredMapUrl(key);
+    el.href = targetUrl;
+    el.title = `${info.title} (${preferApple ? 'Apple Maps' : 'Google Maps'})`;
+    el.setAttribute('aria-label', `Open ${info.title} in ${preferApple ? 'Apple Maps' : 'Google Maps'}`);
 
-    const labelEl = btn.querySelector<HTMLElement>('[data-map-label]');
+    const labelEl = el.querySelector<HTMLElement>('[data-map-label]');
     if (labelEl) {
       labelEl.textContent = 'Open with Map';
     }
 
-    btn.addEventListener('click', (event) => {
-      const resolvedUrl = getPreferredMapUrl(venue);
-      btn.href = resolvedUrl;
+    el.addEventListener('click', (event) => {
+      const resolvedUrl = getPreferredMapUrl(key);
+      el.href = resolvedUrl;
       if (isAppleDevice()) {
         event.preventDefault();
         window.open(resolvedUrl, '_blank', 'noopener,noreferrer');

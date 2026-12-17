@@ -5,6 +5,70 @@
  */
 
 export const INDIAN_SVG_COLLECTION = {
+  /** Ornate Royal Brass Hanging Lantern with Filigree & Live Flame */
+  lantern: `<svg viewBox="0 0 48 68" fill="none" xmlns="http://www.w3.org/2000/svg" class="live-fire-svg">
+    <defs>
+      <radialGradient id="lanternHalo" cx="50%" cy="54%" r="48%">
+        <stop offset="0%" stop-color="#ffd54f" stop-opacity="0.82"/>
+        <stop offset="60%" stop-color="#ff9800" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#ff6b00" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="lanternGold" x1="8" y1="6" x2="40" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#faebb2"/>
+        <stop offset="35%" stop-color="#d4a43e"/>
+        <stop offset="72%" stop-color="#8f5f14"/>
+        <stop offset="100%" stop-color="#593707"/>
+      </linearGradient>
+      <linearGradient id="lanternMaroon" x1="12" y1="12" x2="36" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#a62121"/>
+        <stop offset="60%" stop-color="#7a1919"/>
+        <stop offset="100%" stop-color="#4d0d0d"/>
+      </linearGradient>
+      <linearGradient id="lanternGlass" x1="24" y1="22" x2="24" y2="48" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#fffdf2"/>
+        <stop offset="60%" stop-color="#fff3c4"/>
+        <stop offset="100%" stop-color="#ffe082"/>
+      </linearGradient>
+      <linearGradient id="lanternFlame" x1="24" y1="25" x2="24" y2="45" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="35%" stop-color="#ffe082"/>
+        <stop offset="75%" stop-color="#ff8f00"/>
+        <stop offset="100%" stop-color="#d84315"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Suspension Ring & Chain -->
+    <circle cx="24" cy="5.5" r="2.6" fill="none" stroke="url(#lanternGold)" stroke-width="1.6"/>
+    <line x1="24" y1="8.1" x2="24" y2="14" stroke="url(#lanternGold)" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Ornate Mughal Dome Cap -->
+    <path d="M12 20 C14 14.5 19 12.5 24 11 C29 12.5 34 14.5 36 20 Z" fill="url(#lanternMaroon)" stroke="url(#lanternGold)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M15.5 18.5 Q24 14 32.5 18.5" stroke="#faebb2" stroke-width="0.9" stroke-dasharray="1.8 2.2" opacity="0.85"/>
+    <circle cx="24" cy="10.2" r="1.6" fill="#f4b41a"/>
+
+    <!-- Warm Ambient Glow -->
+    <circle cx="24" cy="35" r="16" fill="url(#lanternHalo)" class="live-fire-glow"/>
+
+    <!-- Lantern Body Frame & Glass Window -->
+    <path d="M14 20 H34 L31.5 49.5 H16.5 L14 20 Z" fill="url(#lanternGlass)" stroke="url(#lanternGold)" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="14.6" y1="20.5" x2="17" y2="49" stroke="url(#lanternGold)" stroke-width="1.8"/>
+    <line x1="33.4" y1="20.5" x2="31" y2="49" stroke="url(#lanternGold)" stroke-width="1.8"/>
+    <line x1="24" y1="20.5" x2="24" y2="25" stroke="#c89b3c" stroke-width="1" opacity="0.6"/>
+
+    <!-- Live Flickering Flame Inside Lantern -->
+    <g class="live-flame-outer" style="transform-origin: 24px 44px;">
+      <path d="M24 25.5 C27.2 30.5 29.5 35.5 28.5 41 C27.8 44 26 45 24 45 C22 45 20.2 44 19.5 41 C18.5 35.5 20.8 30.5 24 25.5 Z" fill="url(#lanternFlame)"/>
+    </g>
+    <g class="live-flame-inner" style="transform-origin: 24px 44px;">
+      <ellipse cx="24" cy="39.5" rx="2.6" ry="4.5" fill="#fffde7" class="live-flame-core"/>
+    </g>
+
+    <!-- Ornate Base & Finial Drop -->
+    <path d="M15.5 49.5 H32.5 L24 57.5 L15.5 49.5 Z" fill="url(#lanternMaroon)" stroke="url(#lanternGold)" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M24 57.5 V62.5" stroke="url(#lanternGold)" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="24" cy="63.8" r="1.8" fill="#f4b41a"/>
+  </svg>`,
+
   /** Ornate Brass Diya with Live Flickering Flame (Ganesh Sthapana) */
   diya: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="live-fire-svg">
     <defs>
