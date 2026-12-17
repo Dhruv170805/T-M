@@ -1,6 +1,6 @@
 /**
  * Smart Map Launcher: opens Apple Maps on Apple devices (iPhone / iPad / Mac)
- * and Google Maps elsewhere, using the exact provided venue URLs.
+ * and Google Maps elsewhere, using a compact label ("Open with Map") that never wraps awkwardly.
  */
 
 export interface SmartMapLinks {
@@ -44,10 +44,15 @@ export function initSmartMapButtons(): void {
 
     const targetUrl = getPreferredMapUrl(venue);
     btn.href = targetUrl;
+    btn.title = preferApple ? 'Open in Apple Maps' : 'Open in Google Maps';
+    btn.setAttribute(
+      'aria-label',
+      preferApple ? 'Open location in Apple Maps' : 'Open location in Google Maps'
+    );
 
     const labelEl = btn.querySelector<HTMLElement>('[data-map-label]');
     if (labelEl) {
-      labelEl.textContent = preferApple ? 'Open in Apple Maps' : 'Open in Google Maps';
+      labelEl.textContent = 'Open with Map';
     }
 
     btn.addEventListener('click', (event) => {
