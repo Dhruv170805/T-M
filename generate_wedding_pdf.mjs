@@ -13,7 +13,7 @@ import fs from 'node:fs';
 
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 const ICONS_DIR = path.join(PUBLIC_DIR, 'icons');
-const OUTPUT_PDF = path.resolve(process.cwd(), 'Tejas_Mouli_Single_Scroll_Invitation.pdf');
+const OUTPUT_PDF = path.resolve(process.cwd(), 'Tejas & Mouli Wedding Invitation.pdf');
 
 const MAP_DAY1 = 'https://maps.app.goo.gl/tEiiVKHUGUMnJ3oB7';
 const MAP_DAY2 = 'https://maps.app.goo.gl/upXpwjCNZtTwhwiV9';
