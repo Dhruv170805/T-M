@@ -13,7 +13,7 @@ const WEDDING_EVENTS: Record<WeddingDay, CalendarEvent> = {
     title: 'Tejas & Mouli - Pre-Wedding Ceremonies',
     start: '20270201T093000Z',
     end: '20270201T153000Z',
-    loc: 'Matrushree Sanskrutik Kendra, Sarsaa-Umreth Road, Ode, Gujarat',
+    loc: 'Matrushree Sanskrutik Kendra, Sarsa-Umreth Road, Ode, Gujarat',
     desc: 'Ganesh Sthapana, Mandap Muhurat, Matli Vadhavna, Pithi (Haldi), Grahashanti & Bhojan Samarambh.',
   },
   day2: {

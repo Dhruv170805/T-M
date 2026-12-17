@@ -104,7 +104,7 @@ export function mountIndianSvgsLazy(
     artImg.onload = () => {
       slot.replaceChildren(artImg);
     };
-    artImg.src = `icons/${key}.png`;
+    artImg.src = `./icons/${key}.png`;
   };
 
   if (!('IntersectionObserver' in window)) {

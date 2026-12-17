@@ -27,7 +27,7 @@ export function initRoyalAudio(toggleBtnId = 'toggle-audio'): RoyalAudioControll
 
   const getAudioElement = (): HTMLAudioElement => {
     if (!audioEl) {
-      audioEl = new Audio('royal-wedding-chime.wav');
+      audioEl = new Audio('./royal-wedding-chime.wav');
       audioEl.loop = true;
       audioEl.volume = 0.55;
       audioEl.preload = 'auto';

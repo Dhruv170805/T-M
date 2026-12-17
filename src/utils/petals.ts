@@ -43,10 +43,6 @@ function createOffscreen(size: number): [HTMLCanvasElement, CanvasRenderingConte
   return [c, ctx];
 }
 
-/**
- * Draws a realistic cupped rose petal with velvety radial gradient,
- * curled tip notch, and delicate botanical veins.
- */
 function buildRosePetalSprite(
   baseDark: string,
   midTone: string,
@@ -100,9 +96,6 @@ function buildRosePetalSprite(
   return c;
 }
 
-/**
- * Draws a slender, slightly ruffled marigold / jasmine loose petal.
- */
 function buildSlenderPetalSprite(
   baseDark: string,
   midTone: string,
@@ -135,7 +128,6 @@ function buildSlenderPetalSprite(
   ctx.lineWidth = 1;
   ctx.stroke();
 
-  // Subtle center crease
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
   ctx.lineWidth = 0.8;
   ctx.beginPath();
@@ -147,10 +139,6 @@ function buildSlenderPetalSprite(
   return c;
 }
 
-/**
- * Initializes the DPR-aware falling loose petals canvas animation (petals only, no whole flowers).
- * Uses pre-rendered offscreen sprites + 3D tumbling flutter physics for silky 60fps performance.
- */
 export function initPetals(canvasId: string, toggleBtnId: string): { spawnBurst: () => void } {
   const canvas = document.getElementById(canvasId) as HTMLCanvasElement | null;
   const toggleBtn = document.getElementById(toggleBtnId);
@@ -169,6 +157,7 @@ export function initPetals(canvasId: string, toggleBtnId: string): { spawnBurst:
   let width = window.innerWidth;
   let height = window.innerHeight;
   let rafId = 0;
+  let lastFrameTime = 0;
   let petals: FallingPetal[] = [];
 
   const sprites: Record<PetalKind, HTMLCanvasElement> = {
@@ -218,9 +207,6 @@ export function initPetals(canvasId: string, toggleBtnId: string): { spawnBurst:
     petals.push(createPetal(false));
   }
 
-  /**
-   * Celebratory loose-petal shower triggered when opening the royal scroll or tapping peacocks.
-   */
   const spawnBurst = (): void => {
     if (!petalsActive) return;
     for (let i = 0; i < 20; i++) {
@@ -236,18 +222,23 @@ export function initPetals(canvasId: string, toggleBtnId: string): { spawnBurst:
     }, 5200);
   };
 
-  const animate = (): void => {
+  const animate = (timestamp = 0): void => {
     if (document.hidden) return;
+    if (lastFrameTime === 0) lastFrameTime = timestamp;
+    const dtSec = Math.min(0.05, Math.max(0, (timestamp - lastFrameTime) / 1000));
+    lastFrameTime = timestamp;
+    const stepScale = dtSec > 0 ? dtSec * 60 : 1;
+
     ctx.clearRect(0, 0, width, height);
 
     if (petalsActive) {
       for (let idx = 0; idx < petals.length; idx++) {
         const p = petals[idx];
-        p.y += p.speedY;
-        p.phase += 0.016;
-        p.x += p.speedX + Math.sin(p.phase) * p.swayAmp;
-        p.angle += p.spin;
-        p.tilt += p.tiltSpeed;
+        p.y += p.speedY * stepScale;
+        p.phase += 0.016 * stepScale;
+        p.x += (p.speedX + Math.sin(p.phase) * p.swayAmp) * stepScale;
+        p.angle += p.spin * stepScale;
+        p.tilt += p.tiltSpeed * stepScale;
 
         const sprite = sprites[p.kind];
         const half = p.size / 2;
@@ -258,9 +249,6 @@ export function initPetals(canvasId: string, toggleBtnId: string): { spawnBurst:
         ctx.rotate(p.angle);
         ctx.scale(1, flutterY);
         ctx.globalAlpha = p.opacity;
-        ctx.shadowColor = 'rgba(82, 15, 15, 0.14)';
-        ctx.shadowBlur = 4;
-        ctx.shadowOffsetY = 2;
         ctx.drawImage(sprite, -half, -half, p.size, p.size);
         ctx.restore();
 
@@ -276,7 +264,10 @@ export function initPetals(canvasId: string, toggleBtnId: string): { spawnBurst:
   const onVisibilityChange = (): void => {
     if (document.hidden) {
       window.cancelAnimationFrame(rafId);
-    } else {
+      rafId = 0;
+      lastFrameTime = 0;
+    } else if (!rafId) {
+      lastFrameTime = 0;
       rafId = window.requestAnimationFrame(animate);
     }
   };

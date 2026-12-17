@@ -635,3 +635,18 @@ body {
   color: #fdfaf3;
   border-color: #c89b3c;
 }
+
+/* High-Refresh GPU Compositing & Smooth Scroll Tuning */
+.scroll-rod,
+.scroll-unroll-panel,
+.royal-open-btn,
+.bell-sway,
+.bell-sway-delay {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.invite-card {
+  transform: translateZ(0);
+}

@@ -11,7 +11,7 @@ export interface SmartMapLinks {
 export const VENUE_MAP_LINKS: Record<'day1' | 'day2', SmartMapLinks> = {
   day1: {
     googleUrl: 'https://maps.app.goo.gl/tEiiVKHUGUMnJ3oB7',
-    appleUrl: 'https://maps.apple.com/?q=Matrushree+Sanskrutik+Kendra+Sarsaa+Umreth+Road+Ode+Gujarat',
+    appleUrl: 'https://maps.apple.com/?q=Matrushree+Sanskrutik+Kendra+Sarsa+Umreth+Road+Ode+Gujarat',
   },
   day2: {
     googleUrl: 'https://maps.app.goo.gl/upXpwjCNZtTwhwiV9',
