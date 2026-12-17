@@ -352,11 +352,18 @@ body {
   gap: 10px;
 }
 
+@media (min-width: 640px) {
+  .gold-divider::before,
+  .gold-divider::after {
+    width: 56px;
+  }
+}
+
 .gold-divider::before,
 .gold-divider::after {
   content: '';
   height: 1.5px;
-  width: 56px;
+  width: 36px;
   background: linear-gradient(90deg, transparent, #c89b3c, transparent);
 }
 
@@ -558,12 +565,12 @@ body {
 
 @keyframes peacockDanceLeft {
   0%, 100% { transform: scaleX(-1) translateY(0px) rotate(0deg); }
-  50% { transform: scaleX(-1) translateY(-5px) rotate(-2.2deg); }
+  50% { transform: scaleX(-1) translateY(-4px) rotate(-2deg); }
 }
 
 @keyframes peacockDanceRight {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-5px) rotate(2.2deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
 }
 
 @keyframes peacockFlourishLeft {
