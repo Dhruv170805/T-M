@@ -120,9 +120,9 @@ export function initTypewriterText(): void {
 
   void runHeroQueue();
 
-  // Trigger unrolled sections sequentially as they scroll into view
+  // Trigger unrolled sections sequentially per card/section as they scroll into view
   if ('IntersectionObserver' in window && scrollTargets.length > 0) {
-    let scrollQueue: Promise<void> = Promise.resolve();
+    const cardQueues = new Map<Element | null, Promise<void>>();
     const observer = new IntersectionObserver(
       (entries, obs) => {
         const visible = entries
@@ -131,11 +131,16 @@ export function initTypewriterText(): void {
 
         for (const el of visible) {
           obs.unobserve(el);
-          const speed = Number(el.dataset.typewriterSpeed || '14');
-          scrollQueue = scrollQueue.then(() => runTypewriter(el, speed));
+          const groupKey = el.closest('section, article, footer');
+          const prev = cardQueues.get(groupKey) ?? Promise.resolve();
+          const speed = Number(el.dataset.typewriterSpeed || '12');
+          cardQueues.set(
+            groupKey,
+            prev.then(() => runTypewriter(el, speed))
+          );
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.12 }
     );
 
     for (const el of scrollTargets) {
