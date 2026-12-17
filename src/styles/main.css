@@ -562,8 +562,8 @@ html.is-auto-scrolling {
 }
 
 @keyframes peacockDanceLeft {
-  0%, 100% { transform: scaleX(-1) translateY(0px) rotate(0deg); }
-  50% { transform: scaleX(-1) translateY(-3px) rotate(-1.5deg); }
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(-1.5deg); }
 }
 
 @keyframes peacockDanceRight {
@@ -572,10 +572,10 @@ html.is-auto-scrolling {
 }
 
 @keyframes peacockFlourishLeft {
-  0% { transform: scaleX(-1) translateY(0px) scale(1); }
-  35% { transform: scaleX(-1) translateY(-9px) rotate(-5deg) scale(1.07); }
-  70% { transform: scaleX(-1) translateY(-2px) rotate(2deg) scale(1.02); }
-  100% { transform: scaleX(-1) translateY(0px) scale(1); }
+  0% { transform: translateY(0px) scale(1); }
+  35% { transform: translateY(-9px) rotate(-5deg) scale(1.07); }
+  70% { transform: translateY(-2px) rotate(2deg) scale(1.02); }
+  100% { transform: translateY(0px) scale(1); }
 }
 
 @keyframes peacockFlourishRight {
@@ -666,7 +666,6 @@ html.is-auto-scrolling {
 
 /* ==================== PRINT / SAME-TO-PDF GENERATOR ==================== */
 @page {
-  size: A4 portrait;
   margin: 10mm;
 }
 
@@ -677,13 +676,16 @@ html.is-auto-scrolling {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
     scroll-behavior: auto !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
   }
 
   #petals-canvas,
   #toast-msg,
   #calendar-modal,
   #scroll-closed-state,
-  .fixed.bottom-5.right-5 {
+  #floating-controls {
     display: none !important;
   }
 

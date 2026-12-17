@@ -16,8 +16,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-CPKC4Z12.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CrzkAyPZ.css">
+  <script type="module" crossorigin src="./assets/index-DLwOpduK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BBlu2WSV.css">
 </head>
 <body class="royal-bg min-h-screen antialiased selection:bg-sunflower/30 selection:text-maroon">
 
@@ -29,18 +29,14 @@
         Event saved to your calendar file!
     </div>
 
-    <!-- Floating Ceremonial Controls (PDF + Audio + Reading Auto-Scroll + Petals) -->
-    <div class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 sm:right-5 z-50 flex flex-col items-end gap-2 sm:gap-2.5">
+    <!-- Floating Ceremonial Controls (Audio + Reading Auto-Scroll + Petals) -->
+    <div id="floating-controls" class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 sm:right-5 z-50 flex flex-col items-end gap-2 sm:gap-2.5">
         <button id="toggle-autoscroll" type="button" aria-label="Toggle reading auto-scroll" aria-pressed="false" class="hidden max-w-[calc(100vw-2rem)] items-center gap-1.5 rounded-full border border-gold/80 bg-ivory/95 px-3 py-1.5 sm:px-3.5 sm:py-2 text-[10px] sm:text-[11px] font-semibold text-maroon shadow-lg backdrop-blur hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer whitespace-nowrap">
             <span class="h-2 w-2 shrink-0 rounded-full bg-coral animate-pulse"></span>
             <span id="autoscroll-label" class="truncate">Auto Reading</span>
         </button>
 
         <div class="flex items-center gap-1.5 sm:gap-2">
-            <button id="download-pdf-btn" type="button" aria-label="Save invitation as PDF" title="Save as PDF" class="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
-                <i data-lucide="file-down" class="h-4 w-4"></i>
-            </button>
-
             <button id="toggle-audio" type="button" aria-label="Toggle ceremonial music" aria-pressed="true" title="Toggle Ceremonial Music" class="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
                 <span class="audio-icon-on inline-flex items-center justify-center" aria-hidden="true">
                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -247,9 +243,9 @@
                         </div>
 
                         <div class="relative z-10 mx-auto grid max-w-[340px] sm:max-w-[500px] grid-cols-[1fr_auto_1fr] items-center justify-items-center gap-2 sm:gap-5">
-                            <!-- Left Peacock (Symmetrical) -->
+                            <!-- Left Peacock (Symmetrical Flipped Asset) -->
                             <div data-peacock-interactive role="button" tabindex="0" aria-label="Celebrate with floral shower" title="Tap for floral shower" class="peacock-wrap justify-self-end">
-                                <img src="./peacock-motif.png" alt="" aria-hidden="true" class="peacock-flank peacock-alive-left relative z-10 w-[70px] sm:w-24 h-auto object-contain opacity-92">
+                                <img src="./peacock-motif-left.png" alt="" aria-hidden="true" class="peacock-flank peacock-alive-left relative z-10 w-[70px] sm:w-24 h-auto object-contain opacity-92">
                             </div>
 
                             <!-- Center Ganpati inside Sacred Golden Aura -->
@@ -572,10 +568,10 @@
                                     <!-- Card 2: Aashirvachan (Cleanly Clipped & Aligned) -->
                                     <div class="rounded-2xl border border-gold/50 bg-gradient-to-r from-amber-50/65 via-ivory/95 to-amber-50/65 px-4 sm:px-5 py-5 shadow-sm text-center overflow-hidden">
                                         <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Aashirvachan</p>
-                                        <p class="mt-1.5 font-serif text-base sm:text-[19px] font-bold text-maroon leading-snug sm:whitespace-nowrap">
+                                        <p class="mt-1.5 font-serif text-base sm:text-lg md:text-[19px] font-bold text-maroon leading-snug text-balance md:whitespace-nowrap">
                                             Late Jasuben &amp; Late Dr. Prabhudas Bakorbhai Patel
                                         </p>
-                                        <p class="mt-1.5 text-xs sm:text-[13px] italic text-slateink/80 leading-relaxed sm:whitespace-nowrap">
+                                        <p class="mt-1.5 text-xs sm:text-[13px] italic text-slateink/80 leading-relaxed text-balance md:whitespace-nowrap">
                                             Forever guiding and showering blessings upon this sacred union.
                                         </p>
                                     </div>

@@ -7,7 +7,6 @@ import { initPetals } from './utils/petals';
 import { initRoyalAudio } from './utils/royalAudio';
 import { initSmartMapButtons } from './utils/smartMaps';
 import { downloadICS, initCalendarModal, showToast, type WeddingDay } from './utils/calendar';
-import { generateSingleScrollPdf } from './utils/pdfGenerator';
 
 interface ReadingScrollController {
   startReadingScroll: () => void;
@@ -253,46 +252,6 @@ function initInteractivePeacocks(onFlourish: () => void): void {
   });
 }
 
-function initPdfGenerator(onBeforePrint: () => void): void {
-  const pdfBtn = document.getElementById('download-pdf-btn') as HTMLButtonElement | null;
-  if (!pdfBtn) return;
-
-  let generating = false;
-
-  pdfBtn.addEventListener('click', async () => {
-    if (generating) return;
-    generating = true;
-    pdfBtn.disabled = true;
-    pdfBtn.classList.add('opacity-70', 'cursor-wait');
-
-    try {
-      await generateSingleScrollPdf(() => {
-        onBeforePrint();
-
-        const closedState = document.getElementById('scroll-closed-state');
-        const unrollPanel = document.getElementById('scroll-unroll-panel');
-        const scrollShell = document.getElementById('royal-scroll-shell');
-
-        scrollShell?.classList.add('is-unrolled');
-        closedState?.classList.add('hidden');
-        if (unrollPanel) {
-          unrollPanel.classList.add('is-open');
-          unrollPanel.setAttribute('aria-hidden', 'false');
-          mountIndianSvgsLazy(INDIAN_SVG_COLLECTION, unrollPanel);
-        }
-
-        document.querySelectorAll<HTMLElement>('.reveal-card').forEach((card) => {
-          card.classList.add('visible');
-        });
-      });
-    } finally {
-      generating = false;
-      pdfBtn.disabled = false;
-      pdfBtn.classList.remove('opacity-70', 'cursor-wait');
-    }
-  });
-}
-
 function bootstrap(): void {
   mountIndianSvgsLazy(INDIAN_SVG_COLLECTION);
   mountProceduralMandalas();
@@ -304,10 +263,6 @@ function bootstrap(): void {
   const audio = initRoyalAudio('toggle-audio');
   const readingScroll = initReadingAutoScroll();
   const { spawnBurst } = initPetals('petals-canvas', 'toggle-petals');
-
-  initPdfGenerator(() => {
-    readingScroll.stopReadingScroll(false);
-  });
 
   initRoyalScroll(() => {
     spawnBurst();
