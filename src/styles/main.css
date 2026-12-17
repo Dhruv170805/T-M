@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #fdfaf3;
+  --color-parchment: #f6ecda;
+  --color-maroon: #7a1919;
+  --color-deepmaroon: #520f0f;
+  --color-gold: #c89b3c;
+  --color-sunflower: #f4b41a;
+  --color-coral: #d94e32;
+  --color-emerald: #2d5a3c;
+  --color-slateink: #3a2d28;
+
+  --font-display: "Cinzel Decorative", serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+html,
+body {
+  background-color: #f4ead7;
+  color: #3a2d28;
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Rich Royal Indian Jaali & Mandala Background */
+.royal-bg {
+  background-color: #f7efe0;
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(244, 180, 26, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 35%, rgba(217, 78, 50, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(200, 155, 60, 0.12) 0%, transparent 50%),
+    radial-gradient(rgba(200, 155, 60, 0.18) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(122, 25, 25, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 17px 17px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 8px 8px;
+}
+
+/* Ornate Royal Card with Double Gold Frame */
+.invite-card {
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.97) 0%, rgba(253, 248, 238, 0.96) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(200, 155, 60, 0.62);
+  box-shadow:
+    0 20px 48px rgba(82, 15, 15, 0.10),
+    0 4px 12px rgba(200, 155, 60, 0.14),
+    inset 0 0 0 4px rgba(253, 250, 243, 0.9),
+    inset 0 0 0 5px rgba(200, 155, 60, 0.28);
+}
+
+@keyframes bellSway {
+  0%, 100% { transform: rotate(-4.5deg); }
+  50% { transform: rotate(4.5deg); }
+}
+
+.bell-sway {
+  transform-origin: top center;
+  animation: bellSway 3.6s ease-in-out infinite;
+}
+
+.bell-sway-delay {
+  transform-origin: top center;
+  animation: bellSway 4.2s ease-in-out 0.7s infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.mandala-spin {
+  animation: slowSpin 55s linear infinite;
+}
+
+.mandala-spin-reverse {
+  animation: slowSpin 70s linear infinite reverse;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.float-gentle {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+/* Scroll Rod Metallic Sheen */
+.scroll-rod {
+  background: linear-gradient(180deg, #f3da8a 0%, #c89b3c 38%, #8f6419 75%, #4f3409 100%);
+  box-shadow: 0 8px 22px rgba(58, 35, 10, 0.32), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+/* In-Place Unrolling Royal Scroll */
+.scroll-unroll-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease 0.15s;
+}
+
+.scroll-unroll-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.scroll-unroll-inner {
+  overflow: hidden;
+}
+
+/* Horizontal Swipeable Celebrations Carousel */
+.celebrations-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.celebrations-track::-webkit-scrollbar {
+  display: none;
+}
+
+.celebration-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+/* Calendar Modal */
+#calendar-modal {
+  transition: opacity 0.25s ease;
+}
+
+#calendar-modal.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reveal-card {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f6ecda;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f4b41a 0%, #c89b3c 45%, #7a1919 100%);
+  border-radius: 999px;
+  border: 2px solid #f6ecda;
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: '';
+  height: 1.5px;
+  width: 56px;
+  background: linear-gradient(90deg, transparent, #c89b3c, transparent);
+}
+
+#petals-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+#toast-msg {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bell-sway,
+  .bell-sway-delay,
+  .mandala-spin,
+  .mandala-spin-reverse,
+  .float-gentle {
+    animation: none;
+  }
+  .reveal-card,
+  #cover-overlay,
+  #toast-msg {
+    transition-duration: 0.01ms;
+  }
+}
