@@ -9,6 +9,8 @@ import {
   X,
   ExternalLink,
   Share2,
+  Volume2,
+  VolumeX,
 } from 'lucide';
 
 /**
@@ -26,6 +28,8 @@ export function initLucideIcons(): void {
       X,
       ExternalLink,
       Share2,
+      Volume2,
+      VolumeX,
     },
     attrs: {
       'stroke-width': '2',

@@ -4,7 +4,15 @@ import { mountIndianSvgsLazy } from './svg/svgLoader';
 import { renderProceduralMandala } from './svg/mandalaEngine';
 import { initLucideIcons } from './utils/icons';
 import { initPetals } from './utils/petals';
+import { initRoyalAudio } from './utils/royalAudio';
 import { downloadICS, initCalendarModal, showToast, type WeddingDay } from './utils/calendar';
+
+interface ReadingScrollController {
+  startReadingScroll: () => void;
+  stopReadingScroll: (userInitiated?: boolean) => void;
+  toggleReadingScroll: () => void;
+  isScrolling: () => boolean;
+}
 
 function mountProceduralMandalas(): void {
   const slots = document.querySelectorAll<HTMLElement>('[data-mandala]');
@@ -38,11 +46,143 @@ function initScrollReveal(): void {
 }
 
 /**
- * Kings'-era Royal Farman / Scroll unrolling choreography:
- * Smoothly unfurls the entire wedding invitation in place from the antique-gold rods,
- * triggers a celebratory floral shower, hydrates lazy SVGs, and gently glides the view downward.
+ * Gentle, unhurried reading auto-scroll tailored to human reading speed (~22 px/sec)
+ * with subtle organic breathing so each section feels calm and natural.
  */
-function initRoyalScroll(onOpen: () => void): void {
+function initReadingAutoScroll(): ReadingScrollController {
+  const pillBtn = document.getElementById('toggle-autoscroll');
+  const pillLabel = document.getElementById('autoscroll-label');
+
+  let rafId = 0;
+  let lastTimestamp = 0;
+  let subPixelCarry = 0;
+  let scrolling = false;
+  let unlocked = false;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const syncPill = (): void => {
+    if (!pillBtn) return;
+    pillBtn.classList.toggle('hidden', !unlocked);
+    pillBtn.classList.toggle('is-active', scrolling);
+    pillBtn.setAttribute('aria-pressed', String(scrolling));
+    if (pillLabel) {
+      pillLabel.textContent = scrolling ? 'Auto Reading' : 'Resume Scroll';
+    }
+  };
+
+  const stopReadingScroll = (userInitiated = false): void => {
+    if (!scrolling && rafId === 0) return;
+    scrolling = false;
+    lastTimestamp = 0;
+    subPixelCarry = 0;
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    syncPill();
+    if (userInitiated && unlocked) {
+      showToast('Auto-scroll paused for your pace');
+    }
+  };
+
+  const step = (timestamp: number): void => {
+    if (!scrolling) return;
+
+    if (lastTimestamp === 0) {
+      lastTimestamp = timestamp;
+    }
+
+    // Cap delta to avoid jumps after tab switching
+    const dtSec = Math.min(0.08, Math.max(0, (timestamp - lastTimestamp) / 1000));
+    lastTimestamp = timestamp;
+
+    // Gentle reading pace (~22 px/sec) with soft sinusoidal breathing
+    const wave = 1 + 0.14 * Math.sin(timestamp * 0.0012);
+    const basePxPerSec = 22 * wave;
+    subPixelCarry += basePxPerSec * dtSec;
+
+    const wholePx = Math.floor(subPixelCarry);
+    if (wholePx >= 1) {
+      subPixelCarry -= wholePx;
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      if (window.scrollY < maxScroll - 2) {
+        window.scrollTo({ top: window.scrollY + wholePx, behavior: 'instant' as ScrollBehavior });
+      } else {
+        stopReadingScroll(false);
+        return;
+      }
+    }
+
+    rafId = window.requestAnimationFrame(step);
+  };
+
+  const startReadingScroll = (): void => {
+    if (prefersReducedMotion) return;
+    unlocked = true;
+    scrolling = true;
+    lastTimestamp = 0;
+    subPixelCarry = 0;
+    syncPill();
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(step);
+    }
+  };
+
+  const toggleReadingScroll = (): void => {
+    if (!unlocked) return;
+    if (scrolling) {
+      stopReadingScroll(true);
+    } else {
+      scrolling = true;
+      lastTimestamp = 0;
+      subPixelCarry = 0;
+      syncPill();
+      rafId = window.requestAnimationFrame(step);
+    }
+  };
+
+  // Yield smoothly if user manually scrolls via wheel, touch, or arrow keys
+  const onUserScrollIntent = (e: Event): void => {
+    if (!scrolling) return;
+    // Ignore programmatic scrollTo calls; only pause on genuine user input
+    if (e.type === 'wheel' || e.type === 'touchstart' || e.type === 'pointerdown') {
+      stopReadingScroll(true);
+    }
+  };
+
+  window.addEventListener('wheel', onUserScrollIntent, { passive: true });
+  window.addEventListener('touchstart', onUserScrollIntent, { passive: true });
+  window.addEventListener('pointerdown', onUserScrollIntent, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (
+      scrolling &&
+      ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Space', 'Home', 'End'].includes(e.code)
+    ) {
+      stopReadingScroll(true);
+    }
+  });
+
+  pillBtn?.addEventListener('click', toggleReadingScroll);
+  syncPill();
+
+  return {
+    startReadingScroll,
+    stopReadingScroll,
+    toggleReadingScroll,
+    isScrolling: () => scrolling,
+  };
+}
+
+/**
+ * Kings'-era Royal Farman / Scroll unrolling choreography:
+ * Starts ceremonial audio, smoothly unfurls the full scroll, triggers rose/marigold petals,
+ * and begins gentle reading auto-scroll once the invitation opens.
+ */
+function initRoyalScroll(onOpen: () => void, onBeginReadingScroll: () => void): void {
   const unrollBtn = document.getElementById('unroll-scroll-btn');
   const closedState = document.getElementById('scroll-closed-state');
   const unrollPanel = document.getElementById('scroll-unroll-panel');
@@ -61,6 +201,9 @@ function initRoyalScroll(onOpen: () => void): void {
     bottomRod?.classList.add('rod-rolling');
     closedState?.classList.add('is-closing');
 
+    // Trigger ceremonial music + floral burst immediately on tap
+    onOpen();
+
     window.setTimeout(() => {
       if (closedState) {
         closedState.classList.add('hidden');
@@ -74,13 +217,36 @@ function initRoyalScroll(onOpen: () => void): void {
         window.setTimeout(() => card.classList.add('visible'), 180 + idx * 140);
       });
 
-      onOpen();
-
+      // Gently glide to the start of the unrolled scroll, then start calm reading auto-scroll
       window.setTimeout(() => {
         const coupleAnchor = document.getElementById('unrolled-start');
         coupleAnchor?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        window.setTimeout(() => {
+          onBeginReadingScroll();
+        }, 1200);
       }, 360);
     }, 240);
+  });
+}
+
+function initInteractivePeacocks(onFlourish: () => void): void {
+  const peacocks = document.querySelectorAll<HTMLElement>('[data-peacock-interactive]');
+  peacocks.forEach((peacock) => {
+    const trigger = (): void => {
+      peacock.classList.remove('is-flourishing');
+      void peacock.offsetWidth;
+      peacock.classList.add('is-flourishing');
+      onFlourish();
+      window.setTimeout(() => peacock.classList.remove('is-flourishing'), 900);
+    };
+    peacock.addEventListener('click', trigger);
+    peacock.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        trigger();
+      }
+    });
   });
 }
 
@@ -110,27 +276,6 @@ function initShareButton(): void {
   });
 }
 
-
-function initInteractivePeacocks(onFlourish: () => void): void {
-  const peacocks = document.querySelectorAll<HTMLElement>('[data-peacock-interactive]');
-  peacocks.forEach((peacock) => {
-    const trigger = (): void => {
-      peacock.classList.remove('is-flourishing');
-      void peacock.offsetWidth;
-      peacock.classList.add('is-flourishing');
-      onFlourish();
-      window.setTimeout(() => peacock.classList.remove('is-flourishing'), 900);
-    };
-    peacock.addEventListener('click', trigger);
-    peacock.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        trigger();
-      }
-    });
-  });
-}
-
 function bootstrap(): void {
   mountIndianSvgsLazy(INDIAN_SVG_COLLECTION);
   mountProceduralMandalas();
@@ -139,9 +284,19 @@ function bootstrap(): void {
   initCalendarModal();
   initShareButton();
 
+  const audio = initRoyalAudio('toggle-audio');
+  const readingScroll = initReadingAutoScroll();
   const { spawnBurst } = initPetals('petals-canvas', 'toggle-petals');
-  initRoyalScroll(spawnBurst);
-  initInteractivePeacocks(spawnBurst);
+
+  initRoyalScroll(() => {
+    spawnBurst();
+    void audio.playCeremonialChime();
+  }, readingScroll.startReadingScroll);
+
+  initInteractivePeacocks(() => {
+    spawnBurst();
+    void audio.playCeremonialChime();
+  });
 
   document.querySelectorAll<HTMLButtonElement>('[data-calendar-day]').forEach((btn) => {
     btn.addEventListener('click', () => {

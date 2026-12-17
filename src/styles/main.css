@@ -611,3 +611,20 @@ body {
     animation: none;
   }
 }
+
+
+/* Audio Mute State & Reading Auto-Scroll Pill */
+#toggle-audio.is-muted .audio-icon-on {
+  display: none;
+}
+#toggle-audio:not(.is-muted) .audio-icon-off {
+  display: none;
+}
+#toggle-audio.is-muted {
+  opacity: 0.65;
+}
+#toggle-autoscroll.is-active {
+  background-color: #7a1919;
+  color: #fdfaf3;
+  border-color: #c89b3c;
+}
