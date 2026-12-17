@@ -1,59 +1,90 @@
 /**
- * Zero-layout-shift typewriter animation for ceremonial quotes and shlokas.
- * Uses an invisible ghost copy to reserve exact multi-line height while typing,
- * with a blinking antique-gold caret that fades out on completion.
+ * Exact-position sequential writing animation.
+ * Every character is already laid out in its final DOM position (preserving <br>,
+ * centered alignment, and colored/italic <span>s) with opacity: 0, then revealed
+ * in sequence with a zero-width antique-gold caret so text never shifts or jumps.
  */
 
-function runTypewriter(el: HTMLElement, speedMs: number): void {
-  if (el.dataset.typewriterDone === 'true') return;
+function prepareCharSpans(el: HTMLElement): HTMLSpanElement[] {
+  const existing = el.querySelectorAll<HTMLSpanElement>('.tw-char');
+  if (existing.length > 0) {
+    return Array.from(existing);
+  }
+
+  const chars: HTMLSpanElement[] = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const textNodes: Text[] = [];
+
+  let current = walker.nextNode();
+  while (current) {
+    if (current.nodeValue && current.nodeValue.length > 0) {
+      textNodes.push(current as Text);
+    }
+    current = walker.nextNode();
+  }
+
+  for (const node of textNodes) {
+    const text = node.nodeValue ?? '';
+    // Skip pure-whitespace indentation nodes between tags
+    if (/^\s+$/.test(text) && text.includes('\n')) {
+      continue;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const ch of Array.from(text)) {
+      const span = document.createElement('span');
+      span.className = 'tw-char';
+      span.textContent = ch;
+      frag.appendChild(span);
+      chars.push(span);
+    }
+    node.parentNode?.replaceChild(frag, node);
+  }
+
+  return chars;
+}
+
+function runTypewriter(el: HTMLElement, speedMs: number): Promise<void> {
+  if (el.dataset.typewriterDone === 'true') {
+    return Promise.resolve();
+  }
   el.dataset.typewriterDone = 'true';
 
-  const fullHtml = el.innerHTML.trim();
-  const plainText = el.textContent?.replace(/\s+/g, ' ').trim() ?? '';
-  if (!plainText) return;
+  const chars = prepareCharSpans(el);
+  if (chars.length === 0) {
+    return Promise.resolve();
+  }
 
-  // Preserve exact layout height with an invisible ghost layer
-  el.style.position = 'relative';
-
-  const ghost = document.createElement('span');
-  ghost.setAttribute('aria-hidden', 'true');
-  ghost.className = 'invisible select-none block';
-  ghost.innerHTML = fullHtml;
-
-  const live = document.createElement('span');
-  live.className = 'absolute inset-0 block';
-
-  const textNode = document.createTextNode('');
   const caret = document.createElement('span');
   caret.setAttribute('aria-hidden', 'true');
   caret.className = 'typewriter-caret';
 
-  live.appendChild(textNode);
-  live.appendChild(caret);
+  return new Promise<void>((resolve) => {
+    let idx = 0;
 
-  el.replaceChildren(ghost, live);
+    const step = (): void => {
+      const span = chars[idx];
+      span.classList.add('is-shown');
+      span.after(caret);
+      idx += 1;
 
-  let idx = 0;
-  const step = (): void => {
-    idx += 1;
-    textNode.textContent = plainText.slice(0, idx);
-
-    if (idx < plainText.length) {
-      const ch = plainText[idx - 1];
-      const pause = ch === ',' ? speedMs * 3 : ch === '.' ? speedMs * 5 : speedMs;
-      window.setTimeout(step, pause);
-    } else {
-      window.setTimeout(() => {
-        caret.classList.add('is-done');
-        // Restore original formatted HTML (with <br>, smart quotes, etc.) seamlessly
+      if (idx < chars.length) {
+        const ch = span.textContent ?? '';
+        const pause = ch === ',' ? speedMs * 1.8 : ch === '.' ? speedMs * 2.5 : speedMs;
+        window.setTimeout(step, pause);
+      } else {
         window.setTimeout(() => {
-          el.innerHTML = fullHtml;
-        }, 250);
-      }, 650);
-    }
-  };
+          caret.classList.add('is-done');
+          window.setTimeout(() => {
+            caret.remove();
+            resolve();
+          }, 140);
+        }, 140);
+      }
+    };
 
-  step();
+    step();
+  });
 }
 
 export function initTypewriterText(): void {
@@ -63,29 +94,51 @@ export function initTypewriterText(): void {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) return;
 
-  const observer =
-    'IntersectionObserver' in window
-      ? new IntersectionObserver(
-          (entries, obs) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              const el = entry.target as HTMLElement;
-              const delay = Number(el.dataset.typewriterDelay || '120');
-              const speed = Number(el.dataset.typewriterSpeed || '28');
-              obs.unobserve(el);
-              window.setTimeout(() => runTypewriter(el, speed), delay);
-            }
-          },
-          { threshold: 0.2 }
-        )
-      : null;
+  const heroSequence: HTMLElement[] = [];
+  const scrollTargets: HTMLElement[] = [];
 
   for (const el of targets) {
+    prepareCharSpans(el);
     if (el.closest('[data-hero-card], #scroll-closed-state')) {
-      const delay = Number(el.dataset.typewriterDelay || '380');
-      const speed = Number(el.dataset.typewriterSpeed || '26');
-      window.setTimeout(() => runTypewriter(el, speed), delay);
-    } else if (observer) {
+      heroSequence.push(el);
+    } else {
+      scrollTargets.push(el);
+    }
+  }
+
+  // Run first-screen elements strictly one after another in exact sequence
+  const runHeroQueue = async (): Promise<void> => {
+    await new Promise<void>((r) => window.setTimeout(r, 80));
+    for (const el of heroSequence) {
+      if (el.closest('#scroll-closed-state.is-closing, #scroll-closed-state.hidden')) {
+        break;
+      }
+      const speed = Number(el.dataset.typewriterSpeed || '14');
+      await runTypewriter(el, speed);
+    }
+  };
+
+  void runHeroQueue();
+
+  // Trigger unrolled sections sequentially as they scroll into view
+  if ('IntersectionObserver' in window && scrollTargets.length > 0) {
+    let scrollQueue: Promise<void> = Promise.resolve();
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .map((e) => e.target as HTMLElement);
+
+        for (const el of visible) {
+          obs.unobserve(el);
+          const speed = Number(el.dataset.typewriterSpeed || '14');
+          scrollQueue = scrollQueue.then(() => runTypewriter(el, speed));
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    for (const el of scrollTargets) {
       observer.observe(el);
     }
   }

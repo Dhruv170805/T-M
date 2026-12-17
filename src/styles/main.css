@@ -664,16 +664,25 @@ html.is-auto-scrolling {
   transform: translateZ(0);
 }
 
-/* Typewriter Blinking Gold Caret */
+/* Exact-Position Typewriter Character Reveal & Zero-Width Gold Caret */
+.tw-char {
+  opacity: 0;
+  transition: opacity 0.08s ease-out;
+}
+
+.tw-char.is-shown {
+  opacity: 1;
+}
+
 .typewriter-caret {
   display: inline-block;
-  width: 2px;
+  width: 0;
   height: 1em;
-  margin-left: 2px;
+  border-right: 2px solid #c89b3c;
+  margin-right: -2px;
   vertical-align: -0.14em;
-  background-color: #c89b3c;
   animation: caretBlink 0.72s steps(1, end) infinite;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
 }
 
 .typewriter-caret.is-done {
@@ -725,7 +734,8 @@ html.is-auto-scrolling {
   }
 
   .hero-reveal,
-  .reveal-card {
+  .reveal-card,
+  .tw-char {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
