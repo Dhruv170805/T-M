@@ -110,15 +110,5 @@ export function renderProceduralMandala(
   // Render fallback immediately while image checks/loads so there is zero layout flash
   const svg = drawFallback();
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        container.classList.toggle('is-paused', !entry.isIntersecting);
-      },
-      { threshold: 0.02 }
-    );
-    observer.observe(container);
-  }
-
   return svg;
 }

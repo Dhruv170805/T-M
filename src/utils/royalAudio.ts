@@ -5,6 +5,7 @@
 
 export interface RoyalAudioController {
   playCeremonialChime: () => Promise<void>;
+  playTapTone: () => void;
   toggleMute: () => boolean;
   isMuted: () => boolean;
   stop: () => void;
@@ -112,8 +113,40 @@ export function initRoyalAudio(toggleBtnId = 'toggle-audio'): RoyalAudioControll
 
   syncButtonUi();
 
+  const playTapTone = (): void => {
+    if (muted) return;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+
+    try {
+      if (!fallbackCtx) fallbackCtx = new AudioCtx();
+      if (fallbackCtx.state === 'suspended') {
+        void fallbackCtx.resume();
+      }
+
+      const now = fallbackCtx.currentTime;
+      const osc = fallbackCtx.createOscillator();
+      const gain = fallbackCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, now);
+      osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.06);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.045, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+      osc.connect(gain);
+      gain.connect(fallbackCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    } catch {
+      // Ignore audio context restrictions
+    }
+  };
+
   return {
     playCeremonialChime,
+    playTapTone,
     toggleMute,
     isMuted: () => muted,
     stop,

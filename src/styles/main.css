@@ -258,15 +258,15 @@ html.is-auto-scrolling {
 .mandala-spin {
   animation: slowSpin 55s linear infinite;
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .mandala-spin-reverse {
   animation: slowSpin 70s linear infinite reverse;
   will-change: transform;
-}
-
-.is-paused {
-  animation-play-state: paused !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 @keyframes gentleFloat {
@@ -664,6 +664,28 @@ html.is-auto-scrolling {
   transform: translateZ(0);
 }
 
+/* Typewriter Blinking Gold Caret */
+.typewriter-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.14em;
+  background-color: #c89b3c;
+  animation: caretBlink 0.72s steps(1, end) infinite;
+  transition: opacity 0.25s ease;
+}
+
+.typewriter-caret.is-done {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
 /* ==================== PRINT / SAME-TO-PDF GENERATOR ==================== */
 @page {
   margin: 10mm;
@@ -685,7 +707,8 @@ html.is-auto-scrolling {
   #toast-msg,
   #calendar-modal,
   #scroll-closed-state,
-  #floating-controls {
+  #floating-controls,
+  .typewriter-caret {
     display: none !important;
   }
 

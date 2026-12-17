@@ -6,6 +6,7 @@ import { initLucideIcons } from './utils/icons';
 import { initPetals } from './utils/petals';
 import { initRoyalAudio } from './utils/royalAudio';
 import { initSmartMapButtons } from './utils/smartMaps';
+import { initTypewriterText } from './utils/typewriter';
 import { downloadICS, initCalendarModal, showToast, type WeddingDay } from './utils/calendar';
 
 interface ReadingScrollController {
@@ -259,10 +260,22 @@ function bootstrap(): void {
   initScrollReveal();
   initCalendarModal();
   initSmartMapButtons();
+  initTypewriterText();
 
   const audio = initRoyalAudio('toggle-audio');
   const readingScroll = initReadingAutoScroll();
   const { spawnBurst } = initPetals('petals-canvas', 'toggle-petals');
+
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      const target = e.target as HTMLElement | null;
+      const interactive = target?.closest('button, a, [role="button"]');
+      if (!interactive || interactive.id === 'toggle-audio') return;
+      audio.playTapTone();
+    },
+    { passive: true }
+  );
 
   initRoyalScroll(() => {
     spawnBurst();
