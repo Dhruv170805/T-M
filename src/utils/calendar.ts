@@ -64,6 +64,7 @@ export function initCalendarModal(): void {
 
   const openModal = (): void => {
     if (!modal) return;
+    modal.style.display = 'flex';
     modal.classList.remove('invisible', 'is-hidden');
     modal.setAttribute('aria-hidden', 'false');
   };
@@ -75,6 +76,7 @@ export function initCalendarModal(): void {
     window.setTimeout(() => {
       if (modal.classList.contains('is-hidden')) {
         modal.classList.add('invisible');
+        modal.style.display = 'none';
       }
     }, 260);
   };
