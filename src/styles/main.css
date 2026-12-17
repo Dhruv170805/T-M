@@ -25,6 +25,17 @@ body {
   overflow-x: hidden;
   scrollbar-width: thin;
   scrollbar-color: #c89b3c #f6ecda;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.is-auto-scrolling {
+  scroll-behavior: auto !important;
 }
 
 /* Rich Royal Indian Jaali & Mandala Background */
@@ -42,12 +53,10 @@ body {
 
 /* Ornate Royal Card with Double Gold Frame */
 .invite-card {
-  background: linear-gradient(180deg, rgba(255, 253, 248, 0.98) 0%, rgba(253, 248, 238, 0.96) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(180deg, #fffdf8 0%, #fdf8ee 100%);
   border: 1.5px solid rgba(200, 155, 60, 0.65);
   box-shadow:
-    0 20px 48px rgba(82, 15, 15, 0.10),
+    0 18px 40px rgba(82, 15, 15, 0.09),
     0 4px 12px rgba(200, 155, 60, 0.14),
     inset 0 0 0 4px rgba(253, 250, 243, 0.92),
     inset 0 0 0 5px rgba(200, 155, 60, 0.28);
@@ -140,8 +149,7 @@ body {
   box-shadow:
     0 12px 28px rgba(82, 15, 15, 0.32),
     inset 0 1px 1px rgba(255, 242, 198, 0.55),
-    0 0 0 3px rgba(200, 155, 60, 0.18);
-  animation: royalBtnPulse 3.2s ease-in-out infinite;
+    0 0 0 3px rgba(200, 155, 60, 0.22);
 }
 
 .royal-open-btn::after {
@@ -525,16 +533,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-.peacock-wrap::before {
-  content: '';
-  position: absolute;
-  inset: -6%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(200, 155, 60, 0.22) 0%, rgba(244, 180, 26, 0.06) 52%, transparent 74%);
-  animation: auraPulse 5.4s ease-in-out 0.6s infinite;
-  pointer-events: none;
-}
-
 .peacock-alive-left {
   transform-origin: 65% 55%;
   animation: peacockDanceLeft 5.2s ease-in-out infinite;
@@ -664,4 +662,65 @@ body {
 
 .invite-card {
   transform: translateZ(0);
+}
+
+/* ==================== PRINT / SAME-TO-PDF GENERATOR ==================== */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #f7efe0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    scroll-behavior: auto !important;
+  }
+
+  #petals-canvas,
+  #toast-msg,
+  #calendar-modal,
+  #scroll-closed-state,
+  .fixed.bottom-5.right-5 {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  .scroll-unroll-panel {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .hero-reveal,
+  .reveal-card {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .invite-card,
+  footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .mandala-spin,
+  .mandala-spin-reverse,
+  .bell-sway,
+  .bell-sway-delay,
+  .float-gentle,
+  .peacock-alive-left,
+  .peacock-alive-right {
+    animation: none !important;
+  }
 }

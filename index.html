@@ -27,15 +27,19 @@
         Event saved to your calendar file!
     </div>
 
-    <!-- Floating Ceremonial Controls (Audio + Reading Auto-Scroll + Petals) -->
-    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2.5">
-        <button id="toggle-autoscroll" type="button" aria-label="Toggle reading auto-scroll" aria-pressed="false" class="hidden max-w-[calc(100vw-2.5rem)] items-center gap-1.5 rounded-full border border-gold/80 bg-ivory/95 px-3 py-1.5 sm:px-3.5 sm:py-2 text-[10px] sm:text-[11px] font-semibold text-maroon shadow-lg backdrop-blur hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer whitespace-nowrap">
+    <!-- Floating Ceremonial Controls (PDF + Audio + Reading Auto-Scroll + Petals) -->
+    <div class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 sm:right-5 z-50 flex flex-col items-end gap-2 sm:gap-2.5">
+        <button id="toggle-autoscroll" type="button" aria-label="Toggle reading auto-scroll" aria-pressed="false" class="hidden max-w-[calc(100vw-2rem)] items-center gap-1.5 rounded-full border border-gold/80 bg-ivory/95 px-3 py-1.5 sm:px-3.5 sm:py-2 text-[10px] sm:text-[11px] font-semibold text-maroon shadow-lg backdrop-blur hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer whitespace-nowrap">
             <span class="h-2 w-2 shrink-0 rounded-full bg-coral animate-pulse"></span>
             <span id="autoscroll-label" class="truncate">Auto Reading</span>
         </button>
 
-        <div class="flex items-center gap-2">
-            <button id="toggle-audio" type="button" aria-label="Toggle ceremonial music" aria-pressed="true" title="Toggle Ceremonial Music" class="flex h-11 w-11 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <button id="download-pdf-btn" type="button" aria-label="Save invitation as PDF" title="Save as PDF" class="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
+                <i data-lucide="file-down" class="h-4 w-4"></i>
+            </button>
+
+            <button id="toggle-audio" type="button" aria-label="Toggle ceremonial music" aria-pressed="true" title="Toggle Ceremonial Music" class="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
                 <span class="audio-icon-on inline-flex items-center justify-center" aria-hidden="true">
                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -52,7 +56,7 @@
                 </span>
             </button>
 
-            <button id="toggle-petals" type="button" aria-label="Toggle falling petals" aria-pressed="true" title="Toggle Petals" class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
+            <button id="toggle-petals" type="button" aria-label="Toggle falling petals" aria-pressed="true" title="Toggle Petals" class="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
                 <i data-lucide="flower-2" class="h-5 w-5"></i>
             </button>
         </div>
@@ -102,13 +106,12 @@
     </div>
 
     <!-- ==================== KINGS'-ERA ROYAL INDIAN SCROLL INVITATION ==================== -->
-    <main class="relative z-10 mx-auto w-full max-w-[540px] sm:max-w-[700px] lg:max-w-[740px] px-3 sm:px-5 py-4 sm:py-6">
+    <main class="relative z-10 mx-auto w-full max-w-[540px] sm:max-w-[700px] lg:max-w-[740px] px-2.5 sm:px-5 pt-3 pb-20 sm:py-6">
         <div id="royal-scroll-shell" class="relative flex flex-col items-center">
 
             <!-- TOP ANTIQUE-GOLD MAHARAJA SCROLL ROD -->
             <div class="scroll-rod h-6 sm:h-7 w-full rounded-full relative z-20 flex items-center justify-between px-1">
                 <span class="scroll-finial h-8 sm:h-9 w-3.5 sm:w-4 rounded-full"></span>
-                <span class="h-1.5 w-20 sm:w-24 rounded-full bg-amber-100/45"></span>
                 <span class="scroll-finial h-8 sm:h-9 w-3.5 sm:w-4 rounded-full"></span>
             </div>
 
@@ -117,37 +120,108 @@
 
                 <!-- 1. HERO BLESSING HEADER (ALWAYS VISIBLE AT TOP OF SCROLL) -->
                 <header data-hero-card class="relative text-center pb-2 overflow-hidden">
-                    <!-- Mughal Scalloped Heritage Arch + Glowing Brass Lanterns -->
-                    <div class="relative pointer-events-none select-none overflow-hidden">
-                        <svg class="w-full h-12 sm:h-14" viewBox="0 0 600 84" preserveAspectRatio="none" fill="none">
-                            <path d="M0 0 H600 V34 C550 34 520 62 470 52 C425 42 400 72 350 62 C322 56 310 74 300 80 C290 74 278 56 250 62 C200 72 175 42 130 52 C80 62 50 34 0 34 Z" fill="#7a1919" fill-opacity="0.08"/>
-                            <path d="M0 34 C50 34 80 62 130 52 C175 42 200 72 250 62 C278 56 290 74 300 80 C310 74 322 56 350 62 C400 72 425 42 470 52 C520 62 550 34 600 34" stroke="#c89b3c" stroke-width="2.2" stroke-linecap="round"/>
-                            <path d="M0 28 C50 28 80 56 130 46 C175 36 200 66 250 56 C278 50 290 68 300 74 C310 68 322 50 350 56 C400 66 425 36 470 46 C520 56 550 28 600 28" stroke="#7a1919" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.5"/>
-                        </svg>
+                    <!-- Mughal Scalloped Heritage Arch + Real SVG Glowing Brass Lanterns -->
+                    <div class="relative pointer-events-none select-none overflow-visible">
+                        <svg class="w-full h-auto aspect-[600/136]" viewBox="0 0 600 136" preserveAspectRatio="xMidYMin meet" fill="none" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="toranHalo" cx="50%" cy="54%" r="48%">
+                                    <stop offset="0%" stop-color="#ffd54f" stop-opacity="0.85"/>
+                                    <stop offset="55%" stop-color="#ff9800" stop-opacity="0.32"/>
+                                    <stop offset="100%" stop-color="#ff6b00" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="toranGold" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#faebb2"/>
+                                    <stop offset="40%" stop-color="#d4a43e"/>
+                                    <stop offset="80%" stop-color="#8f5f14"/>
+                                    <stop offset="100%" stop-color="#593707"/>
+                                </linearGradient>
+                                <linearGradient id="toranMaroon" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#a62121"/>
+                                    <stop offset="60%" stop-color="#7a1919"/>
+                                    <stop offset="100%" stop-color="#4d0d0d"/>
+                                </linearGradient>
+                                <linearGradient id="toranGlass" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fffdf2"/>
+                                    <stop offset="60%" stop-color="#fff3c4"/>
+                                    <stop offset="100%" stop-color="#ffe082"/>
+                                </linearGradient>
+                                <linearGradient id="toranFlame" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="35%" stop-color="#ffe082"/>
+                                    <stop offset="75%" stop-color="#ff8f00"/>
+                                    <stop offset="100%" stop-color="#d84315"/>
+                                </linearGradient>
+                            </defs>
 
-                        <!-- 3 Hanging Heritage Lanterns (Hydrated via Real SVG Collection) -->
-                        <div class="flex items-start justify-center gap-8 sm:gap-12 -mt-7 h-14">
-                            <div class="bell-sway flex flex-col items-center lantern-glow">
-                                <span class="h-4 w-0.5 bg-gold"></span>
-                                <span data-indian-svg="lantern" data-svg-class="h-10 w-8" class="h-10 w-8 inline-block"></span>
-                            </div>
-                            <div class="bell-sway-delay flex flex-col items-center lantern-glow">
-                                <span class="h-2.5 w-0.5 bg-gold"></span>
-                                <span data-indian-svg="lantern" data-svg-class="h-11 w-9" class="h-11 w-9 inline-block"></span>
-                            </div>
-                            <div class="bell-sway flex flex-col items-center lantern-glow">
-                                <span class="h-4 w-0.5 bg-gold"></span>
-                                <span data-indian-svg="lantern" data-svg-class="h-10 w-8" class="h-10 w-8 inline-block"></span>
-                            </div>
-                        </div>
+                            <!-- Scalloped Heritage Toran Canopy -->
+                            <path d="M0 0 H600 V24 C540 24 510 46 460 38 C420 31 395 52 350 44 C324 39 312 52 300 56 C288 52 276 39 250 44 C205 52 180 31 140 38 C90 46 60 24 0 24 Z" fill="#7a1919" fill-opacity="0.07"/>
+                            <path d="M0 24 C60 24 90 46 140 38 C180 31 205 52 250 44 C276 39 288 52 300 56 C312 52 324 39 350 44 C395 52 420 31 460 38 C510 46 540 24 600 24" stroke="#c89b3c" stroke-width="2" stroke-linecap="round"/>
+
+                            <!-- Left Hanging Brass Lantern (Attached at x=196, y=41) -->
+                            <g class="bell-sway lantern-glow" style="transform-origin: 196px 41px;">
+                                <line x1="196" y1="41" x2="196" y2="57" stroke="#c89b3c" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="196" cy="59.5" r="2.3" fill="none" stroke="#c89b3c" stroke-width="1.5"/>
+                                <circle cx="196" cy="86" r="16" fill="url(#toranHalo)" class="live-fire-glow"/>
+                                <path d="M184 71 C186 65.5 191 63.5 196 62 C201 63.5 206 65.5 208 71 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.3" stroke-linejoin="round"/>
+                                <circle cx="196" cy="61.5" r="1.4" fill="#f4b41a"/>
+                                <path d="M186 71 H206 L203.5 100 H188.5 L186 71 Z" fill="url(#toranGlass)" stroke="#c89b3c" stroke-width="1.4" stroke-linejoin="round"/>
+                                <line x1="186.6" y1="71.5" x2="189" y2="99.5" stroke="#c89b3c" stroke-width="1.5"/>
+                                <line x1="205.4" y1="71.5" x2="203" y2="99.5" stroke="#c89b3c" stroke-width="1.5"/>
+                                <g class="live-flame-outer" style="transform-origin: 196px 95px;">
+                                    <path d="M196 76.5 C199.2 81.5 201.5 86.5 200.5 92 C199.8 95 198 96 196 96 C194 96 192.2 95 191.5 92 C190.5 86.5 192.8 81.5 196 76.5 Z" fill="url(#toranFlame)"/>
+                                    <path d="M196 82 C197.8 85.5 198.6 88.5 198 91.5 C197.6 93.5 196.8 94.5 196 94.5 C195.2 94.5 194.4 93.5 194 91.5 C193.4 88.5 194.2 85.5 196 82 Z" fill="#fffdf2" class="live-flame-core"/>
+                                </g>
+                                <path d="M187.5 100 H204.5 L196 108 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.3" stroke-linejoin="round"/>
+                                <line x1="196" y1="108" x2="196" y2="114" stroke="#c89b3c" stroke-width="1.5" stroke-linecap="round"/>
+                                <circle cx="196" cy="115" r="1.5" fill="#d4a43e"/>
+                            </g>
+
+                            <!-- Center Hanging Brass Lantern (Attached at x=300, y=56) -->
+                            <g class="bell-sway-delay lantern-glow" style="transform-origin: 300px 56px;">
+                                <line x1="300" y1="56" x2="300" y2="66" stroke="#c89b3c" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="300" cy="68.5" r="2.5" fill="none" stroke="#c89b3c" stroke-width="1.5"/>
+                                <circle cx="300" cy="97" r="18" fill="url(#toranHalo)" class="live-fire-glow"/>
+                                <path d="M287 81 C289.2 75 294.5 72.8 300 71 C305.5 72.8 310.8 75 313 81 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.4" stroke-linejoin="round"/>
+                                <circle cx="300" cy="70.5" r="1.6" fill="#f4b41a"/>
+                                <path d="M289 81 H311 L308.2 112 H291.8 L289 81 Z" fill="url(#toranGlass)" stroke="#c89b3c" stroke-width="1.5" stroke-linejoin="round"/>
+                                <line x1="289.8" y1="81.5" x2="292.4" y2="111.5" stroke="#c89b3c" stroke-width="1.6"/>
+                                <line x1="310.2" y1="81.5" x2="307.6" y2="111.5" stroke="#c89b3c" stroke-width="1.6"/>
+                                <g class="live-flame-outer" style="transform-origin: 300px 107px;">
+                                    <path d="M300 86.5 C303.5 92 306 97.5 305 103.5 C304.2 106.8 302.2 108 300 108 C297.8 108 295.8 106.8 295 103.5 C294 97.5 296.5 92 300 86.5 Z" fill="url(#toranFlame)"/>
+                                    <path d="M300 92.5 C302 96.2 302.8 99.5 302.2 102.8 C301.8 105 300.9 106 300 106 C299.1 106 298.2 105 297.8 102.8 C297.2 99.5 298 96.2 300 92.5 Z" fill="#fffdf2" class="live-flame-core"/>
+                                </g>
+                                <path d="M290.5 112 H309.5 L300 120.5 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.4" stroke-linejoin="round"/>
+                                <line x1="300" y1="120.5" x2="300" y2="127" stroke="#c89b3c" stroke-width="1.5" stroke-linecap="round"/>
+                                <circle cx="300" cy="128" r="1.6" fill="#d4a43e"/>
+                            </g>
+
+                            <!-- Right Hanging Brass Lantern (Attached at x=404, y=41) -->
+                            <g class="bell-sway lantern-glow" style="transform-origin: 404px 41px;">
+                                <line x1="404" y1="41" x2="404" y2="57" stroke="#c89b3c" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="404" cy="59.5" r="2.3" fill="none" stroke="#c89b3c" stroke-width="1.5"/>
+                                <circle cx="404" cy="86" r="16" fill="url(#toranHalo)" class="live-fire-glow"/>
+                                <path d="M392 71 C394 65.5 399 63.5 404 62 C409 63.5 414 65.5 416 71 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.3" stroke-linejoin="round"/>
+                                <circle cx="404" cy="61.5" r="1.4" fill="#f4b41a"/>
+                                <path d="M394 71 H414 L411.5 100 H396.5 L394 71 Z" fill="url(#toranGlass)" stroke="#c89b3c" stroke-width="1.4" stroke-linejoin="round"/>
+                                <line x1="394.6" y1="71.5" x2="397" y2="99.5" stroke="#c89b3c" stroke-width="1.5"/>
+                                <line x1="413.4" y1="71.5" x2="411" y2="99.5" stroke="#c89b3c" stroke-width="1.5"/>
+                                <g class="live-flame-outer" style="transform-origin: 404px 95px;">
+                                    <path d="M404 76.5 C407.2 81.5 409.5 86.5 408.5 92 C407.8 95 406 96 404 96 C402 96 400.2 95 399.5 92 C398.5 86.5 400.8 81.5 404 76.5 Z" fill="url(#toranFlame)"/>
+                                    <path d="M404 82 C405.8 85.5 406.6 88.5 406 91.5 C405.6 93.5 404.8 94.5 404 94.5 C403.2 94.5 402.4 93.5 402 91.5 C401.4 88.5 402.2 85.5 404 82 Z" fill="#fffdf2" class="live-flame-core"/>
+                                </g>
+                                <path d="M395.5 100 H412.5 L404 108 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.3" stroke-linejoin="round"/>
+                                <line x1="404" y1="108" x2="404" y2="114" stroke="#c89b3c" stroke-width="1.5" stroke-linecap="round"/>
+                                <circle cx="404" cy="115" r="1.5" fill="#d4a43e"/>
+                            </g>
+                        </svg>
                     </div>
 
                     <!-- Transparent Botanical Corners -->
-                    <img src="./floral-corner.png" alt="" aria-hidden="true" class="hero-reveal pointer-events-none absolute top-10 left-0 w-16 sm:w-20 h-auto opacity-75" style="--delay: 360ms">
-                    <img src="./floral-corner.png" alt="" aria-hidden="true" class="hero-reveal pointer-events-none absolute top-10 right-0 w-16 sm:w-20 h-auto opacity-75 -scale-x-100" style="--delay: 360ms">
+                    <img src="./floral-corner.png" alt="" aria-hidden="true" class="hero-reveal pointer-events-none absolute top-7 sm:top-10 left-0 w-12 sm:w-20 h-auto opacity-55 sm:opacity-75" style="--delay: 360ms">
+                    <img src="./floral-corner.png" alt="" aria-hidden="true" class="hero-reveal pointer-events-none absolute top-7 sm:top-10 right-0 w-12 sm:w-20 h-auto opacity-55 sm:opacity-75 -scale-x-100" style="--delay: 360ms">
 
                     <!-- Sacred Invocations & Shloka (Clean, Unobstructed Header) -->
-                    <div class="relative z-10 px-6 sm:px-10 pt-2">
+                    <div class="relative z-10 px-8 sm:px-10 pt-1 sm:pt-2">
                         <div class="hero-reveal" style="--delay: 120ms">
                             <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-coral">
                                 || Shri Ganeshaya Namah ||
@@ -164,24 +238,26 @@
                     </div>
 
                     <!-- CENTERPIECE: REAL INDIAN MANDALA HALO CENTERED DIRECTLY BEHIND GANPATI + SYMMETRICAL PEACOCKS -->
-                    <div class="hero-reveal relative z-10 mx-auto mt-4 mb-3 max-w-lg px-4 py-3" style="--delay: 420ms">
+                    <div class="hero-reveal relative z-10 mx-auto mt-3 sm:mt-4 mb-2 sm:mb-3 max-w-lg px-2 sm:px-4 py-2 sm:py-3" style="--delay: 420ms">
                         <!-- Real Indian Heritage Prabhamandala Watermark (Centered behind Ganpati) -->
-                        <div data-mandala data-mandala-petals="16" class="mandala-spin pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 sm:w-64 sm:h-64 opacity-25"></div>
+                        <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 sm:w-64 sm:h-64 opacity-25">
+                            <div data-mandala data-mandala-petals="16" class="mandala-spin w-full h-full"></div>
+                        </div>
 
-                        <div class="relative z-10 mx-auto grid max-w-[410px] sm:max-w-[490px] grid-cols-[1fr_auto_1fr] items-center justify-items-center gap-3 sm:gap-5">
-                            <!-- Left Peacock (Circle Removed, Shifted Slightly Left Only) -->
-                            <div data-peacock-interactive role="button" tabindex="0" aria-label="Celebrate with floral shower" title="Tap for floral shower" class="peacock-wrap justify-self-end -translate-x-2 sm:-translate-x-3 -translate-y-1">
-                                <img src="./peacock-motif.png" alt="" aria-hidden="true" class="peacock-flank peacock-alive-left relative z-10 w-20 sm:w-24 h-auto object-contain opacity-92">
+                        <div class="relative z-10 mx-auto grid max-w-[340px] sm:max-w-[500px] grid-cols-[1fr_auto_1fr] items-center justify-items-center gap-2 sm:gap-5">
+                            <!-- Left Peacock (Symmetrical) -->
+                            <div data-peacock-interactive role="button" tabindex="0" aria-label="Celebrate with floral shower" title="Tap for floral shower" class="peacock-wrap justify-self-end">
+                                <img src="./peacock-motif.png" alt="" aria-hidden="true" class="peacock-flank peacock-alive-left relative z-10 w-[70px] sm:w-24 h-auto object-contain opacity-92">
                             </div>
 
                             <!-- Center Ganpati inside Sacred Golden Aura -->
-                            <div class="ganpati-aura float-gentle relative flex h-32 w-28 sm:h-36 sm:w-32 shrink-0 items-center justify-center">
-                                <img src="./ganpati-lineart.png" alt="Lord Ganesha" class="relative z-10 h-28 sm:h-32 w-auto object-contain drop-shadow-sm">
+                            <div class="ganpati-aura float-gentle relative flex h-28 w-24 sm:h-36 sm:w-32 shrink-0 items-center justify-center">
+                                <img src="./ganpati-lineart.png" alt="Lord Ganesha" class="relative z-10 h-24 sm:h-32 w-auto object-contain drop-shadow-sm">
                             </div>
 
-                            <!-- Right Peacock (Circle Removed) -->
+                            <!-- Right Peacock (Symmetrical) -->
                             <div data-peacock-interactive role="button" tabindex="0" aria-label="Celebrate with floral shower" title="Tap for floral shower" class="peacock-wrap justify-self-start">
-                                <img src="./peacock-motif.png" alt="" aria-hidden="true" class="peacock-flank peacock-alive-right relative z-10 w-20 sm:w-24 h-auto object-contain opacity-92">
+                                <img src="./peacock-motif.png" alt="" aria-hidden="true" class="peacock-flank peacock-alive-right relative z-10 w-[70px] sm:w-24 h-auto object-contain opacity-92">
                             </div>
                         </div>
                     </div>
@@ -214,10 +290,10 @@
                 <!-- 3. FULL INVITATION CONTENT (UNROLLS SMOOTHLY ON TAP LIKE A KINGS'-ERA ROYAL DECREE) -->
                 <div id="scroll-unroll-panel" aria-hidden="true" class="scroll-unroll-panel relative z-10">
                     <div class="scroll-unroll-inner">
-                        <div id="unrolled-start" class="px-4 sm:px-7 pb-8 pt-2 space-y-7">
+                        <div id="unrolled-start" class="px-3 sm:px-7 pb-7 sm:pb-8 pt-2 space-y-5 sm:space-y-7">
 
                             <!-- SECTION A: COUPLE ILLUSTRATION, PARENTAGE & SAVE THE DATE -->
-                            <section class="invite-card reveal-card rounded-[26px] p-6 sm:p-8 text-center relative overflow-hidden">
+                            <section class="invite-card reveal-card rounded-[24px] sm:rounded-[26px] p-4 sm:p-8 text-center relative overflow-hidden">
                                 <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-20 sm:w-24 h-auto opacity-80">
                                 <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-20 sm:w-24 h-auto opacity-80 -scale-x-100">
 
@@ -288,7 +364,7 @@
                                 </div>
 
                                 <!-- DAY 1: MANGLIK PRASANGO -->
-                                <article class="invite-card rounded-[26px] p-5 sm:p-7 relative overflow-hidden">
+                                <article class="invite-card rounded-[24px] sm:rounded-[26px] p-4 sm:p-7 relative overflow-hidden">
                                     <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-20 sm:w-24 h-auto opacity-80">
                                     <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-20 sm:w-24 h-auto opacity-80 -scale-x-100">
 
@@ -302,65 +378,65 @@
 
                                     </div>
 
-                                    <div class="relative z-10 grid grid-cols-1 gap-2.5 text-sm">
-                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
-                                            <div class="flex items-center gap-3.5 min-w-0">
-                                                <span class="live-fire-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-amber-50 to-orange-50/90 border border-gold/45 p-1">
+                                    <div class="relative z-10 grid grid-cols-1 gap-2 sm:gap-2.5 text-sm">
+                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="live-fire-badge flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-amber-50 to-orange-50/90 border border-gold/45 p-1">
                                                     <span data-indian-svg="diya" class="w-full h-full"></span>
                                                 </span>
-                                                <span class="font-serif text-lg sm:text-xl font-bold text-maroon leading-tight">Ganesh Sthapana</span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Ganesh Sthapana</span>
                                             </div>
-                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-3 py-1 text-xs font-bold text-maroon whitespace-nowrap">3:00 PM</span>
+                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">3:00 PM</span>
                                         </div>
 
-                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
-                                            <div class="flex items-center gap-3.5 min-w-0">
-                                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-emerald-50/80 to-amber-50/70 border border-gold/35 p-1 shadow-inner">
+                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-emerald-50/80 to-amber-50/70 border border-gold/35 p-1 shadow-inner">
                                                     <span data-indian-svg="mandap" class="w-full h-full"></span>
                                                 </span>
-                                                <span class="font-serif text-lg sm:text-xl font-bold text-maroon leading-tight">Mandap Muhurat</span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Mandap Muhurat</span>
                                             </div>
-                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-3 py-1 text-xs font-bold text-maroon whitespace-nowrap">3:00 PM</span>
+                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">3:00 PM</span>
                                         </div>
 
-                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
-                                            <div class="flex items-center gap-3.5 min-w-0">
-                                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-rose-50/80 to-amber-50/70 border border-gold/35 p-1 shadow-inner">
+                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-rose-50/80 to-amber-50/70 border border-gold/35 p-1 shadow-inner">
                                                     <span data-indian-svg="matli" class="w-full h-full"></span>
                                                 </span>
-                                                <span class="font-serif text-lg sm:text-xl font-bold text-maroon leading-tight">Matli Vadhavna</span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Matli Vadhavna</span>
                                             </div>
-                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-3 py-1 text-xs font-bold text-maroon whitespace-nowrap">3:30 PM</span>
+                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">3:30 PM</span>
                                         </div>
 
-                                        <div class="rounded-2xl border border-sunflower/65 bg-amber-50/80 px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
-                                            <div class="flex items-center gap-3.5 min-w-0">
-                                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-yellow-100/90 to-amber-100/70 border border-sunflower/50 p-1 shadow-inner">
+                                        <div class="rounded-2xl border border-sunflower/65 bg-amber-50/80 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-yellow-100/90 to-amber-100/70 border border-sunflower/50 p-1 shadow-inner">
                                                     <span data-indian-svg="haldi" class="w-full h-full"></span>
                                                 </span>
-                                                <span class="font-serif text-lg sm:text-xl font-bold text-maroon leading-tight">Pithi / Haldi</span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Pithi / Haldi</span>
                                             </div>
-                                            <span class="shrink-0 rounded-full bg-sunflower/30 border border-sunflower/45 px-3 py-1 text-xs font-bold text-maroon whitespace-nowrap">4:00 PM</span>
+                                            <span class="shrink-0 rounded-full bg-sunflower/30 border border-sunflower/45 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">4:00 PM</span>
                                         </div>
 
-                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
-                                            <div class="flex items-center gap-3.5 min-w-0">
-                                                <span class="live-fire-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-orange-50 to-amber-50/90 border border-gold/45 p-1">
+                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="live-fire-badge flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-orange-50 to-amber-50/90 border border-gold/45 p-1">
                                                     <span data-indian-svg="havankund" class="w-full h-full"></span>
                                                 </span>
-                                                <span class="font-serif text-lg sm:text-xl font-bold text-maroon leading-tight">Grahashanti</span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Grahashanti</span>
                                             </div>
-                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-3 py-1 text-xs font-bold text-maroon whitespace-nowrap">4:30 PM</span>
+                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">4:30 PM</span>
                                         </div>
 
-                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
-                                            <div class="flex items-center gap-3.5 min-w-0">
-                                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-amber-50 to-emerald-50/60 border border-gold/35 p-1 shadow-inner">
+                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-amber-50 to-emerald-50/60 border border-gold/35 p-1 shadow-inner">
                                                     <span data-indian-svg="thali" class="w-full h-full"></span>
                                                 </span>
-                                                <span class="font-serif text-lg sm:text-xl font-bold text-maroon leading-tight">Bhojan Samarambh</span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Bhojan Samarambh</span>
                                             </div>
-                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-3 py-1 text-xs font-bold text-maroon whitespace-nowrap">6:30 PM</span>
+                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">6:30 PM</span>
                                         </div>
                                     </div>
 
@@ -370,8 +446,10 @@
                                 </article>
 
                                 <!-- DAY 2: SHUBH VIVAH (STACKED DIRECTLY BELOW DAY 1) -->
-                                <article class="invite-card rounded-[26px] p-5 sm:p-7 relative overflow-hidden">
-                                    <div data-mandala data-mandala-petals="14" class="mandala-spin-reverse pointer-events-none absolute -bottom-16 left-1/2 -translate-x-1/2 w-64 h-64 opacity-15"></div>
+                                <article class="invite-card rounded-[24px] sm:rounded-[26px] p-4 sm:p-7 relative overflow-hidden">
+                                    <div class="pointer-events-none absolute -bottom-16 left-1/2 -translate-x-1/2 w-64 h-64 opacity-15">
+                                        <div data-mandala data-mandala-petals="14" class="mandala-spin-reverse w-full h-full"></div>
+                                    </div>
                                     <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-20 sm:w-24 h-auto opacity-80">
                                     <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-20 sm:w-24 h-auto opacity-80 -scale-x-100">
 
@@ -419,7 +497,7 @@
                             </section>
 
                             <!-- SECTION C: HORIZONTAL NIMANTRAK & AASHIRVACHAN CARDS -->
-                            <section class="invite-card reveal-card rounded-[26px] p-5 sm:p-7 relative overflow-hidden">
+                            <section class="invite-card reveal-card rounded-[24px] sm:rounded-[26px] p-4 sm:p-7 relative overflow-hidden">
                                 <!-- Botanical Corners Framed Cleanly at Top (Never Extending into Inner Cards) -->
                                 <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-16 sm:w-20 h-auto opacity-75">
                                 <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-16 sm:w-20 h-auto opacity-75 -scale-x-100">
@@ -445,35 +523,35 @@
                                         </p>
 
                                         <!-- Each Host on Own Line with Their Phone Number -->
-                                        <div class="mt-3.5 space-y-2.5">
-                                            <div class="flex items-center justify-between gap-2.5 rounded-xl border border-gold/30 bg-amber-50/45 px-3.5 py-2.5">
-                                                <span class="text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Dr. Rajeshkumar Prabhudas Patel</span>
-                                                <a href="tel:+917270044445" class="w-[116px] sm:w-[124px] shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
-                                                    <i data-lucide="phone" class="h-3.5 w-3.5"></i>
+                                        <div class="mt-3.5 space-y-2 sm:space-y-2.5">
+                                            <div class="flex items-center justify-between gap-2 rounded-xl border border-gold/30 bg-amber-50/45 px-2.5 sm:px-3.5 py-2.5">
+                                                <span class="min-w-0 flex-1 text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Dr. Rajeshkumar Prabhudas Patel</span>
+                                                <a href="tel:+917270044445" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
+                                                    <i data-lucide="phone" class="h-3 w-3 sm:h-3.5 sm:w-3.5"></i>
                                                     <span>72700 44445</span>
                                                 </a>
                                             </div>
 
-                                            <div class="flex items-center justify-between gap-2.5 rounded-xl border border-gold/30 bg-amber-50/45 px-3.5 py-2.5">
-                                                <span class="text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Jigishaben Rajeshkumar Patel</span>
-                                                <a href="tel:+917270044446" class="w-[116px] sm:w-[124px] shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
-                                                    <i data-lucide="phone" class="h-3.5 w-3.5"></i>
+                                            <div class="flex items-center justify-between gap-2 rounded-xl border border-gold/30 bg-amber-50/45 px-2.5 sm:px-3.5 py-2.5">
+                                                <span class="min-w-0 flex-1 text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Jigishaben Rajeshkumar Patel</span>
+                                                <a href="tel:+917270044446" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
+                                                    <i data-lucide="phone" class="h-3 w-3 sm:h-3.5 sm:w-3.5"></i>
                                                     <span>72700 44446</span>
                                                 </a>
                                             </div>
 
-                                            <div class="flex items-center justify-between gap-2.5 rounded-xl border border-gold/30 bg-amber-50/45 px-3.5 py-2.5">
-                                                <span class="text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Dr. Mihirkumar Rajeshkumar Patel</span>
-                                                <a href="tel:+917270044447" class="w-[116px] sm:w-[124px] shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
-                                                    <i data-lucide="phone" class="h-3.5 w-3.5"></i>
+                                            <div class="flex items-center justify-between gap-2 rounded-xl border border-gold/30 bg-amber-50/45 px-2.5 sm:px-3.5 py-2.5">
+                                                <span class="min-w-0 flex-1 text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Dr. Mihirkumar Rajeshkumar Patel</span>
+                                                <a href="tel:+917270044447" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
+                                                    <i data-lucide="phone" class="h-3 w-3 sm:h-3.5 sm:w-3.5"></i>
                                                     <span>72700 44447</span>
                                                 </a>
                                             </div>
 
-                                            <div class="flex items-center justify-between gap-2.5 rounded-xl border border-gold/30 bg-amber-50/45 px-3.5 py-2.5">
-                                                <span class="text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Kajal Mihirkumar Patel</span>
-                                                <a href="tel:+918866861123" class="w-[116px] sm:w-[124px] shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
-                                                    <i data-lucide="phone" class="h-3.5 w-3.5"></i>
+                                            <div class="flex items-center justify-between gap-2 rounded-xl border border-gold/30 bg-amber-50/45 px-2.5 sm:px-3.5 py-2.5">
+                                                <span class="min-w-0 flex-1 text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Kajal Mihirkumar Patel</span>
+                                                <a href="tel:+918866861123" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
+                                                    <i data-lucide="phone" class="h-3 w-3 sm:h-3.5 sm:w-3.5"></i>
                                                     <span>88668 61123</span>
                                                 </a>
                                             </div>
@@ -516,9 +594,9 @@
                             </section>
 
                             <!-- SECTION D: TAHUKO (SWEET NOTE CARD) -->
-                            <section class="invite-card reveal-card rounded-[26px] p-6 sm:p-7 text-center relative overflow-hidden bg-gradient-to-b from-amber-50/90 to-ivory">
-                                <img src="./sunflower.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-3 left-3 w-11 h-11 object-contain opacity-90">
-                                <img src="./sunflower.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-3 right-3 w-11 h-11 object-contain opacity-90">
+                            <section class="invite-card reveal-card rounded-[24px] sm:rounded-[26px] p-5 sm:p-7 text-center relative overflow-hidden bg-gradient-to-b from-amber-50/90 to-ivory">
+                                <img src="./sunflower.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-2.5 left-2.5 sm:top-3 sm:left-3 w-8 h-8 sm:w-11 sm:h-11 object-contain opacity-85 sm:opacity-90">
+                                <img src="./sunflower.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-8 h-8 sm:w-11 sm:h-11 object-contain opacity-85 sm:opacity-90">
 
                                 <div class="relative z-10 max-w-md mx-auto">
                                     <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">Tahuko</p>
@@ -532,7 +610,7 @@
                             </section>
 
                             <!-- SECTION E: THE VENUES CARD (DIRECT GOOGLE MAPS INTEGRATION) -->
-                            <section class="invite-card reveal-card rounded-[26px] p-6 sm:p-7 text-center relative overflow-hidden">
+                            <section class="invite-card reveal-card rounded-[24px] sm:rounded-[26px] p-4 sm:p-7 text-center relative overflow-hidden">
                                 <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-20 h-auto opacity-80 -scale-x-100">
 
                                 <div class="relative z-10">
@@ -568,12 +646,14 @@
                             </section>
 
                             <!-- SECTION F: ROYAL MAROON FOOTER -->
-                            <footer class="reveal-card rounded-[26px] bg-gradient-to-b from-maroon to-deepmaroon p-7 sm:p-8 text-center text-[#fdfaf3] shadow-2xl border-2 border-gold/60 relative overflow-hidden">
+                            <footer class="reveal-card rounded-[24px] sm:rounded-[26px] bg-gradient-to-b from-maroon to-deepmaroon p-5 sm:p-8 text-center text-[#fdfaf3] shadow-2xl border-2 border-gold/60 relative overflow-hidden">
                                 <div class="relative z-10">
                                     <!-- TM Gold Monogram Perfectly Centered Inside Rotating Indian Mandala Watermark -->
-                                    <div class="relative mx-auto mb-4 flex h-44 w-44 sm:h-48 sm:w-48 items-center justify-center">
-                                        <div data-mandala data-mandala-petals="16" class="mandala-spin pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-44 sm:w-48 sm:h-48 opacity-30"></div>
-                                        <img src="./tm-monogram-gold.png" alt="Tejas &amp; Mouli Monogram" class="relative z-10 h-24 sm:h-28 w-auto object-contain drop-shadow">
+                                    <div class="relative mx-auto mb-3 sm:mb-4 flex h-36 w-36 sm:h-48 sm:w-48 items-center justify-center">
+                                        <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 sm:w-48 sm:h-48 opacity-30">
+                                            <div data-mandala data-mandala-petals="16" class="mandala-spin w-full h-full"></div>
+                                        </div>
+                                        <img src="./tm-monogram-gold.png" alt="Tejas &amp; Mouli Monogram" class="relative z-10 h-20 sm:h-28 w-auto object-contain drop-shadow">
                                     </div>
 
                                     <p class="font-serif text-lg sm:text-xl italic text-amber-200">
@@ -582,14 +662,6 @@
                                     <p class="mt-1.5 text-sm font-medium text-[#fdfaf3]/95">
                                         Your gracious presence and heartfelt blessings are our most precious gift.
                                     </p>
-
-                                    <!-- Share Invitation CTA -->
-                                    <div class="mt-5">
-                                        <button id="share-invite-btn" type="button" class="inline-flex items-center gap-2 rounded-full border border-gold/75 bg-ivory/10 px-5 py-2 text-xs font-semibold tracking-wider text-amber-100 hover:bg-ivory/20 active:scale-95 transition cursor-pointer">
-                                            <i data-lucide="share-2" class="h-3.5 w-3.5 text-sunflower"></i>
-                                            <span>Share Invitation</span>
-                                        </button>
-                                    </div>
 
                                     <div class="gold-divider my-5 opacity-75">
                                         <span class="h-2 w-2 rotate-45 bg-sunflower"></span>
@@ -609,7 +681,6 @@
             <!-- BOTTOM ANTIQUE-GOLD MAHARAJA SCROLL ROD -->
             <div id="bottom-scroll-rod" class="scroll-rod h-7 w-full rounded-full relative z-20 flex items-center justify-between px-1">
                 <span class="scroll-finial h-9 w-4 rounded-full"></span>
-                <span class="h-1.5 w-24 rounded-full bg-amber-100/45"></span>
                 <span class="scroll-finial h-9 w-4 rounded-full"></span>
             </div>
 

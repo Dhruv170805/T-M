@@ -7,6 +7,7 @@ import { initPetals } from './utils/petals';
 import { initRoyalAudio } from './utils/royalAudio';
 import { initSmartMapButtons } from './utils/smartMaps';
 import { downloadICS, initCalendarModal, showToast, type WeddingDay } from './utils/calendar';
+import { generateSingleScrollPdf } from './utils/pdfGenerator';
 
 interface ReadingScrollController {
   startReadingScroll: () => void;
@@ -63,6 +64,7 @@ function initReadingAutoScroll(): ReadingScrollController {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const syncPill = (): void => {
+    document.documentElement.classList.toggle('is-auto-scrolling', scrolling);
     if (!pillBtn) return;
     pillBtn.classList.toggle('hidden', !unlocked);
     pillBtn.classList.toggle('is-active', scrolling);
@@ -111,7 +113,7 @@ function initReadingAutoScroll(): ReadingScrollController {
         document.documentElement.scrollHeight - window.innerHeight
       );
       if (window.scrollY < maxScroll - 2) {
-        window.scrollTo({ top: window.scrollY + wholePx, behavior: 'instant' as ScrollBehavior });
+        window.scrollBy(0, wholePx);
       } else {
         stopReadingScroll(false);
         return;
@@ -251,28 +253,42 @@ function initInteractivePeacocks(onFlourish: () => void): void {
   });
 }
 
-function initShareButton(): void {
-  const shareBtn = document.getElementById('share-invite-btn');
-  if (!shareBtn) return;
+function initPdfGenerator(onBeforePrint: () => void): void {
+  const pdfBtn = document.getElementById('download-pdf-btn') as HTMLButtonElement | null;
+  if (!pdfBtn) return;
 
-  shareBtn.addEventListener('click', async () => {
-    const shareData = {
-      title: 'Tejas & Mouli — Royal Wedding Invitation',
-      text: 'You are warmly invited to celebrate the Shubh Vivah of Tejas & Mouli (Feb 1–2, 2027).',
-      url: window.location.href,
-    };
+  let generating = false;
+
+  pdfBtn.addEventListener('click', async () => {
+    if (generating) return;
+    generating = true;
+    pdfBtn.disabled = true;
+    pdfBtn.classList.add('opacity-70', 'cursor-wait');
 
     try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast('Invitation link copied to clipboard!');
-      } else {
-        showToast('Copy the page link from your browser bar to share.');
-      }
-    } catch {
-      // User cancelled share sheet
+      await generateSingleScrollPdf(() => {
+        onBeforePrint();
+
+        const closedState = document.getElementById('scroll-closed-state');
+        const unrollPanel = document.getElementById('scroll-unroll-panel');
+        const scrollShell = document.getElementById('royal-scroll-shell');
+
+        scrollShell?.classList.add('is-unrolled');
+        closedState?.classList.add('hidden');
+        if (unrollPanel) {
+          unrollPanel.classList.add('is-open');
+          unrollPanel.setAttribute('aria-hidden', 'false');
+          mountIndianSvgsLazy(INDIAN_SVG_COLLECTION, unrollPanel);
+        }
+
+        document.querySelectorAll<HTMLElement>('.reveal-card').forEach((card) => {
+          card.classList.add('visible');
+        });
+      });
+    } finally {
+      generating = false;
+      pdfBtn.disabled = false;
+      pdfBtn.classList.remove('opacity-70', 'cursor-wait');
     }
   });
 }
@@ -284,11 +300,14 @@ function bootstrap(): void {
   initScrollReveal();
   initCalendarModal();
   initSmartMapButtons();
-  initShareButton();
 
   const audio = initRoyalAudio('toggle-audio');
   const readingScroll = initReadingAutoScroll();
   const { spawnBurst } = initPetals('petals-canvas', 'toggle-petals');
+
+  initPdfGenerator(() => {
+    readingScroll.stopReadingScroll(false);
+  });
 
   initRoyalScroll(() => {
     spawnBurst();

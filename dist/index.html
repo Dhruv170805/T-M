@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tejash &amp; Mauli — Wedding Invitation</title>
-    <link rel="icon" type="image/png" href="tm-monogram.png">
-    <link rel="apple-touch-icon" href="tm-monogram.png">
-    <meta name="description" content="Join us on 1st &amp; 2nd Feb 2027 in Ode &amp; Anand to bless Tejash &amp; Mauli.">
-    <meta property="og:title" content="Tejash &amp; Mauli — Wedding Invitation">
-    <meta property="og:description" content="Join us on 1st &amp; 2nd Feb 2027 in Ode &amp; Anand to bless Tejash &amp; Mauli.">
-    <meta property="og:image" content="tm-monogram.png">
+    <title>Tejas &amp; Mouli — Wedding Invitation</title>
+    <link rel="icon" type="image/png" href="./tm-monogram.png">
+    <link rel="apple-touch-icon" href="./tm-monogram.png">
+    <meta name="description" content="Join us on 1st &amp; 2nd Feb 2027 in Ode &amp; Anand to bless Tejas &amp; Mouli.">
+    <meta property="og:title" content="Tejas &amp; Mouli — Wedding Invitation">
+    <meta property="og:description" content="Join us on 1st &amp; 2nd Feb 2027 in Ode &amp; Anand to bless Tejas &amp; Mouli.">
+    <meta property="og:image" content="./tm-monogram.png">
     <meta property="og:type" content="website">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-CLi03Y3F.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BpUlktXr.css">
+  <script type="module" crossorigin src="./assets/index-CPKC4Z12.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CrzkAyPZ.css">
 </head>
 <body class="royal-bg min-h-screen antialiased selection:bg-sunflower/30 selection:text-maroon">
 
@@ -29,13 +29,43 @@
         Event saved to your calendar file!
     </div>
 
-    <!-- Floating Petal Toggle -->
-    <button id="toggle-petals" aria-label="Toggle falling petals" aria-pressed="true" title="Toggle Petals" class="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition">
-        <i data-lucide="flower-2" class="h-5 w-5"></i>
-    </button>
+    <!-- Floating Ceremonial Controls (PDF + Audio + Reading Auto-Scroll + Petals) -->
+    <div class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 sm:right-5 z-50 flex flex-col items-end gap-2 sm:gap-2.5">
+        <button id="toggle-autoscroll" type="button" aria-label="Toggle reading auto-scroll" aria-pressed="false" class="hidden max-w-[calc(100vw-2rem)] items-center gap-1.5 rounded-full border border-gold/80 bg-ivory/95 px-3 py-1.5 sm:px-3.5 sm:py-2 text-[10px] sm:text-[11px] font-semibold text-maroon shadow-lg backdrop-blur hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer whitespace-nowrap">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-coral animate-pulse"></span>
+            <span id="autoscroll-label" class="truncate">Auto Reading</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <button id="download-pdf-btn" type="button" aria-label="Save invitation as PDF" title="Save as PDF" class="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
+                <i data-lucide="file-down" class="h-4 w-4"></i>
+            </button>
+
+            <button id="toggle-audio" type="button" aria-label="Toggle ceremonial music" aria-pressed="true" title="Toggle Ceremonial Music" class="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
+                <span class="audio-icon-on inline-flex items-center justify-center" aria-hidden="true">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                </span>
+                <span class="audio-icon-off inline-flex items-center justify-center" aria-hidden="true">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="22" y1="9" x2="16" y2="15"></line>
+                        <line x1="16" y1="9" x2="22" y2="15"></line>
+                    </svg>
+                </span>
+            </button>
+
+            <button id="toggle-petals" type="button" aria-label="Toggle falling petals" aria-pressed="true" title="Toggle Petals" class="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
+                <i data-lucide="flower-2" class="h-5 w-5"></i>
+            </button>
+        </div>
+    </div>
 
     <!-- Calendar Modal (Google Calendar + Apple/Outlook .ics) -->
-    <div id="calendar-modal" role="dialog" aria-modal="true" aria-labelledby="calendar-modal-title" aria-hidden="true" class="is-hidden invisible fixed inset-0 z-50 flex items-center justify-center bg-deepmaroon/55 backdrop-blur-sm px-4">
+    <div id="calendar-modal" role="dialog" aria-modal="true" aria-labelledby="calendar-modal-title" aria-hidden="true" style="display: none;" class="is-hidden invisible fixed inset-0 z-50 flex items-center justify-center bg-deepmaroon/55 backdrop-blur-sm px-4">
         <div class="invite-card relative w-full max-w-sm rounded-[26px] p-6 text-center">
             <button id="close-calendar-modal-btn" aria-label="Close calendar modal" class="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 bg-ivory text-maroon hover:bg-maroon hover:text-[#fdfaf3] transition">
                 <i data-lucide="x" class="h-4 w-4"></i>
@@ -43,7 +73,7 @@
 
             <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-coral">Save The Date</p>
             <h3 id="calendar-modal-title" class="mt-1 font-display text-xl font-bold text-maroon">Add to Calendar</h3>
-            <p class="mt-1 text-xs text-slateink/75">Choose your preferred calendar for Tejash &amp; Mauli&rsquo;s celebrations</p>
+            <p class="mt-1 text-xs text-slateink/75">Choose your preferred calendar for Tejas &amp; Mouli&rsquo;s celebrations</p>
 
             <div class="mt-5 space-y-3 text-left">
                 <div class="rounded-2xl border border-gold/45 bg-ivory/90 p-3.5">
@@ -77,457 +107,586 @@
         </div>
     </div>
 
-    <!-- ==================== MAIN INVITATION FLOW (TOP TO BOTTOM) ==================== -->
-    <main class="relative z-10 mx-auto max-w-2xl px-3.5 sm:px-5 pb-20 pt-0 space-y-7">
+    <!-- ==================== KINGS'-ERA ROYAL INDIAN SCROLL INVITATION ==================== -->
+    <main class="relative z-10 mx-auto w-full max-w-[540px] sm:max-w-[700px] lg:max-w-[740px] px-2.5 sm:px-5 pt-3 pb-20 sm:py-6">
+        <div id="royal-scroll-shell" class="relative flex flex-col items-center">
 
-        <!-- 1. HERO BLESSING CARD (Ganpati on Pink Lotus + Heritage Palace & Peacocks) -->
-        <section class="invite-card reveal-card visible rounded-b-[28px] rounded-t-none border-t-0 pt-0 pb-0 px-0 text-center relative overflow-hidden">
-            <!-- Scalloped Golden Arch + Marigold Garlands + Swaying Brass Bells -->
-            <div class="relative pointer-events-none select-none overflow-hidden">
-                <svg class="w-full h-14 sm:h-16" viewBox="0 0 600 72" preserveAspectRatio="none" fill="none">
-                    <path d="M0 0 Q75 42 150 0 Q225 42 300 0 Q375 42 450 0 Q525 42 600 0" stroke="#2d5a3c" stroke-width="10" stroke-linecap="round"/>
-                    <path d="M0 2 Q75 44 150 2 Q225 44 300 2 Q375 44 450 2 Q525 44 600 2" stroke="#f4b41a" stroke-width="6" stroke-dasharray="1 10" stroke-linecap="round"/>
-                    <path d="M0 6 Q75 48 150 6 Q225 48 300 6 Q375 48 450 6 Q525 48 600 6" stroke="#d94e32" stroke-width="4" stroke-dasharray="1 16" stroke-linecap="round"/>
-                </svg>
-
-                <div class="flex items-start justify-around -mt-6 px-6 h-14">
-                    <div class="bell-sway flex flex-col items-center">
-                        <span class="h-4 w-0.5 bg-gold"></span>
-                        <span class="h-2 w-2 rounded-full bg-sunflower border border-maroon -mt-1"></span>
-                        <svg class="h-6 w-6 text-gold drop-shadow -mt-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 0 0-2 2v1.1C7.1 5.9 5 8.6 5 12v5l-2 2v1h18v-1l-2-2v-5c0-3.4-2.1-6.1-5-6.9V4a2 2 0 0 0-2-2zm0 20a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22z"/></svg>
-                    </div>
-                    <div class="bell-sway-delay flex flex-col items-center">
-                        <span class="h-6 w-0.5 bg-gold"></span>
-                        <span class="h-2 w-2 rounded-full bg-coral border border-gold -mt-1"></span>
-                        <svg class="h-7 w-7 text-gold drop-shadow -mt-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 0 0-2 2v1.1C7.1 5.9 5 8.6 5 12v5l-2 2v1h18v-1l-2-2v-5c0-3.4-2.1-6.1-5-6.9V4a2 2 0 0 0-2-2zm0 20a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22z"/></svg>
-                    </div>
-                    <div class="bell-sway flex flex-col items-center">
-                        <span class="h-4 w-0.5 bg-gold"></span>
-                        <span class="h-2 w-2 rounded-full bg-sunflower border border-maroon -mt-1"></span>
-                        <svg class="h-6 w-6 text-gold drop-shadow -mt-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 0 0-2 2v1.1C7.1 5.9 5 8.6 5 12v5l-2 2v1h18v-1l-2-2v-5c0-3.4-2.1-6.1-5-6.9V4a2 2 0 0 0-2-2zm0 20a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22z"/></svg>
-                    </div>
-                </div>
+            <!-- TOP ANTIQUE-GOLD MAHARAJA SCROLL ROD -->
+            <div class="scroll-rod h-6 sm:h-7 w-full rounded-full relative z-20 flex items-center justify-between px-1">
+                <span class="scroll-finial h-8 sm:h-9 w-3.5 sm:w-4 rounded-full"></span>
+                <span class="scroll-finial h-8 sm:h-9 w-3.5 sm:w-4 rounded-full"></span>
             </div>
 
-            <!-- Procedural SVG.js Mandala Watermark -->
-            <div data-mandala data-mandala-petals="14" class="mandala-spin pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-80 h-80 opacity-15"></div>
+            <!-- ROYAL PARCHMENT SCROLL BODY -->
+            <div class="royal-parchment w-[94%] relative overflow-hidden">
 
-            <!-- Top Invocations & Shloka -->
-            <div class="relative z-10 px-6 sm:px-10 pt-2">
-                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">
-                    || Shri Ganeshaya Namah ||
-                </p>
-                <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-maroon/80 mt-0.5">
-                    Jay Shri Vihod Maa &bull; Jay Shri Krishna
-                </p>
+                <!-- 1. HERO BLESSING HEADER (ALWAYS VISIBLE AT TOP OF SCROLL) -->
+                <header data-hero-card class="relative text-center pb-2 overflow-hidden">
+                    <!-- Mughal Scalloped Heritage Arch + Real SVG Glowing Brass Lanterns -->
+                    <div class="relative pointer-events-none select-none overflow-visible">
+                        <svg class="w-full h-auto aspect-[600/136]" viewBox="0 0 600 136" preserveAspectRatio="xMidYMin meet" fill="none" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="toranHalo" cx="50%" cy="54%" r="48%">
+                                    <stop offset="0%" stop-color="#ffd54f" stop-opacity="0.85"/>
+                                    <stop offset="55%" stop-color="#ff9800" stop-opacity="0.32"/>
+                                    <stop offset="100%" stop-color="#ff6b00" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="toranGold" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#faebb2"/>
+                                    <stop offset="40%" stop-color="#d4a43e"/>
+                                    <stop offset="80%" stop-color="#8f5f14"/>
+                                    <stop offset="100%" stop-color="#593707"/>
+                                </linearGradient>
+                                <linearGradient id="toranMaroon" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#a62121"/>
+                                    <stop offset="60%" stop-color="#7a1919"/>
+                                    <stop offset="100%" stop-color="#4d0d0d"/>
+                                </linearGradient>
+                                <linearGradient id="toranGlass" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fffdf2"/>
+                                    <stop offset="60%" stop-color="#fff3c4"/>
+                                    <stop offset="100%" stop-color="#ffe082"/>
+                                </linearGradient>
+                                <linearGradient id="toranFlame" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="35%" stop-color="#ffe082"/>
+                                    <stop offset="75%" stop-color="#ff8f00"/>
+                                    <stop offset="100%" stop-color="#d84315"/>
+                                </linearGradient>
+                            </defs>
 
-                <p class="mt-3 font-serif text-base sm:text-lg italic text-maroon max-w-md mx-auto leading-relaxed">
-                    &ldquo;Vakratunda Mahakaya Suryakoti Samaprabha,<br>
-                    Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada.&rdquo;
-                </p>
+                            <!-- Scalloped Heritage Toran Canopy -->
+                            <path d="M0 0 H600 V24 C540 24 510 46 460 38 C420 31 395 52 350 44 C324 39 312 52 300 56 C288 52 276 39 250 44 C205 52 180 31 140 38 C90 46 60 24 0 24 Z" fill="#7a1919" fill-opacity="0.07"/>
+                            <path d="M0 24 C60 24 90 46 140 38 C180 31 205 52 250 44 C276 39 288 52 300 56 C312 52 324 39 350 44 C395 52 420 31 460 38 C510 46 540 24 600 24" stroke="#c89b3c" stroke-width="2" stroke-linecap="round"/>
 
-                <!-- Lord Ganesha on Blooming Pink Lotus -->
-                <div class="my-4 flex justify-center">
-                    <div class="float-gentle relative flex h-40 w-40 sm:h-44 sm:w-44 items-center justify-center">
-                        <div class="absolute inset-2 rounded-full bg-gradient-to-b from-amber-200/65 via-rose-200/30 to-transparent blur-md"></div>
-                        <div data-indian-svg="balaGanesha" data-svg-class="relative z-10 h-40 w-40 sm:h-44 sm:w-44 drop-shadow-md"></div>
+                            <!-- Left Hanging Brass Lantern (Attached at x=196, y=41) -->
+                            <g class="bell-sway lantern-glow" style="transform-origin: 196px 41px;">
+                                <line x1="196" y1="41" x2="196" y2="57" stroke="#c89b3c" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="196" cy="59.5" r="2.3" fill="none" stroke="#c89b3c" stroke-width="1.5"/>
+                                <circle cx="196" cy="86" r="16" fill="url(#toranHalo)" class="live-fire-glow"/>
+                                <path d="M184 71 C186 65.5 191 63.5 196 62 C201 63.5 206 65.5 208 71 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.3" stroke-linejoin="round"/>
+                                <circle cx="196" cy="61.5" r="1.4" fill="#f4b41a"/>
+                                <path d="M186 71 H206 L203.5 100 H188.5 L186 71 Z" fill="url(#toranGlass)" stroke="#c89b3c" stroke-width="1.4" stroke-linejoin="round"/>
+                                <line x1="186.6" y1="71.5" x2="189" y2="99.5" stroke="#c89b3c" stroke-width="1.5"/>
+                                <line x1="205.4" y1="71.5" x2="203" y2="99.5" stroke="#c89b3c" stroke-width="1.5"/>
+                                <g class="live-flame-outer" style="transform-origin: 196px 95px;">
+                                    <path d="M196 76.5 C199.2 81.5 201.5 86.5 200.5 92 C199.8 95 198 96 196 96 C194 96 192.2 95 191.5 92 C190.5 86.5 192.8 81.5 196 76.5 Z" fill="url(#toranFlame)"/>
+                                    <path d="M196 82 C197.8 85.5 198.6 88.5 198 91.5 C197.6 93.5 196.8 94.5 196 94.5 C195.2 94.5 194.4 93.5 194 91.5 C193.4 88.5 194.2 85.5 196 82 Z" fill="#fffdf2" class="live-flame-core"/>
+                                </g>
+                                <path d="M187.5 100 H204.5 L196 108 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.3" stroke-linejoin="round"/>
+                                <line x1="196" y1="108" x2="196" y2="114" stroke="#c89b3c" stroke-width="1.5" stroke-linecap="round"/>
+                                <circle cx="196" cy="115" r="1.5" fill="#d4a43e"/>
+                            </g>
+
+                            <!-- Center Hanging Brass Lantern (Attached at x=300, y=56) -->
+                            <g class="bell-sway-delay lantern-glow" style="transform-origin: 300px 56px;">
+                                <line x1="300" y1="56" x2="300" y2="66" stroke="#c89b3c" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="300" cy="68.5" r="2.5" fill="none" stroke="#c89b3c" stroke-width="1.5"/>
+                                <circle cx="300" cy="97" r="18" fill="url(#toranHalo)" class="live-fire-glow"/>
+                                <path d="M287 81 C289.2 75 294.5 72.8 300 71 C305.5 72.8 310.8 75 313 81 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.4" stroke-linejoin="round"/>
+                                <circle cx="300" cy="70.5" r="1.6" fill="#f4b41a"/>
+                                <path d="M289 81 H311 L308.2 112 H291.8 L289 81 Z" fill="url(#toranGlass)" stroke="#c89b3c" stroke-width="1.5" stroke-linejoin="round"/>
+                                <line x1="289.8" y1="81.5" x2="292.4" y2="111.5" stroke="#c89b3c" stroke-width="1.6"/>
+                                <line x1="310.2" y1="81.5" x2="307.6" y2="111.5" stroke="#c89b3c" stroke-width="1.6"/>
+                                <g class="live-flame-outer" style="transform-origin: 300px 107px;">
+                                    <path d="M300 86.5 C303.5 92 306 97.5 305 103.5 C304.2 106.8 302.2 108 300 108 C297.8 108 295.8 106.8 295 103.5 C294 97.5 296.5 92 300 86.5 Z" fill="url(#toranFlame)"/>
+                                    <path d="M300 92.5 C302 96.2 302.8 99.5 302.2 102.8 C301.8 105 300.9 106 300 106 C299.1 106 298.2 105 297.8 102.8 C297.2 99.5 298 96.2 300 92.5 Z" fill="#fffdf2" class="live-flame-core"/>
+                                </g>
+                                <path d="M290.5 112 H309.5 L300 120.5 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.4" stroke-linejoin="round"/>
+                                <line x1="300" y1="120.5" x2="300" y2="127" stroke="#c89b3c" stroke-width="1.5" stroke-linecap="round"/>
+                                <circle cx="300" cy="128" r="1.6" fill="#d4a43e"/>
+                            </g>
+
+                            <!-- Right Hanging Brass Lantern (Attached at x=404, y=41) -->
+                            <g class="bell-sway lantern-glow" style="transform-origin: 404px 41px;">
+                                <line x1="404" y1="41" x2="404" y2="57" stroke="#c89b3c" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="404" cy="59.5" r="2.3" fill="none" stroke="#c89b3c" stroke-width="1.5"/>
+                                <circle cx="404" cy="86" r="16" fill="url(#toranHalo)" class="live-fire-glow"/>
+                                <path d="M392 71 C394 65.5 399 63.5 404 62 C409 63.5 414 65.5 416 71 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.3" stroke-linejoin="round"/>
+                                <circle cx="404" cy="61.5" r="1.4" fill="#f4b41a"/>
+                                <path d="M394 71 H414 L411.5 100 H396.5 L394 71 Z" fill="url(#toranGlass)" stroke="#c89b3c" stroke-width="1.4" stroke-linejoin="round"/>
+                                <line x1="394.6" y1="71.5" x2="397" y2="99.5" stroke="#c89b3c" stroke-width="1.5"/>
+                                <line x1="413.4" y1="71.5" x2="411" y2="99.5" stroke="#c89b3c" stroke-width="1.5"/>
+                                <g class="live-flame-outer" style="transform-origin: 404px 95px;">
+                                    <path d="M404 76.5 C407.2 81.5 409.5 86.5 408.5 92 C407.8 95 406 96 404 96 C402 96 400.2 95 399.5 92 C398.5 86.5 400.8 81.5 404 76.5 Z" fill="url(#toranFlame)"/>
+                                    <path d="M404 82 C405.8 85.5 406.6 88.5 406 91.5 C405.6 93.5 404.8 94.5 404 94.5 C403.2 94.5 402.4 93.5 402 91.5 C401.4 88.5 402.2 85.5 404 82 Z" fill="#fffdf2" class="live-flame-core"/>
+                                </g>
+                                <path d="M395.5 100 H412.5 L404 108 Z" fill="url(#toranMaroon)" stroke="#c89b3c" stroke-width="1.3" stroke-linejoin="round"/>
+                                <line x1="404" y1="108" x2="404" y2="114" stroke="#c89b3c" stroke-width="1.5" stroke-linecap="round"/>
+                                <circle cx="404" cy="115" r="1.5" fill="#d4a43e"/>
+                            </g>
+                        </svg>
                     </div>
-                </div>
-            </div>
 
-            <!-- Heritage Palace Domes, Palms & Two Blue-Green Peacocks -->
-            <div data-indian-svg="palacePeacocks" class="relative z-10 w-full -mt-4 pointer-events-none"></div>
-        </section>
+                    <!-- Transparent Botanical Corners -->
+                    <img src="./floral-corner.png" alt="" aria-hidden="true" class="hero-reveal pointer-events-none absolute top-7 sm:top-10 left-0 w-12 sm:w-20 h-auto opacity-55 sm:opacity-75" style="--delay: 360ms">
+                    <img src="./floral-corner.png" alt="" aria-hidden="true" class="hero-reveal pointer-events-none absolute top-7 sm:top-10 right-0 w-12 sm:w-20 h-auto opacity-55 sm:opacity-75 -scale-x-100" style="--delay: 360ms">
 
-        <!-- 2. INTERACTIVE UNROLLING ROYAL SCROLL (CENTERPIECE) -->
-        <section class="reveal-card relative flex flex-col items-center">
-            <!-- Top Metallic Gold Scroll Rod -->
-            <div class="scroll-rod h-6 w-full rounded-full relative z-20 flex items-center justify-between px-1">
-                <span class="h-8 w-3.5 rounded-full bg-gradient-to-b from-[#e8c973] to-[#4a320b] shadow-md"></span>
-                <span class="h-8 w-3.5 rounded-full bg-gradient-to-b from-[#e8c973] to-[#4a320b] shadow-md"></span>
-            </div>
+                    <!-- Sacred Invocations & Shloka (Clean, Unobstructed Header) -->
+                    <div class="relative z-10 px-8 sm:px-10 pt-1 sm:pt-2">
+                        <div class="hero-reveal" style="--delay: 120ms">
+                            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-coral">
+                                || Shri Ganeshaya Namah ||
+                            </p>
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-maroon/80 mt-0.5">
+                                Jay Shri Vihod Maa &bull; Jay Shri Krishna
+                            </p>
+                        </div>
 
-            <!-- Parchment Scroll Body -->
-            <div class="w-[93%] bg-gradient-to-b from-[#fffdf8] via-[#fdf9ee] to-[#faf2e1] border-x-2 border-gold/55 shadow-2xl px-5 sm:px-8 py-7 text-center relative overflow-hidden">
-                <!-- Floral Corner Bouquets -->
-                <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-24 sm:w-28 h-auto opacity-85">
-                <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-24 sm:w-28 h-auto opacity-85 -scale-x-100">
-
-                <!-- CLOSED STATE: Transparent TM Botanical Wreath Monogram + Tap to Open -->
-                <div id="scroll-closed-state" class="relative z-10 flex flex-col items-center py-3">
-                    <div class="mb-3 flex items-center justify-center">
-                        <img src="tm-monogram.png" alt="Tejash &amp; Mauli Monogram" class="h-32 w-auto object-contain">
+                        <p class="hero-reveal mt-2 font-serif text-sm sm:text-base italic text-maroon max-w-md mx-auto leading-snug" style="--delay: 260ms">
+                            &ldquo;Vakratunda Mahakaya Suryakoti Samaprabha,<br>
+                            Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada.&rdquo;
+                        </p>
                     </div>
-                    <p class="font-display text-2xl font-bold text-maroon">
-                        Tejash <span class="font-serif italic text-coral font-normal text-xl">&amp;</span> Mauli
+
+                    <!-- CENTERPIECE: REAL INDIAN MANDALA HALO CENTERED DIRECTLY BEHIND GANPATI + SYMMETRICAL PEACOCKS -->
+                    <div class="hero-reveal relative z-10 mx-auto mt-3 sm:mt-4 mb-2 sm:mb-3 max-w-lg px-2 sm:px-4 py-2 sm:py-3" style="--delay: 420ms">
+                        <!-- Real Indian Heritage Prabhamandala Watermark (Centered behind Ganpati) -->
+                        <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 sm:w-64 sm:h-64 opacity-25">
+                            <div data-mandala data-mandala-petals="16" class="mandala-spin w-full h-full"></div>
+                        </div>
+
+                        <div class="relative z-10 mx-auto grid max-w-[340px] sm:max-w-[500px] grid-cols-[1fr_auto_1fr] items-center justify-items-center gap-2 sm:gap-5">
+                            <!-- Left Peacock (Symmetrical) -->
+                            <div data-peacock-interactive role="button" tabindex="0" aria-label="Celebrate with floral shower" title="Tap for floral shower" class="peacock-wrap justify-self-end">
+                                <img src="./peacock-motif.png" alt="" aria-hidden="true" class="peacock-flank peacock-alive-left relative z-10 w-[70px] sm:w-24 h-auto object-contain opacity-92">
+                            </div>
+
+                            <!-- Center Ganpati inside Sacred Golden Aura -->
+                            <div class="ganpati-aura float-gentle relative flex h-28 w-24 sm:h-36 sm:w-32 shrink-0 items-center justify-center">
+                                <img src="./ganpati-lineart.png" alt="Lord Ganesha" class="relative z-10 h-24 sm:h-32 w-auto object-contain drop-shadow-sm">
+                            </div>
+
+                            <!-- Right Peacock (Symmetrical) -->
+                            <div data-peacock-interactive role="button" tabindex="0" aria-label="Celebrate with floral shower" title="Tap for floral shower" class="peacock-wrap justify-self-start">
+                                <img src="./peacock-motif.png" alt="" aria-hidden="true" class="peacock-flank peacock-alive-right relative z-10 w-[70px] sm:w-24 h-auto object-contain opacity-92">
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- 2. CLOSED ROYAL SCROLL SEAL & "TAP TO OPEN" BUTTON -->
+                <div id="scroll-closed-state" class="relative z-10 flex flex-col items-center px-5 pt-1 pb-6 text-center">
+                    <div class="gold-divider mt-1 mb-3">
+                        <svg class="h-5 w-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 2.5L15.2 12L12 21.5L8.8 12L12 2.5Z" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="1.3"/>
+                            <path d="M2.5 12L12 8.8L21.5 12L12 15.2L2.5 12Z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="1.3"/>
+                            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+
+                    <img src="./tm-monogram.png" alt="Tejas &amp; Mouli Monogram" class="h-20 sm:h-24 w-auto object-contain mb-1.5">
+
+                    <h1 class="font-display text-2xl sm:text-3xl font-bold text-maroon">
+                        Tejas <span class="font-serif italic text-coral font-normal text-2xl sm:text-3xl">&amp;</span> Mouli
+                    </h1>
+                    <p class="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-gold">
+                        Wedding Invitation &bull; 2nd Feb 2027
                     </p>
-                    <p class="mt-1 text-xs uppercase tracking-[0.22em] text-gold">Shubh Vivah Invitation</p>
 
-                    <button id="unroll-scroll-btn" class="mt-5 inline-flex items-center gap-2 rounded-full bg-maroon bg-gradient-to-r from-maroon via-[#962222] to-maroon px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#fdfaf3] shadow-lg shadow-maroon/25 border border-gold/60 hover:brightness-110 active:scale-95 transition">
-                        <span>Tap the Scroll to Open</span>
-                        <i data-lucide="sparkles" class="h-4 w-4 text-sunflower"></i>
+                    <button id="unroll-scroll-btn" type="button" class="royal-open-btn mt-4 inline-flex items-center justify-center rounded-full px-8 py-3 text-xs font-bold uppercase tracking-[0.24em] text-[#fdfaf3] hover:brightness-110 active:scale-95 transition cursor-pointer">
+                        <span>Tap to Open</span>
                     </button>
                 </div>
 
-                <!-- UNROLLED STATE: Smoothly expands downward on tap -->
+                <!-- 3. FULL INVITATION CONTENT (UNROLLS SMOOTHLY ON TAP LIKE A KINGS'-ERA ROYAL DECREE) -->
                 <div id="scroll-unroll-panel" aria-hidden="true" class="scroll-unroll-panel relative z-10">
                     <div class="scroll-unroll-inner">
-                        <div class="pt-2 pb-2">
-                            <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-coral">Wedding Invitation</p>
-                            <h1 class="mt-1.5 font-display text-3xl sm:text-4xl font-bold text-maroon">
-                                Tejash <span class="font-serif italic text-coral font-normal text-2xl sm:text-3xl">&amp;</span> Mauli
-                            </h1>
+                        <div id="unrolled-start" class="px-3 sm:px-7 pb-7 sm:pb-8 pt-2 space-y-5 sm:space-y-7">
 
-                            <div class="gold-divider my-4">
-                                <img src="sunflower.png" alt="" aria-hidden="true" class="h-7 w-7 object-contain">
-                            </div>
+                            <!-- SECTION A: COUPLE ILLUSTRATION, PARENTAGE & SAVE THE DATE -->
+                            <section class="invite-card reveal-card rounded-[24px] sm:rounded-[26px] p-4 sm:p-8 text-center relative overflow-hidden">
+                                <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-20 sm:w-24 h-auto opacity-80">
+                                <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-20 sm:w-24 h-auto opacity-80 -scale-x-100">
 
-                            <p class="font-serif text-base sm:text-lg text-slateink/90 max-w-md mx-auto">
-                                With the boundless grace of Shri Vihod Mataji, we joyfully invite you to celebrate the auspicious union of
-                            </p>
+                                <div class="relative z-10">
+                                    <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-coral">Shubh Vivah Invitation</p>
+                                    <h2 class="mt-1.5 font-display text-3xl sm:text-4xl font-bold text-maroon">
+                                        Tejas <span class="font-serif italic text-coral font-normal text-2xl sm:text-3xl">&amp;</span> Mouli
+                                    </h2>
 
-                            <!-- Faceless Royal Indian Couple Illustration -->
-                            <div class="mt-5 flex justify-center">
-                                <img src="couple-illustration.png" alt="Tejash &amp; Mauli" class="h-56 sm:h-64 w-auto object-contain drop-shadow-sm">
-                            </div>
+                                    <div class="gold-divider my-4">
+                                        <img src="./sunflower.png" alt="" aria-hidden="true" class="h-7 w-7 object-contain">
+                                    </div>
 
-                            <!-- Couple Parentage -->
-                            <div class="mt-4 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-5">
-                                <div class="flex flex-col items-center">
-                                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-maroon">Tejash</h2>
-                                    <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slateink/90">
-                                        Son of Smt. Jigishaben &amp;<br>Dr. Rajeshkumar Prabhudas Patel<br>
-                                        <span class="text-[11px] text-slateink/65">Kanbhaipura (currently in Ode)</span>
+                                    <p class="font-serif text-base sm:text-lg text-slateink/90 max-w-md mx-auto">
+                                        With the boundless grace of Shri Vihod Mataji, we joyfully invite you to celebrate the auspicious union of
+                                    </p>
+
+                                    <!-- Faceless Royal Indian Couple Illustration -->
+                                    <div class="mt-5 flex justify-center">
+                                        <img src="./couple-illustration.png" alt="Tejas &amp; Mouli" class="h-56 sm:h-64 w-auto object-contain drop-shadow-sm">
+                                    </div>
+
+                                    <!-- Couple Parentage (Balanced Symmetry with Zero Right-Edge Clipping) -->
+                                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 sm:gap-4">
+                                        <div class="flex flex-col items-center text-center min-w-0">
+                                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-maroon">Tejas</h3>
+                                            <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-slateink/90 break-words">
+                                                <span class="block">Son of Smt. Jigishaben</span>
+                                                <span class="block font-serif italic text-maroon text-sm sm:text-base my-0.5">&amp;</span>
+                                                <span class="block">Dr. Rajeshkumar Prabhudas Patel</span>
+                                                <span class="block mt-1 text-[11px] text-slateink/65">Kanbhaipura (currently in Ode)</span>
+                                            </p>
+                                        </div>
+
+                                        <div class="flex items-center justify-center shrink-0">
+                                            <div class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/70 bg-ivory shadow-sm">
+                                                <span class="font-serif text-2xl italic font-bold text-coral">&amp;</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex flex-col items-center text-center min-w-0">
+                                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-maroon">Mouli</h3>
+                                            <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-slateink/90 break-words">
+                                                <span class="block">Daughter of Smt. Heenaben</span>
+                                                <span class="block font-serif italic text-maroon text-sm sm:text-base my-0.5">&amp;</span>
+                                                <span class="block">Shri Chiragbhai Vitthalbhai Patel</span>
+                                                <span class="block mt-1 text-[11px] text-slateink/65">Sayamaa (currently in Anand)</span>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Interactive Date Pill -->
+                                    <div class="mt-7 flex flex-col items-center">
+                                        <button id="open-calendar-modal-btn" type="button" class="inline-flex items-center gap-2 rounded-full border border-gold bg-ivory px-6 py-2.5 text-sm font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-amber-50/70 active:scale-95 transition cursor-pointer">
+                                            <i data-lucide="calendar" class="h-4 w-4 text-coral"></i>
+                                            <span>2nd Feb 2027, Tuesday</span>
+                                        </button>
+                                        <span class="mt-1.5 text-[11px] text-slateink/70">Tap the date to add it to your calendar</span>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- SECTION B: THE CELEBRATIONS (STACKED DAY 1 & DAY 2 — NO SWIPE) -->
+                            <section class="reveal-card space-y-5">
+                                <div class="text-center px-1">
+                                    <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-coral">The Celebrations</p>
+                                    <p class="text-xs text-slateink/75 mt-0.5">Two Auspicious Days of Joy &amp; Tradition</p>
+                                </div>
+
+                                <!-- DAY 1: MANGLIK PRASANGO -->
+                                <article class="invite-card rounded-[24px] sm:rounded-[26px] p-4 sm:p-7 relative overflow-hidden">
+                                    <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-20 sm:w-24 h-auto opacity-80">
+                                    <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-20 sm:w-24 h-auto opacity-80 -scale-x-100">
+
+                                    <div class="relative z-10 text-center mb-5 pt-1">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-sunflower/20 border border-sunflower/50 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-maroon">
+                                            <i data-lucide="sun" class="h-3.5 w-3.5 text-coral"></i>
+                                            <span>Day 1 &bull; Monday, 1st Feb 2027</span>
+                                        </span>
+                                        <h3 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-maroon">Manglik Prasango</h3>
+                                        <p class="text-xs font-medium text-slateink/70 mt-0.5">Samvat 2083, Paush Vad-10</p>
+
+                                    </div>
+
+                                    <div class="relative z-10 grid grid-cols-1 gap-2 sm:gap-2.5 text-sm">
+                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="live-fire-badge flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-amber-50 to-orange-50/90 border border-gold/45 p-1">
+                                                    <span data-indian-svg="diya" class="w-full h-full"></span>
+                                                </span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Ganesh Sthapana</span>
+                                            </div>
+                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">3:00 PM</span>
+                                        </div>
+
+                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-emerald-50/80 to-amber-50/70 border border-gold/35 p-1 shadow-inner">
+                                                    <span data-indian-svg="mandap" class="w-full h-full"></span>
+                                                </span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Mandap Muhurat</span>
+                                            </div>
+                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">3:00 PM</span>
+                                        </div>
+
+                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-rose-50/80 to-amber-50/70 border border-gold/35 p-1 shadow-inner">
+                                                    <span data-indian-svg="matli" class="w-full h-full"></span>
+                                                </span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Matli Vadhavna</span>
+                                            </div>
+                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">3:30 PM</span>
+                                        </div>
+
+                                        <div class="rounded-2xl border border-sunflower/65 bg-amber-50/80 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-yellow-100/90 to-amber-100/70 border border-sunflower/50 p-1 shadow-inner">
+                                                    <span data-indian-svg="haldi" class="w-full h-full"></span>
+                                                </span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Pithi / Haldi</span>
+                                            </div>
+                                            <span class="shrink-0 rounded-full bg-sunflower/30 border border-sunflower/45 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">4:00 PM</span>
+                                        </div>
+
+                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="live-fire-badge flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-orange-50 to-amber-50/90 border border-gold/45 p-1">
+                                                    <span data-indian-svg="havankund" class="w-full h-full"></span>
+                                                </span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Grahashanti</span>
+                                            </div>
+                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">4:30 PM</span>
+                                        </div>
+
+                                        <div class="rounded-2xl border border-gold/45 bg-ivory/95 px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 shadow-sm">
+                                            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                                                <span class="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-amber-50 to-emerald-50/60 border border-gold/35 p-1 shadow-inner">
+                                                    <span data-indian-svg="thali" class="w-full h-full"></span>
+                                                </span>
+                                                <span class="font-serif text-base sm:text-xl font-bold text-maroon leading-tight">Bhojan Samarambh</span>
+                                            </div>
+                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-bold text-maroon whitespace-nowrap">6:30 PM</span>
+                                        </div>
+                                    </div>
+
+                                    <p class="relative z-10 mt-5 text-center text-xs font-medium text-slateink/80">
+                                        Venue: <a data-smart-map="day1" href="https://maps.app.goo.gl/tEiiVKHUGUMnJ3oB7" target="_blank" rel="noopener" class="font-semibold text-maroon underline underline-offset-2 hover:text-coral transition">Matrushree Sanskrutik Kendra</a>, Sarsa–Umreth Road, Ode
+                                    </p>
+                                </article>
+
+                                <!-- DAY 2: SHUBH VIVAH (STACKED DIRECTLY BELOW DAY 1) -->
+                                <article class="invite-card rounded-[24px] sm:rounded-[26px] p-4 sm:p-7 relative overflow-hidden">
+                                    <div class="pointer-events-none absolute -bottom-16 left-1/2 -translate-x-1/2 w-64 h-64 opacity-15">
+                                        <div data-mandala data-mandala-petals="14" class="mandala-spin-reverse w-full h-full"></div>
+                                    </div>
+                                    <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-20 sm:w-24 h-auto opacity-80">
+                                    <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-20 sm:w-24 h-auto opacity-80 -scale-x-100">
+
+                                    <div class="relative z-10 text-center mb-6 pt-1">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-maroon/10 border border-maroon/25 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-maroon">
+                                            <span>Day 2 &bull; Tuesday, 2nd Feb 2027</span>
+                                        </span>
+                                        <h3 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-maroon">Shubh Vivah</h3>
+                                        <p class="text-xs font-medium text-slateink/70 mt-0.5">Samvat 2083, Paush Vad-11</p>
+
+                                    </div>
+
+                                    <div class="relative z-10 grid grid-cols-1 gap-3.5 text-sm">
+                                        <div class="rounded-2xl border border-gold/50 bg-ivory/95 px-4 py-4 flex items-center justify-between gap-3 shadow-sm">
+                                            <div class="flex items-center gap-3.5 min-w-0">
+                                                <div class="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-amber-50 to-rose-50 border border-gold/40 p-1.5 shadow-inner">
+                                                    <div data-indian-svg="shehnai" class="w-full h-full"></div>
+                                                </div>
+                                                <div class="min-w-0">
+                                                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold">Jaan Prasthan / Baraat</p>
+                                                    <p class="font-serif text-lg sm:text-xl font-bold text-maroon leading-snug mt-0.5">From residence, Ode</p>
+                                                </div>
+                                            </div>
+                                            <span class="shrink-0 rounded-full bg-amber-100/90 border border-gold/35 px-3 py-1.5 text-xs sm:text-sm font-bold text-maroon whitespace-nowrap">3:00 PM</span>
+                                        </div>
+
+                                        <div class="rounded-2xl border border-gold/50 bg-ivory/95 px-4 py-4 flex items-center justify-between gap-3 shadow-sm">
+                                            <div class="flex items-center gap-3.5 min-w-0">
+                                                <div class="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-yellow-50 to-orange-50 border border-gold/40 p-1.5 shadow-inner">
+                                                    <div data-indian-svg="hastmelap" class="w-full h-full"></div>
+                                                </div>
+                                                <div class="min-w-0">
+                                                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-gold">Hast Melap</p>
+                                                    <p class="font-serif text-lg sm:text-xl font-bold text-maroon leading-snug mt-0.5">The Sacred Union</p>
+                                                </div>
+                                            </div>
+                                            <span class="shrink-0 rounded-full bg-sunflower/30 border border-sunflower/45 px-3 py-1.5 text-xs sm:text-sm font-bold text-maroon whitespace-nowrap">6:00 PM</span>
+                                        </div>
+                                    </div>
+
+                                    <p class="relative z-10 mt-6 text-center text-xs font-medium text-slateink/80">
+                                        Venue: <a data-smart-map="day2" href="https://maps.app.goo.gl/upXpwjCNZtTwhwiV9" target="_blank" rel="noopener" class="font-semibold text-maroon underline underline-offset-2 hover:text-coral transition">Umang Party Plot</a>, near Chikhodra Chokdi, Anand
+                                    </p>
+                                </article>
+                            </section>
+
+                            <!-- SECTION C: HORIZONTAL NIMANTRAK & AASHIRVACHAN CARDS -->
+                            <section class="invite-card reveal-card rounded-[24px] sm:rounded-[26px] p-4 sm:p-7 relative overflow-hidden">
+                                <!-- Botanical Corners Framed Cleanly at Top (Never Extending into Inner Cards) -->
+                                <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-16 sm:w-20 h-auto opacity-75">
+                                <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-16 sm:w-20 h-auto opacity-75 -scale-x-100">
+
+                                <div class="relative z-10 text-center mb-5 pt-1">
+                                    <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">With Warmth &amp; Blessings</p>
+                                    <h3 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-maroon">Nimantrak &amp; Aashirvachan</h3>
+                                    <div class="gold-divider mt-3">
+                                        <svg class="h-5 w-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                            <path d="M12 2.5L15.2 12L12 21.5L8.8 12L12 2.5Z" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="1.3"/>
+                                            <path d="M2.5 12L12 8.8L21.5 12L12 15.2L2.5 12Z" fill="currentColor" opacity="0.16" stroke="currentColor" stroke-width="1.3"/>
+                                            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <div class="relative z-10 space-y-4">
+                                    <!-- Card 1: Nimantrak -->
+                                    <div class="rounded-2xl border border-gold/50 bg-ivory/95 p-4 sm:p-5 shadow-sm text-center overflow-hidden">
+                                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Nimantrak</p>
+                                        <p class="mt-1 font-serif text-base sm:text-xl font-bold text-maroon leading-snug">
+                                            Family of Late Dr. Prabhudas Bakorbhai Patel
+                                        </p>
+
+                                        <!-- Each Host on Own Line with Their Phone Number -->
+                                        <div class="mt-3.5 space-y-2 sm:space-y-2.5">
+                                            <div class="flex items-center justify-between gap-2 rounded-xl border border-gold/30 bg-amber-50/45 px-2.5 sm:px-3.5 py-2.5">
+                                                <span class="min-w-0 flex-1 text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Dr. Rajeshkumar Prabhudas Patel</span>
+                                                <a href="tel:+917270044445" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
+                                                    <i data-lucide="phone" class="h-3 w-3 sm:h-3.5 sm:w-3.5"></i>
+                                                    <span>72700 44445</span>
+                                                </a>
+                                            </div>
+
+                                            <div class="flex items-center justify-between gap-2 rounded-xl border border-gold/30 bg-amber-50/45 px-2.5 sm:px-3.5 py-2.5">
+                                                <span class="min-w-0 flex-1 text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Jigishaben Rajeshkumar Patel</span>
+                                                <a href="tel:+917270044446" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
+                                                    <i data-lucide="phone" class="h-3 w-3 sm:h-3.5 sm:w-3.5"></i>
+                                                    <span>72700 44446</span>
+                                                </a>
+                                            </div>
+
+                                            <div class="flex items-center justify-between gap-2 rounded-xl border border-gold/30 bg-amber-50/45 px-2.5 sm:px-3.5 py-2.5">
+                                                <span class="min-w-0 flex-1 text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Dr. Mihirkumar Rajeshkumar Patel</span>
+                                                <a href="tel:+917270044447" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
+                                                    <i data-lucide="phone" class="h-3 w-3 sm:h-3.5 sm:w-3.5"></i>
+                                                    <span>72700 44447</span>
+                                                </a>
+                                            </div>
+
+                                            <div class="flex items-center justify-between gap-2 rounded-xl border border-gold/30 bg-amber-50/45 px-2.5 sm:px-3.5 py-2.5">
+                                                <span class="min-w-0 flex-1 text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Kajal Mihirkumar Patel</span>
+                                                <a href="tel:+918866861123" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
+                                                    <i data-lucide="phone" class="h-3 w-3 sm:h-3.5 sm:w-3.5"></i>
+                                                    <span>88668 61123</span>
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <!-- Framed Residence Address Badge (Clickable Real Map Link) -->
+                                        <a data-smart-map="residence" href="https://maps.app.goo.gl/Y262JwQ8y6KVUP7g8" target="_blank" rel="noopener" class="mt-3.5 rounded-xl border border-gold/40 bg-gradient-to-r from-amber-50/55 via-ivory to-amber-50/55 px-4 py-2.5 flex items-center justify-between gap-2 text-xs text-slateink/85 hover:border-maroon/50 hover:bg-amber-50/80 transition shadow-2xs">
+                                            <span class="flex items-center gap-2 min-w-0">
+                                                <i data-lucide="map-pin" class="h-3.5 w-3.5 text-coral shrink-0"></i>
+                                                <span class="font-medium leading-snug text-left">3254, Budheshwar Society, Ode</span>
+                                            </span>
+                                            <span class="shrink-0 text-[11px] font-semibold text-maroon underline underline-offset-2 whitespace-nowrap">Open with Map</span>
+                                        </a>
+                                    </div>
+
+                                    <!-- Card 2: Aashirvachan (Cleanly Clipped & Aligned) -->
+                                    <div class="rounded-2xl border border-gold/50 bg-gradient-to-r from-amber-50/65 via-ivory/95 to-amber-50/65 px-4 sm:px-5 py-5 shadow-sm text-center overflow-hidden">
+                                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Aashirvachan</p>
+                                        <p class="mt-1.5 font-serif text-base sm:text-[19px] font-bold text-maroon leading-snug sm:whitespace-nowrap">
+                                            Late Jasuben &amp; Late Dr. Prabhudas Bakorbhai Patel
+                                        </p>
+                                        <p class="mt-1.5 text-xs sm:text-[13px] italic text-slateink/80 leading-relaxed sm:whitespace-nowrap">
+                                            Forever guiding and showering blessings upon this sacred union.
+                                        </p>
+                                    </div>
+
+                                    <!-- Card 1B: Mosalu -->
+                                    <div class="rounded-2xl border border-gold/50 bg-ivory/95 p-4 sm:p-5 shadow-sm text-center overflow-hidden">
+                                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Mosalu</p>
+                                        <p class="mt-1 font-serif text-base sm:text-xl font-bold text-maroon leading-snug">
+                                            Family of Late Fulabhai Mathurbhai Patel
+                                        </p>
+                                        <div class="mt-3 space-y-1.5 text-xs sm:text-sm font-semibold text-slateink leading-relaxed">
+                                            <p>Shri Ishwarbhai Motibhai Patel</p>
+                                            <p>Smt. Sonalben &amp; Shri Keturbhai Ishwarbhai Patel</p>
+                                            <p>Charvi Keturbhai Patel &amp; Jeet Keturbhai Patel <span class="text-xs font-normal text-slateink/70">(Piplav, currently in Surat)</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- SECTION D: TAHUKO (SWEET NOTE CARD) -->
+                            <section class="invite-card reveal-card rounded-[24px] sm:rounded-[26px] p-5 sm:p-7 text-center relative overflow-hidden bg-gradient-to-b from-amber-50/90 to-ivory">
+                                <img src="./sunflower.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-2.5 left-2.5 sm:top-3 sm:left-3 w-8 h-8 sm:w-11 sm:h-11 object-contain opacity-85 sm:opacity-90">
+                                <img src="./sunflower.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-8 h-8 sm:w-11 sm:h-11 object-contain opacity-85 sm:opacity-90">
+
+                                <div class="relative z-10 max-w-md mx-auto">
+                                    <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">Tahuko</p>
+                                    <p class="mt-3 font-serif text-base sm:text-lg italic text-maroon leading-relaxed">
+                                        &ldquo;Our beloved Uncle&rsquo;s wedding has arrived, bringing a treasure of joy! Come, all dear ones, grace this auspicious celebration and bless our dear Uncle &amp; Aunt.&rdquo;
+                                    </p>
+                                    <p class="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">
+                                        &mdash; Pranika, Shrivi &amp; Siya &mdash;
                                     </p>
                                 </div>
+                            </section>
 
-                                <div class="flex items-center justify-center">
-                                    <div class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/70 bg-ivory shadow-sm">
-                                        <span class="font-serif text-2xl italic font-bold text-coral">&amp;</span>
+                            <!-- SECTION E: THE VENUES CARD (DIRECT GOOGLE MAPS INTEGRATION) -->
+                            <section class="invite-card reveal-card rounded-[24px] sm:rounded-[26px] p-4 sm:p-7 text-center relative overflow-hidden">
+                                <img src="./floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-20 h-auto opacity-80 -scale-x-100">
+
+                                <div class="relative z-10">
+                                    <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">Celebration Venues</p>
+                                    <h3 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-maroon">Directions &amp; Maps</h3>
+
+                                    <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+                                        <div class="rounded-2xl border border-gold/50 bg-ivory/95 p-5 flex flex-col justify-between shadow-sm">
+                                            <div>
+                                                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">Day 1 &bull; Vidhi</p>
+                                                <p class="font-serif text-xl font-bold text-maroon mt-1 leading-snug">Matrushree Sanskrutik Kendra</p>
+                                                <p class="text-xs text-slateink/80 mt-1">Sarsa–Umreth Road, Ode</p>
+                                            </div>
+                                            <a data-smart-map="day1" href="https://maps.app.goo.gl/tEiiVKHUGUMnJ3oB7" target="_blank" rel="noopener" class="mt-4 w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-maroon px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-semibold text-[#fdfaf3] shadow-md hover:bg-deepmaroon active:scale-95 transition whitespace-nowrap">
+                                                <i data-lucide="map-pin" class="h-3.5 w-3.5 text-sunflower shrink-0"></i>
+                                                <span data-map-label>Open with Map</span>
+                                            </a>
+                                        </div>
+
+                                        <div class="rounded-2xl border border-gold/50 bg-ivory/95 p-5 flex flex-col justify-between shadow-sm">
+                                            <div>
+                                                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">Day 2 &bull; Shubh Vivah</p>
+                                                <p class="font-serif text-xl font-bold text-maroon mt-1 leading-snug">Umang Party Plot</p>
+                                                <p class="text-xs text-slateink/80 mt-1">Near Chikhodra Chokdi, Anand</p>
+                                            </div>
+                                            <a data-smart-map="day2" href="https://maps.app.goo.gl/upXpwjCNZtTwhwiV9" target="_blank" rel="noopener" class="mt-4 w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-maroon px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-semibold text-[#fdfaf3] shadow-md hover:bg-deepmaroon active:scale-95 transition whitespace-nowrap">
+                                                <i data-lucide="map-pin" class="h-3.5 w-3.5 text-sunflower shrink-0"></i>
+                                                <span data-map-label>Open with Map</span>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
+                            </section>
 
-                                <div class="flex flex-col items-center">
-                                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-maroon">Mauli</h2>
-                                    <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slateink/90">
-                                        Daughter of Smt. Heenaben &amp;<br>Shri Chiragbhai Vitthalbhai Patel<br>
-                                        <span class="text-[11px] text-slateink/65">Sayma (currently in Anand)</span>
+                            <!-- SECTION F: ROYAL MAROON FOOTER -->
+                            <footer class="reveal-card rounded-[24px] sm:rounded-[26px] bg-gradient-to-b from-maroon to-deepmaroon p-5 sm:p-8 text-center text-[#fdfaf3] shadow-2xl border-2 border-gold/60 relative overflow-hidden">
+                                <div class="relative z-10">
+                                    <!-- TM Gold Monogram Perfectly Centered Inside Rotating Indian Mandala Watermark -->
+                                    <div class="relative mx-auto mb-3 sm:mb-4 flex h-36 w-36 sm:h-48 sm:w-48 items-center justify-center">
+                                        <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 sm:w-48 sm:h-48 opacity-30">
+                                            <div data-mandala data-mandala-petals="16" class="mandala-spin w-full h-full"></div>
+                                        </div>
+                                        <img src="./tm-monogram-gold.png" alt="Tejas &amp; Mouli Monogram" class="relative z-10 h-20 sm:h-28 w-auto object-contain drop-shadow">
+                                    </div>
+
+                                    <p class="font-serif text-lg sm:text-xl italic text-amber-200">
+                                        &ldquo;Chandlo and gifts are not accepted; please forgive us.&rdquo;
+                                    </p>
+                                    <p class="mt-1.5 text-sm font-medium text-[#fdfaf3]/95">
+                                        Your gracious presence and heartfelt blessings are our most precious gift.
+                                    </p>
+
+                                    <div class="gold-divider my-5 opacity-75">
+                                        <span class="h-2 w-2 rotate-45 bg-sunflower"></span>
+                                    </div>
+                                    <p class="font-display text-sm tracking-[0.25em] gold-foil-shimmer">
+                                        Tejas &amp; Mouli &bull; 2027
                                     </p>
                                 </div>
-                            </div>
+                            </footer>
 
-                            <!-- Interactive Date Pill -->
-                            <div class="mt-7 flex flex-col items-center">
-                                <button id="open-calendar-modal-btn" class="inline-flex items-center gap-2 rounded-full border border-gold bg-ivory px-6 py-2.5 text-sm font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-amber-50/70 active:scale-95 transition">
-                                    <i data-lucide="calendar" class="h-4 w-4 text-coral"></i>
-                                    <span>2nd Feb 2027, Tuesday</span>
-                                </button>
-                                <span class="mt-1.5 text-[11px] text-slateink/70">Tap the date to add it to your calendar</span>
-                            </div>
-
-                            <!-- Live Countdown Timer -->
-                            <div class="mt-6">
-                                <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-coral">Countdown to Hast Melap (6:00 PM IST)</p>
-                                <div class="mt-3 grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mx-auto">
-                                    <div class="rounded-2xl border border-gold/55 bg-ivory py-3 px-1 shadow-sm">
-                                        <div id="cd-days" class="font-display text-lg sm:text-xl font-bold text-maroon">00</div>
-                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-gold mt-0.5">Days</div>
-                                    </div>
-                                    <div class="rounded-2xl border border-gold/55 bg-ivory py-3 px-1 shadow-sm">
-                                        <div id="cd-hours" class="font-display text-lg sm:text-xl font-bold text-maroon">00</div>
-                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-gold mt-0.5">Hours</div>
-                                    </div>
-                                    <div class="rounded-2xl border border-gold/55 bg-ivory py-3 px-1 shadow-sm">
-                                        <div id="cd-mins" class="font-display text-lg sm:text-xl font-bold text-maroon">00</div>
-                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-gold mt-0.5">Mins</div>
-                                    </div>
-                                    <div class="rounded-2xl border border-gold/55 bg-ivory py-3 px-1 shadow-sm">
-                                        <div id="cd-secs" class="font-display text-lg sm:text-xl font-bold text-maroon">00</div>
-                                        <div class="text-[10px] font-semibold uppercase tracking-wider text-gold mt-0.5">Secs</div>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
+
             </div>
 
-            <!-- Bottom Metallic Gold Scroll Rod -->
-            <div class="scroll-rod h-6 w-full rounded-full relative z-20 flex items-center justify-between px-1">
-                <span class="h-8 w-3.5 rounded-full bg-gradient-to-b from-[#e8c973] to-[#4a320b] shadow-md"></span>
-                <span class="h-8 w-3.5 rounded-full bg-gradient-to-b from-[#e8c973] to-[#4a320b] shadow-md"></span>
-            </div>
-        </section>
-
-        <!-- 3. THE CELEBRATIONS (HORIZONTAL SWIPEABLE CAROUSEL) -->
-        <section class="reveal-card space-y-4">
-            <div class="flex items-center justify-between px-1">
-                <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">The Celebrations</p>
-                    <p class="text-xs text-slateink/75 mt-0.5">Swipe to see all functions</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button id="carousel-prev" aria-label="Previous celebration" class="flex h-9 w-9 items-center justify-center rounded-full border border-gold/60 bg-ivory text-maroon shadow-sm hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition">
-                        <i data-lucide="chevron-left" class="h-4 w-4"></i>
-                    </button>
-                    <button id="carousel-next" aria-label="Next celebration" class="flex h-9 w-9 items-center justify-center rounded-full border border-gold/60 bg-ivory text-maroon shadow-sm hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition">
-                        <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                    </button>
-                </div>
+            <!-- BOTTOM ANTIQUE-GOLD MAHARAJA SCROLL ROD -->
+            <div id="bottom-scroll-rod" class="scroll-rod h-7 w-full rounded-full relative z-20 flex items-center justify-between px-1">
+                <span class="scroll-finial h-9 w-4 rounded-full"></span>
+                <span class="scroll-finial h-9 w-4 rounded-full"></span>
             </div>
 
-            <div id="celebrations-track" class="celebrations-track gap-4">
-                <!-- SLIDE 1: MANGLIK PRASANGO (DAY 1) -->
-                <article class="celebration-slide invite-card rounded-[28px] p-6 sm:p-8 relative overflow-hidden">
-                    <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-24 sm:w-28 h-auto opacity-85">
-                    <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-24 sm:w-28 h-auto opacity-85 -scale-x-100">
-
-                    <div class="relative z-10 text-center mb-5 pt-1">
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-sunflower/20 border border-sunflower/50 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-maroon">
-                            <i data-lucide="sun" class="h-3.5 w-3.5 text-coral"></i>
-                            <span>Day 1 &bull; Monday, 1st Feb 2027</span>
-                        </span>
-                        <h3 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-maroon">Manglik Prasango</h3>
-                        <p class="text-xs font-medium text-slateink/70 mt-0.5">Samvat 2083, Paush Vad-10</p>
-                        <div class="mt-2.5">
-                            <span class="inline-block rounded-full bg-amber-100/90 border border-sunflower/45 px-3 py-0.5 text-[11px] font-semibold text-maroon">
-                                Theme: Sunflower Yellow &amp; Traditional
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-                        <div class="rounded-2xl border border-gold/40 bg-ivory/90 p-3 flex items-center justify-between shadow-sm">
-                            <div class="flex items-center gap-2.5">
-                                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-coral/10 p-1.5">
-                                    <span data-indian-svg="diya" class="w-full h-full"></span>
-                                </span>
-                                <span class="font-serif text-base sm:text-lg font-bold text-maroon">Ganesh Sthapana</span>
-                            </div>
-                            <span class="rounded-full bg-amber-100/80 px-2.5 py-1 text-xs font-bold text-maroon">3:00 PM</span>
-                        </div>
-                        <div class="rounded-2xl border border-gold/40 bg-ivory/90 p-3 flex items-center justify-between shadow-sm">
-                            <div class="flex items-center gap-2.5">
-                                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald/10 p-1.5">
-                                    <span data-indian-svg="mandap" class="w-full h-full"></span>
-                                </span>
-                                <span class="font-serif text-base sm:text-lg font-bold text-maroon">Mandap Muhurat</span>
-                            </div>
-                            <span class="rounded-full bg-amber-100/80 px-2.5 py-1 text-xs font-bold text-maroon">3:00 PM</span>
-                        </div>
-                        <div class="rounded-2xl border border-gold/40 bg-ivory/90 p-3 flex items-center justify-between shadow-sm">
-                            <div class="flex items-center gap-2.5">
-                                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-coral/10 p-1.5">
-                                    <span data-indian-svg="matli" class="w-full h-full"></span>
-                                </span>
-                                <span class="font-serif text-base sm:text-lg font-bold text-maroon">Matli Vadhavna</span>
-                            </div>
-                            <span class="rounded-full bg-amber-100/80 px-2.5 py-1 text-xs font-bold text-maroon">3:30 PM</span>
-                        </div>
-                        <div class="rounded-2xl border border-sunflower/60 bg-amber-50/75 p-3 flex items-center justify-between shadow-sm">
-                            <div class="flex items-center gap-2.5">
-                                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-sunflower/25 p-1.5">
-                                    <span data-indian-svg="haldi" class="w-full h-full"></span>
-                                </span>
-                                <span class="font-serif text-base sm:text-lg font-bold text-maroon">Pithi / Haldi</span>
-                            </div>
-                            <span class="rounded-full bg-sunflower/30 px-2.5 py-1 text-xs font-bold text-maroon">4:00 PM</span>
-                        </div>
-                        <div class="rounded-2xl border border-gold/40 bg-ivory/90 p-3 flex items-center justify-between shadow-sm">
-                            <div class="flex items-center gap-2.5">
-                                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-coral/10 p-1.5">
-                                    <span data-indian-svg="havankund" class="w-full h-full"></span>
-                                </span>
-                                <span class="font-serif text-base sm:text-lg font-bold text-maroon">Grahashanti</span>
-                            </div>
-                            <span class="rounded-full bg-amber-100/80 px-2.5 py-1 text-xs font-bold text-maroon">4:30 PM</span>
-                        </div>
-                        <div class="rounded-2xl border border-gold/40 bg-ivory/90 p-3 flex items-center justify-between shadow-sm">
-                            <div class="flex items-center gap-2.5">
-                                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald/10 p-1.5">
-                                    <span data-indian-svg="thali" class="w-full h-full"></span>
-                                </span>
-                                <span class="font-serif text-base sm:text-lg font-bold text-maroon">Bhojan Samarambh</span>
-                            </div>
-                            <span class="rounded-full bg-amber-100/80 px-2.5 py-1 text-xs font-bold text-maroon">6:30 PM</span>
-                        </div>
-                    </div>
-
-                    <p class="relative z-10 mt-5 text-center text-xs font-medium text-slateink/80">
-                        Venue: <span class="font-semibold text-maroon">Matrushree Sanskrutik Kendra</span>, Sarsaa–Umreth Road, Ode
-                    </p>
-                </article>
-
-                <!-- SLIDE 2: SHUBH VIVAH (DAY 2) -->
-                <article class="celebration-slide invite-card rounded-[28px] p-6 sm:p-8 relative overflow-hidden">
-                    <div data-mandala data-mandala-petals="14" class="mandala-spin-reverse pointer-events-none absolute -bottom-16 left-1/2 -translate-x-1/2 w-64 h-64 opacity-15"></div>
-                    <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-24 sm:w-28 h-auto opacity-80">
-                    <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-24 sm:w-28 h-auto opacity-80 -scale-x-100">
-
-                    <div class="relative z-10 text-center mb-6 pt-1">
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-maroon/10 border border-maroon/25 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-maroon">
-                            <i data-lucide="sparkles" class="h-3.5 w-3.5 text-coral"></i>
-                            <span>Day 2 &bull; Tuesday, 2nd Feb 2027</span>
-                        </span>
-                        <h3 class="mt-2 font-display text-2xl sm:text-3xl font-bold text-maroon">Shubh Vivah</h3>
-                        <p class="text-xs font-medium text-slateink/70 mt-0.5">Samvat 2083, Paush Vad-11</p>
-                        <div class="mt-2.5">
-                            <span class="inline-block rounded-full bg-rose-50 border border-gold/50 px-3 py-0.5 text-[11px] font-semibold text-maroon">
-                                Theme: Royal Pastels &amp; Gold
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div class="rounded-2xl border border-gold/50 bg-ivory/95 p-5 text-center shadow-sm">
-                            <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-coral/10 p-2">
-                                <div data-indian-svg="shehnai" class="w-full h-full"></div>
-                            </div>
-                            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Jaan Prasthan / Baraat</p>
-                            <p class="font-serif text-2xl font-bold text-maroon mt-1">3:00 PM</p>
-                            <p class="text-xs text-slateink/75 mt-1">From residence, Ode</p>
-                        </div>
-                        <div class="rounded-2xl border border-gold/50 bg-ivory/95 p-5 text-center shadow-sm">
-                            <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-sunflower/20 p-2">
-                                <div data-indian-svg="hastmelap" class="w-full h-full"></div>
-                            </div>
-                            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Hast Melap</p>
-                            <p class="font-serif text-2xl font-bold text-maroon mt-1">6:00 PM</p>
-                            <p class="text-xs text-slateink/75 mt-1">The Sacred Union</p>
-                        </div>
-                    </div>
-
-                    <p class="relative z-10 mt-6 text-center text-xs font-medium text-slateink/80">
-                        Venue: <span class="font-semibold text-maroon">Umang Party Plot</span>, near Chikhodra Chokdi, Anand
-                    </p>
-                </article>
-            </div>
-
-            <!-- Dot Indicators -->
-            <div class="flex items-center justify-center gap-2 pt-1">
-                <button data-carousel-dot aria-label="Show Day 1 Manglik Prasango" aria-current="true" class="h-2.5 w-6 rounded-full bg-maroon transition-all"></button>
-                <button data-carousel-dot aria-label="Show Day 2 Shubh Vivah" aria-current="false" class="h-2.5 w-2.5 rounded-full bg-gold/45 transition-all"></button>
-            </div>
-        </section>
-
-        <!-- 4. UNIFIED NIMANTRAK & AASHIRVACHAN CARD (SINGLE ROYAL TILE) -->
-        <section class="invite-card reveal-card rounded-[28px] p-6 sm:p-8 relative overflow-hidden">
-            <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 w-24 h-auto opacity-75 -scale-y-100">
-            <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 w-24 h-auto opacity-75 rotate-180">
-
-            <div class="relative z-10 text-center mb-6">
-                <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">With Warmth &amp; Blessings</p>
-                <h3 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-maroon">Nimantrak &amp; Aashirvachan</h3>
-                <div class="gold-divider mt-3">
-                    <img src="sunflower.png" alt="" aria-hidden="true" class="h-6 w-6 object-contain">
-                </div>
-            </div>
-
-            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-5 text-center sm:text-left">
-                <div class="rounded-2xl border border-gold/45 bg-ivory/95 p-5 space-y-1.5 shadow-sm">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Nimantrak &bull; Hosts</p>
-                    <p class="font-serif text-lg font-bold text-maroon pt-1">Family of Late Dr. Prabhudas Bakorbhai Patel</p>
-                    <p class="text-sm font-medium text-slateink">Dr. Rajeshkumar Prabhudas Patel</p>
-                    <p class="text-sm font-medium text-slateink">Dr. Mihirkumar Rajeshkumar Patel</p>
-                    <p class="text-xs text-slateink/75 pt-1">3254, Budheshwar Society, Post Ode, Taluka Anand</p>
-                    <div class="pt-3 flex flex-wrap justify-center sm:justify-start gap-2">
-                        <a href="tel:+917270044445" class="inline-flex items-center gap-1.5 rounded-full bg-ivory border border-gold/60 px-3.5 py-2 text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition">
-                            <i data-lucide="phone" class="h-3.5 w-3.5"></i>
-                            <span>72700 44445</span>
-                        </a>
-                        <a href="tel:+917270044447" class="inline-flex items-center gap-1.5 rounded-full bg-ivory border border-gold/60 px-3.5 py-2 text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition">
-                            <i data-lucide="phone" class="h-3.5 w-3.5"></i>
-                            <span>72700 44447</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="rounded-2xl border border-gold/45 bg-ivory/95 p-5 flex flex-col justify-center items-center sm:items-start shadow-sm">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Aashirvachan &bull; Blessings</p>
-                    <div class="my-3 h-px w-16 bg-gradient-to-r from-gold via-sunflower to-transparent"></div>
-                    <p class="font-serif text-xl font-bold text-maroon leading-snug">
-                        Late Jasuben &amp;<br>Late Dr. Prabhudas Bakorbhai Patel
-                    </p>
-                    <p class="mt-2 text-xs italic text-slateink/75">Forever guiding and showering blessings upon this sacred union.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. TAHUKO (SWEET NOTE CARD) -->
-        <section class="invite-card reveal-card rounded-[28px] p-6 sm:p-7 text-center relative overflow-hidden bg-gradient-to-b from-amber-50/90 to-ivory">
-            <img src="sunflower.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-3 left-3 w-11 h-11 object-contain opacity-90">
-            <img src="sunflower.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-3 right-3 w-11 h-11 object-contain opacity-90">
-
-            <div class="relative z-10 max-w-md mx-auto">
-                <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">Tahuko &bull; Sweet Note</p>
-                <p class="mt-3 font-serif text-base sm:text-lg italic text-maroon leading-relaxed">
-                    &ldquo;Our beloved Uncle&rsquo;s wedding has arrived, bringing a treasure of joy! Come, all dear ones, grace this auspicious celebration and bless our dear Uncle &amp; Aunt.&rdquo;
-                </p>
-                <p class="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">
-                    &mdash; Pranika, Shrivi &amp; Siya &mdash;
-                </p>
-            </div>
-        </section>
-
-        <!-- 6. THE VENUES CARD (DIRECT GOOGLE MAPS INTEGRATION) -->
-        <section class="invite-card reveal-card rounded-[28px] p-6 sm:p-8 text-center relative overflow-hidden">
-            <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-24 h-auto opacity-80 -scale-x-100">
-
-            <div class="relative z-10">
-                <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">Celebration Venues</p>
-                <h3 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-maroon">Directions &amp; Maps</h3>
-
-                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="rounded-2xl border border-gold/50 bg-ivory/95 p-5 flex flex-col justify-between shadow-sm">
-                        <div>
-                            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">Day 1 &bull; Pre-Wedding</p>
-                            <p class="font-serif text-xl font-bold text-maroon mt-1">Matrushree Sanskrutik Kendra</p>
-                            <p class="text-xs text-slateink/80 mt-1">Sarsaa–Umreth Road, Ode</p>
-                        </div>
-                        <a href="https://maps.google.com/?q=Matrushree+Sanskrutik+Kendra+Ode+Gujarat" target="_blank" rel="noopener" class="mt-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-maroon px-5 py-2.5 text-xs font-semibold text-[#fdfaf3] shadow-md hover:bg-deepmaroon active:scale-95 transition">
-                            <i data-lucide="map-pin" class="h-3.5 w-3.5 text-sunflower"></i>
-                            <span>Open in Google Maps</span>
-                        </a>
-                    </div>
-
-                    <div class="rounded-2xl border border-gold/50 bg-ivory/95 p-5 flex flex-col justify-between shadow-sm">
-                        <div>
-                            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">Day 2 &bull; Shubh Vivah</p>
-                            <p class="font-serif text-xl font-bold text-maroon mt-1">Umang Party Plot</p>
-                            <p class="text-xs text-slateink/80 mt-1">Near Chikhodra Chokdi, Anand</p>
-                        </div>
-                        <a href="https://maps.google.com/?q=Umang+Party+Plot+Chikhodra+Chokdi+Anand" target="_blank" rel="noopener" class="mt-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-maroon px-5 py-2.5 text-xs font-semibold text-[#fdfaf3] shadow-md hover:bg-deepmaroon active:scale-95 transition">
-                            <i data-lucide="map-pin" class="h-3.5 w-3.5 text-sunflower"></i>
-                            <span>Open in Google Maps</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. ROYAL MAROON FOOTER -->
-        <footer class="reveal-card rounded-[28px] bg-gradient-to-b from-maroon to-deepmaroon p-8 text-center text-[#fdfaf3] shadow-2xl border-2 border-gold/60 relative overflow-hidden">
-            <div data-mandala data-mandala-petals="12" class="mandala-spin pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 opacity-15"></div>
-
-            <div class="relative z-10">
-                <div class="mx-auto mb-4 flex justify-center">
-                    <img src="tm-monogram-gold.png" alt="Tejash &amp; Mauli Monogram" class="h-24 w-auto object-contain">
-                </div>
-                <p class="font-serif text-lg sm:text-xl italic text-amber-200">
-                    &ldquo;Chandlo and gifts are not accepted; please forgive us.&rdquo;
-                </p>
-                <p class="mt-1.5 text-sm font-medium text-[#fdfaf3]/95">
-                    Your gracious presence and heartfelt blessings are our most precious gift.
-                </p>
-                <div class="gold-divider my-5 opacity-75">
-                    <span class="h-2 w-2 rotate-45 bg-sunflower"></span>
-                </div>
-                <p class="font-display text-sm tracking-[0.25em] text-amber-200/90">
-                    Tejash &amp; Mauli &bull; 2027
-                </p>
-            </div>
-        </footer>
-
+        </div>
     </main>
 
 </body>

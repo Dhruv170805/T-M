@@ -8,7 +8,7 @@ import {
   Calendar,
   X,
   ExternalLink,
-  Share2,
+  FileDown,
   Volume2,
   VolumeX,
 } from 'lucide';
@@ -27,7 +27,7 @@ export function initLucideIcons(): void {
       Calendar,
       X,
       ExternalLink,
-      Share2,
+      FileDown,
       Volume2,
       VolumeX,
     },
