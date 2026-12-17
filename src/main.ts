@@ -100,9 +100,9 @@ function initReadingAutoScroll(): ReadingScrollController {
     const dtSec = Math.min(0.08, Math.max(0, (timestamp - lastTimestamp) / 1000));
     lastTimestamp = timestamp;
 
-    // Gentle reading pace (~22 px/sec) with soft sinusoidal breathing
-    const wave = 1 + 0.14 * Math.sin(timestamp * 0.0012);
-    const basePxPerSec = 32 * wave;
+    // Gentle reading pace (~26 px/sec) synced with the calm 0.88x Bansuri flute
+    const wave = 1 + 0.12 * Math.sin(timestamp * 0.0012);
+    const basePxPerSec = 26 * wave;
     subPixelCarry += basePxPerSec * dtSec;
 
     const wholePx = Math.floor(subPixelCarry);
