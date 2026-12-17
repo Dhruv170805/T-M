@@ -40,7 +40,7 @@ function initScrollReveal(): void {
 /**
  * Kings'-era Royal Farman / Scroll unrolling choreography:
  * Smoothly unfurls the entire wedding invitation in place from the antique-gold rods,
- * triggers a golden petal shower, hydrates lazy SVGs, and gently glides the view downward.
+ * triggers a celebratory floral shower, hydrates lazy SVGs, and gently glides the view downward.
  */
 function initRoyalScroll(onOpen: () => void): void {
   const unrollBtn = document.getElementById('unroll-scroll-btn');
@@ -57,7 +57,6 @@ function initRoyalScroll(onOpen: () => void): void {
     if (isOpened) return;
     isOpened = true;
 
-    // 1. Add opening classes for smooth weighted parchment unfurl
     scrollShell?.classList.add('is-unrolled');
     bottomRod?.classList.add('rod-rolling');
     closedState?.classList.add('is-closing');
@@ -69,17 +68,14 @@ function initRoyalScroll(onOpen: () => void): void {
       unrollPanel.classList.add('is-open');
       unrollPanel.setAttribute('aria-hidden', 'false');
 
-      // Ensure all newly revealed SVGs & cards inside the scroll hydrate smoothly
       mountIndianSvgsLazy(INDIAN_SVG_COLLECTION, unrollPanel);
       const innerCards = unrollPanel.querySelectorAll<HTMLElement>('.reveal-card');
       innerCards.forEach((card, idx) => {
         window.setTimeout(() => card.classList.add('visible'), 180 + idx * 140);
       });
 
-      // Trigger celebratory marigold & gold petal burst
       onOpen();
 
-      // Gently guide viewport to the unfurling royal invitation
       window.setTimeout(() => {
         const coupleAnchor = document.getElementById('unrolled-start');
         coupleAnchor?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -88,77 +84,14 @@ function initRoyalScroll(onOpen: () => void): void {
   });
 }
 
-function initCelebrationsCarousel(): void {
-  const track = document.getElementById('celebrations-track');
-  const prevBtn = document.getElementById('carousel-prev');
-  const nextBtn = document.getElementById('carousel-next');
-  const slides = Array.from(document.querySelectorAll<HTMLElement>('.celebration-slide'));
-  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'));
-  if (!track || slides.length === 0) return;
-
-  let activeIndex = 0;
-
-  const setActiveState = (index: number): void => {
-    activeIndex = index;
-    slides.forEach((slide, i) => {
-      slide.classList.toggle('is-active', i === index);
-    });
-    dots.forEach((dot, i) => {
-      const active = i === index;
-      dot.classList.toggle('bg-maroon', active);
-      dot.classList.toggle('w-6', active);
-      dot.classList.toggle('bg-gold/45', !active);
-      dot.classList.toggle('w-2.5', !active);
-      dot.setAttribute('aria-current', active ? 'true' : 'false');
-    });
-  };
-
-  const goToSlide = (index: number): void => {
-    const clamped = Math.max(0, Math.min(slides.length - 1, index));
-    slides[clamped].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    setActiveState(clamped);
-  };
-
-  prevBtn?.addEventListener('click', () => goToSlide(activeIndex - 1));
-  nextBtn?.addEventListener('click', () => goToSlide(activeIndex + 1));
-  dots.forEach((dot, idx) => dot.addEventListener('click', () => goToSlide(idx)));
-
-  track.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      goToSlide(activeIndex - 1);
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      goToSlide(activeIndex + 1);
-    }
-  });
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
-            const idx = slides.indexOf(entry.target as HTMLElement);
-            if (idx !== -1) setActiveState(idx);
-          }
-        }
-      },
-      { root: track, threshold: 0.55 }
-    );
-    slides.forEach((slide) => observer.observe(slide));
-  }
-
-  setActiveState(0);
-}
-
 function initShareButton(): void {
   const shareBtn = document.getElementById('share-invite-btn');
   if (!shareBtn) return;
 
   shareBtn.addEventListener('click', async () => {
     const shareData = {
-      title: 'Tejash & Mauli — Royal Wedding Invitation',
-      text: 'You are warmly invited to celebrate the Shubh Vivah of Tejash & Mauli (Feb 1–2, 2027).',
+      title: 'Tejas & Mouli — Royal Wedding Invitation',
+      text: 'You are warmly invited to celebrate the Shubh Vivah of Tejas & Mouli (Feb 1–2, 2027).',
       url: window.location.href,
     };
 
@@ -177,17 +110,38 @@ function initShareButton(): void {
   });
 }
 
+
+function initInteractivePeacocks(onFlourish: () => void): void {
+  const peacocks = document.querySelectorAll<HTMLElement>('[data-peacock-interactive]');
+  peacocks.forEach((peacock) => {
+    const trigger = (): void => {
+      peacock.classList.remove('is-flourishing');
+      void peacock.offsetWidth;
+      peacock.classList.add('is-flourishing');
+      onFlourish();
+      window.setTimeout(() => peacock.classList.remove('is-flourishing'), 900);
+    };
+    peacock.addEventListener('click', trigger);
+    peacock.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        trigger();
+      }
+    });
+  });
+}
+
 function bootstrap(): void {
   mountIndianSvgsLazy(INDIAN_SVG_COLLECTION);
   mountProceduralMandalas();
   initLucideIcons();
   initScrollReveal();
   initCalendarModal();
-  initCelebrationsCarousel();
   initShareButton();
 
   const { spawnBurst } = initPetals('petals-canvas', 'toggle-petals');
   initRoyalScroll(spawnBurst);
+  initInteractivePeacocks(spawnBurst);
 
   document.querySelectorAll<HTMLButtonElement>('[data-calendar-day]').forEach((btn) => {
     btn.addEventListener('click', () => {

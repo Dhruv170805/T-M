@@ -10,14 +10,14 @@ interface CalendarEvent {
 
 const WEDDING_EVENTS: Record<WeddingDay, CalendarEvent> = {
   day1: {
-    title: 'Tejash & Mauli - Pre-Wedding Ceremonies',
+    title: 'Tejas & Mouli - Pre-Wedding Ceremonies',
     start: '20270201T093000Z',
     end: '20270201T153000Z',
     loc: 'Matrushree Sanskrutik Kendra, Sarsaa-Umreth Road, Ode, Gujarat',
     desc: 'Ganesh Sthapana, Mandap Muhurat, Matli Vadhavna, Pithi (Haldi), Grahashanti & Bhojan Samarambh.',
   },
   day2: {
-    title: 'Tejash & Mauli - Shubh Vivah',
+    title: 'Tejas & Mouli - Shubh Vivah',
     start: '20270202T093000Z',
     end: '20270202T163000Z',
     loc: 'Umang Party Plot, near Chikhodra Chokdi, Anand, Gujarat',
@@ -95,7 +95,7 @@ export function downloadICS(day: WeddingDay): void {
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Tejash & Mauli Wedding//EN',
+      'PRODID:-//Tejas & Mouli Wedding//EN',
       'BEGIN:VEVENT',
       `DTSTART:${event.start}`,
       `DTEND:${event.end}`,
@@ -110,7 +110,7 @@ export function downloadICS(day: WeddingDay): void {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `Tejash_Mauli_${day}.ics`;
+    anchor.download = `Tejas_Mouli_${day}.ics`;
     document.body.appendChild(anchor);
     anchor.click();
     document.body.removeChild(anchor);

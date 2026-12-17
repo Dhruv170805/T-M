@@ -9,11 +9,14 @@ export interface MandalaOptions {
   accentColor?: string;
   /** CSS class applied to the generated <svg> */
   className?: string;
+  /** Optional real Indian mandala artwork path in public/ */
+  artSrc?: string;
 }
 
 /**
- * Procedurally generates an ornate Royal Gujarati Mandala using @svgdotjs/svg.js
- * and automatically pauses its rotation when scrolled out of the viewport.
+ * Mounts real Indian heritage mandala artwork (`indian-mandala-art.png`) when available,
+ * and seamlessly falls back to an ornate multi-ring Gujarati Prabhamandala SVG.
+ * Automatically pauses rotation when scrolled out of view.
  */
 export function renderProceduralMandala(
   target: HTMLElement | string,
@@ -24,82 +27,89 @@ export function renderProceduralMandala(
   if (!container) return null;
 
   const {
-    petals = 12,
+    petals = 16,
     strokeColor = '#c89b3c',
-    accentColor = '#d94e32',
+    accentColor = '#7a1919',
     className = 'w-full h-full',
+    artSrc = 'indian-mandala-art.png',
   } = options;
 
   container.replaceChildren();
 
-  const draw = SVG()
-    .addTo(container)
-    .viewbox(0, 0, 200, 200)
-    .attr({ class: className, 'aria-hidden': 'true', focusable: 'false' });
+  const drawFallback = (): Svg => {
+    container.replaceChildren();
+    const draw = SVG()
+      .addTo(container)
+      .viewbox(0, 0, 240, 240)
+      .attr({ class: className, 'aria-hidden': 'true', focusable: 'false' });
 
-  const cx = 100;
-  const cy = 100;
+    const cx = 120;
+    const cy = 120;
 
-  // Outer dashed sacred ring
-  draw
-    .circle(184)
-    .center(cx, cy)
-    .fill('none')
-    .stroke({ color: strokeColor, width: 1, dasharray: '4 4' });
+    // Outer scalloped temple arch ring
+    const step = 360 / petals;
+    const outerArch = draw.group();
+    for (let i = 0; i < petals; i++) {
+      const a = i * step;
+      outerArch
+        .path(`M ${cx - 10} 18 Q ${cx} 4 ${cx + 10} 18`)
+        .fill('none')
+        .stroke({ color: strokeColor, width: 1.1 })
+        .rotate(a, cx, cy);
 
-  // Secondary framing ring
-  draw
-    .circle(154)
-    .center(cx, cy)
-    .fill('none')
-    .stroke({ color: strokeColor, width: 1.2 });
+      outerArch
+        .circle(2.4)
+        .center(cx, 7)
+        .fill(strokeColor)
+        .opacity(0.85)
+        .rotate(a, cx, cy);
+    }
 
-  // Outer lotus petals + antique gold perimeter beads
-  const outerGroup = draw.group();
-  const step = 360 / petals;
-  for (let i = 0; i < petals; i++) {
-    const angle = i * step;
-    outerGroup
-      .path(`M ${cx} 8 Q ${cx + 14} 40 ${cx} 54 Q ${cx - 14} 40 ${cx} 8 Z`)
-      .fill('none')
-      .stroke({ color: strokeColor, width: 1 })
-      .rotate(angle, cx, cy);
+    // Concentric heritage beaded rings
+    draw.circle(204).center(cx, cy).fill('none').stroke({ color: strokeColor, width: 1.1 });
+    draw.circle(194).center(cx, cy).fill('none').stroke({ color: strokeColor, width: 0.9, dasharray: '2 4' });
+    draw.circle(164).center(cx, cy).fill('none').stroke({ color: strokeColor, width: 1.1 });
 
-    outerGroup
-      .circle(3)
-      .center(cx, 5)
-      .fill(strokeColor)
-      .opacity(0.75)
-      .rotate(angle + step / 2, cx, cy);
-  }
+    // Ornate lotus petals ring
+    const lotusGroup = draw.group();
+    for (let i = 0; i < petals; i++) {
+      const a = i * step;
+      lotusGroup
+        .path(`M ${cx} 24 Q ${cx + 12} 46 ${cx} 62 Q ${cx - 12} 46 ${cx} 24 Z`)
+        .fill('none')
+        .stroke({ color: strokeColor, width: 1 })
+        .rotate(a, cx, cy);
 
-  // Inner rangoli diamond star
-  const innerGroup = draw.group();
-  for (let i = 0; i < petals; i++) {
-    innerGroup
-      .path(`M ${cx} 34 L ${cx + 7} 52 L ${cx} 68 L ${cx - 7} 52 Z`)
-      .fill('none')
-      .stroke({ color: strokeColor, width: 0.9, opacity: 0.75 })
-      .rotate(i * step + step / 2, cx, cy);
-  }
+      lotusGroup
+        .path(`M ${cx} 36 Q ${cx + 6} 50 ${cx} 60 Q ${cx - 6} 50 ${cx} 36 Z`)
+        .fill('none')
+        .stroke({ color: accentColor, width: 0.7, opacity: 0.45 })
+        .rotate(a + step / 2, cx, cy);
+    }
 
-  // Inner dotted ring
-  draw
-    .circle(108)
-    .center(cx, cy)
-    .fill('none')
-    .stroke({ color: strokeColor, width: 1, dasharray: '2 3' });
+    // Inner sacred chakra & lotus core
+    draw.circle(116).center(cx, cy).fill('none').stroke({ color: strokeColor, width: 1, dasharray: '3 3' });
+    draw.circle(78).center(cx, cy).fill('none').stroke({ color: strokeColor, width: 1.1 });
+    draw.circle(10).center(cx, cy).fill(strokeColor).opacity(0.45);
+    return draw;
+  };
 
-  // Central bindu & lotus ring
-  draw
-    .circle(56)
-    .center(cx, cy)
-    .fill('none')
-    .stroke({ color: strokeColor, width: 1.2 });
+  // Try loading real Indian heritage mandala artwork first; fallback cleanly if not placed yet
+  const img = new Image();
+  img.alt = '';
+  img.setAttribute('aria-hidden', 'true');
+  img.className = `${className} object-contain select-none`;
+  img.onload = () => {
+    container.replaceChildren(img);
+  };
+  img.onerror = () => {
+    drawFallback();
+  };
+  img.src = artSrc;
 
-  draw.circle(8).center(cx, cy).fill(accentColor).opacity(0.65);
+  // Render fallback immediately while image checks/loads so there is zero layout flash
+  const svg = drawFallback();
 
-  // Save mobile GPU/battery by pausing CSS spin when off-screen
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -110,5 +120,5 @@ export function renderProceduralMandala(
     observer.observe(container);
   }
 
-  return draw;
+  return svg;
 }

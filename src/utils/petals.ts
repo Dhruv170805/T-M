@@ -1,13 +1,13 @@
-type FlowerKind =
+type PetalKind =
   | 'crimsonRose'
   | 'blushRose'
   | 'deepMaroonRose'
-  | 'marigold'
-  | 'mogra'
-  | 'sunflower';
+  | 'marigoldPetal'
+  | 'saffronPetal'
+  | 'ivoryPetal';
 
-interface FallingFlower {
-  kind: FlowerKind;
+interface FallingPetal {
+  kind: PetalKind;
   x: number;
   y: number;
   size: number;
@@ -22,17 +22,17 @@ interface FallingFlower {
   opacity: number;
 }
 
-const FLOWER_WEIGHTS: FlowerKind[] = [
+const PETAL_WEIGHTS: PetalKind[] = [
   'crimsonRose',
   'crimsonRose',
   'crimsonRose',
   'blushRose',
   'blushRose',
   'deepMaroonRose',
-  'marigold',
-  'marigold',
-  'mogra',
-  'sunflower',
+  'marigoldPetal',
+  'marigoldPetal',
+  'saffronPetal',
+  'ivoryPetal',
 ];
 
 function createOffscreen(size: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
@@ -61,32 +61,26 @@ function buildRosePetalSprite(
   ctx.save();
   ctx.translate(cx, cy);
 
-  // Organic cupped rose petal silhouette
-  const drawPath = (): void => {
-    ctx.beginPath();
-    ctx.moveTo(0, 34); // Narrow base attachment
-    ctx.bezierCurveTo(-24, 24, -36, -4, -22, -26);
-    ctx.bezierCurveTo(-13, -38, -3, -34, 0, -28); // Natural soft rose-petal notch
-    ctx.bezierCurveTo(4, -35, 16, -38, 24, -24);
-    ctx.bezierCurveTo(36, -2, 24, 24, 0, 34);
-    ctx.closePath();
-  };
+  ctx.beginPath();
+  ctx.moveTo(0, 34);
+  ctx.bezierCurveTo(-24, 24, -36, -4, -22, -26);
+  ctx.bezierCurveTo(-13, -38, -3, -34, 0, -28);
+  ctx.bezierCurveTo(4, -35, 16, -38, 24, -24);
+  ctx.bezierCurveTo(36, -2, 24, 24, 0, 34);
+  ctx.closePath();
 
   const grad = ctx.createRadialGradient(-4, -10, 4, 0, 4, 42);
   grad.addColorStop(0, tipLight);
   grad.addColorStop(0.52, midTone);
   grad.addColorStop(1, baseDark);
 
-  drawPath();
   ctx.fillStyle = grad;
   ctx.fill();
 
-  // Subtle rim highlight along curled upper edge
   ctx.strokeStyle = 'rgba(255, 242, 236, 0.38)';
   ctx.lineWidth = 1.4;
   ctx.stroke();
 
-  // Delicate botanical petal veins
   ctx.strokeStyle = veinColor;
   ctx.lineWidth = 0.9;
   ctx.beginPath();
@@ -107,10 +101,15 @@ function buildRosePetalSprite(
 }
 
 /**
- * Draws a rich layered Indian wedding Marigold (Genda Phool) blossom.
+ * Draws a slender, slightly ruffled marigold / jasmine loose petal.
  */
-function buildMarigoldSprite(): HTMLCanvasElement {
-  const S = 96;
+function buildSlenderPetalSprite(
+  baseDark: string,
+  midTone: string,
+  tipLight: string,
+  edgeStroke: string
+): HTMLCanvasElement {
+  const S = 88;
   const [c, ctx] = createOffscreen(S);
   const cx = S / 2;
   const cy = S / 2;
@@ -118,141 +117,39 @@ function buildMarigoldSprite(): HTMLCanvasElement {
   ctx.save();
   ctx.translate(cx, cy);
 
-  const layers = [
-    { count: 14, radius: 30, petalW: 11, colorA: '#d95b12', colorB: '#f29a1a' },
-    { count: 11, radius: 21, petalW: 9.5, colorA: '#eb7d15', colorB: '#ffb92c' },
-    { count: 8, radius: 12, petalW: 7.5, colorA: '#f59f18', colorB: '#ffe066' },
-  ];
-
-  layers.forEach((layer, li) => {
-    const step = (Math.PI * 2) / layer.count;
-    for (let i = 0; i < layer.count; i++) {
-      ctx.save();
-      ctx.rotate(i * step + li * 0.28);
-      const grad = ctx.createRadialGradient(0, -layer.radius * 0.45, 1, 0, -layer.radius * 0.5, layer.radius);
-      grad.addColorStop(0, layer.colorB);
-      grad.addColorStop(1, layer.colorA);
-
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.bezierCurveTo(-layer.petalW, -layer.radius * 0.45, -layer.petalW * 0.8, -layer.radius, 0, -layer.radius);
-      ctx.bezierCurveTo(layer.petalW * 0.8, -layer.radius, layer.petalW, -layer.radius * 0.45, 0, 0);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(138, 42, 6, 0.25)';
-      ctx.lineWidth = 0.7;
-      ctx.stroke();
-      ctx.restore();
-    }
-  });
-
-  // Warm saffron center
   ctx.beginPath();
-  ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
-  ctx.fillStyle = '#c4460b';
+  ctx.moveTo(0, 32);
+  ctx.bezierCurveTo(-14, 18, -18, -12, -8, -28);
+  ctx.quadraticCurveTo(0, -35, 8, -28);
+  ctx.bezierCurveTo(18, -12, 14, 18, 0, 32);
+  ctx.closePath();
+
+  const grad = ctx.createLinearGradient(0, -32, 0, 32);
+  grad.addColorStop(0, tipLight);
+  grad.addColorStop(0.55, midTone);
+  grad.addColorStop(1, baseDark);
+
+  ctx.fillStyle = grad;
   ctx.fill();
+  ctx.strokeStyle = edgeStroke;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // Subtle center crease
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+  ctx.lineWidth = 0.8;
+  ctx.beginPath();
+  ctx.moveTo(0, 26);
+  ctx.quadraticCurveTo(-1, 0, 0, -24);
+  ctx.stroke();
 
   ctx.restore();
   return c;
 }
 
 /**
- * Draws a delicate 5-petal white Indian Mogra (Jasmine) wedding blossom.
- */
-function buildMograSprite(): HTMLCanvasElement {
-  const S = 84;
-  const [c, ctx] = createOffscreen(S);
-  const cx = S / 2;
-  const cy = S / 2;
-
-  ctx.save();
-  ctx.translate(cx, cy);
-
-  const petals = 6;
-  const step = (Math.PI * 2) / petals;
-  for (let i = 0; i < petals; i++) {
-    ctx.save();
-    ctx.rotate(i * step);
-    const grad = ctx.createLinearGradient(0, 0, 0, -30);
-    grad.addColorStop(0, '#f4ebd8');
-    grad.addColorStop(0.5, '#fffdf8');
-    grad.addColorStop(1, '#ffffff');
-
-    ctx.beginPath();
-    ctx.moveTo(0, -2);
-    ctx.bezierCurveTo(-11, -10, -10, -26, 0, -31);
-    ctx.bezierCurveTo(10, -26, 11, -10, 0, -2);
-    ctx.closePath();
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(200, 155, 60, 0.35)';
-    ctx.lineWidth = 0.9;
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // Golden pollen center
-  const centerGrad = ctx.createRadialGradient(0, 0, 1, 0, 0, 7);
-  centerGrad.addColorStop(0, '#ffe47a');
-  centerGrad.addColorStop(1, '#d49a2a');
-  ctx.beginPath();
-  ctx.arc(0, 0, 6.2, 0, Math.PI * 2);
-  ctx.fillStyle = centerGrad;
-  ctx.fill();
-
-  ctx.restore();
-  return c;
-}
-
-/**
- * Draws a crisp mini sunflower fallback sprite (upgraded automatically if sunflower.png loads).
- */
-function buildSunflowerFallbackSprite(): HTMLCanvasElement {
-  const S = 96;
-  const [c, ctx] = createOffscreen(S);
-  const cx = S / 2;
-  const cy = S / 2;
-
-  ctx.save();
-  ctx.translate(cx, cy);
-
-  const count = 14;
-  const step = (Math.PI * 2) / count;
-  for (let i = 0; i < count; i++) {
-    ctx.save();
-    ctx.rotate(i * step);
-    const grad = ctx.createLinearGradient(0, -8, 0, -36);
-    grad.addColorStop(0, '#d98a0b');
-    grad.addColorStop(0.55, '#f4b41a');
-    grad.addColorStop(1, '#ffe46b');
-
-    ctx.beginPath();
-    ctx.moveTo(0, -8);
-    ctx.quadraticCurveTo(-7, -22, 0, -36);
-    ctx.quadraticCurveTo(7, -22, 0, -8);
-    ctx.closePath();
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.restore();
-  }
-
-  const coreGrad = ctx.createRadialGradient(-2, -2, 2, 0, 0, 13);
-  coreGrad.addColorStop(0, '#6e3a16');
-  coreGrad.addColorStop(1, '#361705');
-  ctx.beginPath();
-  ctx.arc(0, 0, 12.5, 0, Math.PI * 2);
-  ctx.fillStyle = coreGrad;
-  ctx.fill();
-
-  ctx.restore();
-  return c;
-}
-
-/**
- * Initializes the DPR-aware falling real rose petals, marigold (genda),
- * white mogra jasmine & sunflower canvas animation.
- * Uses pre-rendered offscreen sprites + 3D flutter physics for silky 60fps performance.
+ * Initializes the DPR-aware falling loose petals canvas animation (petals only, no whole flowers).
+ * Uses pre-rendered offscreen sprites + 3D tumbling flutter physics for silky 60fps performance.
  */
 export function initPetals(canvasId: string, toggleBtnId: string): { spawnBurst: () => void } {
   const canvas = document.getElementById(canvasId) as HTMLCanvasElement | null;
@@ -272,23 +169,15 @@ export function initPetals(canvasId: string, toggleBtnId: string): { spawnBurst:
   let width = window.innerWidth;
   let height = window.innerHeight;
   let rafId = 0;
-  let flowers: FallingFlower[] = [];
+  let petals: FallingPetal[] = [];
 
-  // Pre-render crisp botanical sprites once
-  const sprites: Record<FlowerKind, HTMLCanvasElement | HTMLImageElement> = {
+  const sprites: Record<PetalKind, HTMLCanvasElement> = {
     crimsonRose: buildRosePetalSprite('#6b0f1a', '#b81d33', '#e85a6f', 'rgba(92, 10, 22, 0.22)'),
     blushRose: buildRosePetalSprite('#c45b74', '#e88da1', '#ffd6df', 'rgba(168, 66, 90, 0.22)'),
     deepMaroonRose: buildRosePetalSprite('#4a0a12', '#871825', '#c93c4d', 'rgba(60, 6, 12, 0.24)'),
-    marigold: buildMarigoldSprite(),
-    mogra: buildMograSprite(),
-    sunflower: buildSunflowerFallbackSprite(),
-  };
-
-  // Enhance sunflower particles with the real transparent sunflower.png asset once loaded
-  const sunflowerImg = new Image();
-  sunflowerImg.src = 'sunflower.png';
-  sunflowerImg.onload = () => {
-    sprites.sunflower = sunflowerImg;
+    marigoldPetal: buildSlenderPetalSprite('#c9580c', '#f4a31a', '#ffe066', 'rgba(168, 72, 10, 0.25)'),
+    saffronPetal: buildSlenderPetalSprite('#b83b0e', '#e86f1c', '#ffb74d', 'rgba(140, 42, 8, 0.25)'),
+    ivoryPetal: buildSlenderPetalSprite('#e6d5b8', '#fbf6ec', '#ffffff', 'rgba(200, 155, 60, 0.32)'),
   };
 
   const resize = (): void => {
@@ -305,47 +194,44 @@ export function initPetals(canvasId: string, toggleBtnId: string): { spawnBurst:
   window.addEventListener('resize', resize, { passive: true });
   resize();
 
-  const createFlower = (startTop = true): FallingFlower => {
-    const kind = FLOWER_WEIGHTS[Math.floor(Math.random() * FLOWER_WEIGHTS.length)];
-    const isBlossom = kind === 'marigold' || kind === 'mogra' || kind === 'sunflower';
-    const baseSize = isBlossom ? 18 + Math.random() * 10 : 15 + Math.random() * 11;
-
+  const createPetal = (startTop = true): FallingPetal => {
+    const kind = PETAL_WEIGHTS[Math.floor(Math.random() * PETAL_WEIGHTS.length)];
     return {
       kind,
       x: Math.random() * width,
       y: startTop ? -30 - Math.random() * 40 : Math.random() * height,
-      size: baseSize,
-      speedY: isBlossom ? 0.55 + Math.random() * 0.65 : 0.65 + Math.random() * 0.9,
+      size: 14 + Math.random() * 11,
+      speedY: 0.6 + Math.random() * 0.85,
       speedX: (Math.random() - 0.5) * 0.55,
       angle: Math.random() * Math.PI * 2,
-      spin: (Math.random() - 0.5) * 0.024,
+      spin: (Math.random() - 0.5) * 0.026,
       phase: Math.random() * Math.PI * 2,
-      swayAmp: isBlossom ? 0.45 + Math.random() * 0.35 : 0.65 + Math.random() * 0.55,
+      swayAmp: 0.6 + Math.random() * 0.55,
       tilt: Math.random() * Math.PI * 2,
-      tiltSpeed: isBlossom ? 0.012 + Math.random() * 0.014 : 0.022 + Math.random() * 0.024,
-      opacity: 0.72 + Math.random() * 0.24,
+      tiltSpeed: 0.022 + Math.random() * 0.024,
+      opacity: 0.7 + Math.random() * 0.25,
     };
   };
 
   const baseCount = width < 640 ? 18 : 26;
   for (let i = 0; i < baseCount; i++) {
-    flowers.push(createFlower(false));
+    petals.push(createPetal(false));
   }
 
   /**
-   * Celebratory floral shower (Pushpa Varsha) triggered when opening the royal scroll.
+   * Celebratory loose-petal shower triggered when opening the royal scroll or tapping peacocks.
    */
   const spawnBurst = (): void => {
     if (!petalsActive) return;
     for (let i = 0; i < 20; i++) {
-      const f = createFlower(true);
-      f.y = Math.random() * (height * 0.28);
-      f.speedY += 0.65;
-      flowers.push(f);
+      const p = createPetal(true);
+      p.y = Math.random() * (height * 0.28);
+      p.speedY += 0.65;
+      petals.push(p);
     }
     window.setTimeout(() => {
-      if (flowers.length > baseCount + 4) {
-        flowers = flowers.slice(0, baseCount);
+      if (petals.length > baseCount + 4) {
+        petals = petals.slice(0, baseCount);
       }
     }, 5200);
   };
@@ -355,36 +241,31 @@ export function initPetals(canvasId: string, toggleBtnId: string): { spawnBurst:
     ctx.clearRect(0, 0, width, height);
 
     if (petalsActive) {
-      for (let idx = 0; idx < flowers.length; idx++) {
-        const f = flowers[idx];
-        f.y += f.speedY;
-        f.phase += 0.016;
-        f.x += f.speedX + Math.sin(f.phase) * f.swayAmp;
-        f.angle += f.spin;
-        f.tilt += f.tiltSpeed;
+      for (let idx = 0; idx < petals.length; idx++) {
+        const p = petals[idx];
+        p.y += p.speedY;
+        p.phase += 0.016;
+        p.x += p.speedX + Math.sin(p.phase) * p.swayAmp;
+        p.angle += p.spin;
+        p.tilt += p.tiltSpeed;
 
-        const sprite = sprites[f.kind];
-        const half = f.size / 2;
-        // 3D tumbling flutter effect (clamped so blossoms stay graceful)
-        const isPetal =
-          f.kind === 'crimsonRose' || f.kind === 'blushRose' || f.kind === 'deepMaroonRose';
-        const flutterY = isPetal
-          ? Math.max(0.35, Math.abs(Math.cos(f.tilt)))
-          : 0.78 + 0.22 * Math.cos(f.tilt);
+        const sprite = sprites[p.kind];
+        const half = p.size / 2;
+        const flutterY = Math.max(0.32, Math.abs(Math.cos(p.tilt)));
 
         ctx.save();
-        ctx.translate(f.x, f.y);
-        ctx.rotate(f.angle);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
         ctx.scale(1, flutterY);
-        ctx.globalAlpha = f.opacity;
+        ctx.globalAlpha = p.opacity;
         ctx.shadowColor = 'rgba(82, 15, 15, 0.14)';
         ctx.shadowBlur = 4;
         ctx.shadowOffsetY = 2;
-        ctx.drawImage(sprite, -half, -half, f.size, f.size);
+        ctx.drawImage(sprite, -half, -half, p.size, p.size);
         ctx.restore();
 
-        if (f.y > height + 36 || f.x < -40 || f.x > width + 40) {
-          flowers[idx] = createFlower(true);
+        if (p.y > height + 36 || p.x < -40 || p.x > width + 40) {
+          petals[idx] = createPetal(true);
         }
       }
     }

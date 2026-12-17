@@ -1,9 +1,9 @@
 {
-  "name": "tejash-mauli-wedding",
+  "name": "tejas-mouli-wedding",
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "Royal Gujarati Wedding Invitation for Tejash & Mauli",
+  "description": "Royal Gujarati Wedding Invitation for Tejas & Mouli",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -395,3 +395,219 @@ body {
     transition-duration: 0.01ms;
   }
 }
+
+
+/* ==================== LIVE REALISTIC FIRE & LAMP FLICKER ==================== */
+.live-fire-svg {
+  overflow: visible;
+}
+
+.live-fire-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fireGlowPulse 1.65s ease-in-out infinite alternate;
+}
+
+.live-flame-outer {
+  animation: flameDanceOuter 1.15s ease-in-out infinite alternate;
+}
+
+.live-flame-inner {
+  animation: flameDanceInner 0.85s ease-in-out infinite alternate;
+}
+
+.live-flame-core {
+  animation: flameCoreFlicker 0.55s ease-in-out infinite alternate;
+}
+
+.live-flame-left {
+  animation: flameTongueLeft 1.05s ease-in-out infinite alternate;
+}
+
+.live-flame-right {
+  animation: flameTongueRight 1.25s ease-in-out 0.2s infinite alternate;
+}
+
+.live-ember {
+  opacity: 0;
+}
+
+.live-ember-1 {
+  animation: emberFloat 2.1s ease-out infinite;
+}
+
+.live-ember-2 {
+  animation: emberFloat 2.5s ease-out 0.7s infinite;
+}
+
+.live-ember-3 {
+  animation: emberFloat 1.9s ease-out 1.25s infinite;
+}
+
+.lantern-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flameDanceInner 0.95s ease-in-out infinite alternate;
+}
+
+@keyframes fireGlowPulse {
+  0% { transform: scale(0.9); opacity: 0.62; }
+  50% { transform: scale(1.06); opacity: 0.95; }
+  100% { transform: scale(0.96); opacity: 0.78; }
+}
+
+@keyframes flameDanceOuter {
+  0% { transform: scaleX(0.95) scaleY(0.96) skewX(-2.5deg); }
+  35% { transform: scaleX(1.04) scaleY(1.06) skewX(2deg); }
+  70% { transform: scaleX(0.97) scaleY(1.02) skewX(-1.5deg); }
+  100% { transform: scaleX(1.03) scaleY(0.98) skewX(2.5deg); }
+}
+
+@keyframes flameDanceInner {
+  0% { transform: scaleX(0.94) scaleY(0.95) skewX(2deg); }
+  50% { transform: scaleX(1.05) scaleY(1.08) skewX(-2deg); }
+  100% { transform: scaleX(0.98) scaleY(1.0) skewX(1.5deg); }
+}
+
+@keyframes flameCoreFlicker {
+  0% { opacity: 0.85; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes flameTongueLeft {
+  0% { transform: scaleY(0.9) rotate(-4deg); }
+  50% { transform: scaleY(1.1) rotate(3deg); }
+  100% { transform: scaleY(0.96) rotate(-2deg); }
+}
+
+@keyframes flameTongueRight {
+  0% { transform: scaleY(0.92) rotate(4deg); }
+  50% { transform: scaleY(1.08) rotate(-3deg); }
+  100% { transform: scaleY(0.95) rotate(2deg); }
+}
+
+@keyframes emberFloat {
+  0% { transform: translate(0, 6px) scale(0.6); opacity: 0; }
+  25% { opacity: 0.95; }
+  70% { opacity: 0.75; }
+  100% { transform: translate(2px, -11px) scale(0.25); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-fire-glow,
+  .live-flame-outer,
+  .live-flame-inner,
+  .live-flame-core,
+  .live-flame-left,
+  .live-flame-right,
+  .live-ember,
+  .lantern-flame {
+    animation: none;
+  }
+}
+
+
+/* ==================== ALIVE & INTERACTIVE PEACOCKS (MATCHING GANPATI BAPPA) ==================== */
+.peacock-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.peacock-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 155, 60, 0.22) 0%, rgba(244, 180, 26, 0.06) 52%, transparent 74%);
+  animation: auraPulse 5.4s ease-in-out 0.6s infinite;
+  pointer-events: none;
+}
+
+.peacock-alive-left {
+  transform-origin: 65% 55%;
+  animation: peacockDanceLeft 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.peacock-alive-right {
+  transform-origin: 35% 55%;
+  animation: peacockDanceRight 5.2s ease-in-out 0.45s infinite;
+  will-change: transform;
+}
+
+.peacock-wrap:hover .peacock-flank {
+  filter: drop-shadow(0 8px 16px rgba(200, 155, 60, 0.48));
+}
+
+.peacock-wrap.is-flourishing .peacock-flank {
+  filter: drop-shadow(0 0 18px rgba(244, 180, 26, 0.72));
+}
+
+.peacock-wrap.is-flourishing .peacock-alive-left {
+  animation: peacockFlourishLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.peacock-wrap.is-flourishing .peacock-alive-right {
+  animation: peacockFlourishRight 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes peacockDanceLeft {
+  0%, 100% { transform: scaleX(-1) translateY(0px) rotate(0deg); }
+  50% { transform: scaleX(-1) translateY(-5px) rotate(-2.2deg); }
+}
+
+@keyframes peacockDanceRight {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2.2deg); }
+}
+
+@keyframes peacockFlourishLeft {
+  0% { transform: scaleX(-1) translateY(0px) scale(1); }
+  35% { transform: scaleX(-1) translateY(-9px) rotate(-5deg) scale(1.07); }
+  70% { transform: scaleX(-1) translateY(-2px) rotate(2deg) scale(1.02); }
+  100% { transform: scaleX(-1) translateY(0px) scale(1); }
+}
+
+@keyframes peacockFlourishRight {
+  0% { transform: translateY(0px) scale(1); }
+  35% { transform: translateY(-9px) rotate(5deg) scale(1.07); }
+  70% { transform: translateY(-2px) rotate(-2deg) scale(1.02); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+/* Warm Live Firelight Flicker on Real Miniature Diya & Havan Kund Badges */
+.live-fire-badge {
+  position: relative;
+  animation: badgeFireGlow 1.7s ease-in-out infinite alternate;
+}
+
+.live-fire-badge img {
+  animation: fireImageFlicker 1.35s ease-in-out infinite alternate;
+}
+
+@keyframes badgeFireGlow {
+  0% { box-shadow: inset 0 0 8px rgba(255, 160, 0, 0.22), 0 0 8px rgba(255, 152, 0, 0.24); }
+  50% { box-shadow: inset 0 0 14px rgba(255, 193, 7, 0.42), 0 0 15px rgba(255, 136, 0, 0.42); }
+  100% { box-shadow: inset 0 0 10px rgba(255, 152, 0, 0.28), 0 0 11px rgba(255, 160, 0, 0.30); }
+}
+
+@keyframes fireImageFlicker {
+  0% { filter: drop-shadow(0 0 3px rgba(255, 160, 0, 0.35)) brightness(1); }
+  50% { filter: drop-shadow(0 0 7px rgba(255, 196, 0, 0.65)) brightness(1.06); }
+  100% { filter: drop-shadow(0 0 4px rgba(255, 140, 0, 0.42)) brightness(1.02); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peacock-wrap::before,
+  .peacock-alive-left,
+  .peacock-alive-right,
+  .live-fire-badge,
+  .live-fire-badge img {
+    animation: none;
+  }
+}

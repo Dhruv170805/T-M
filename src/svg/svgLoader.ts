@@ -1,16 +1,13 @@
 /**
  * Safe SVG sanitization, parsed-node caching, and lazy DOM mounting utilities.
- * Strips scripts, event handlers, and unsafe URIs once per unique SVG,
- * then clones the cached <svg> node for fast, zero-reparse hydration.
+ * Supports real Indian miniature PNG artwork in `public/icons/<key>.png`
+ * with automatic fallback to crisp cached inline SVGs.
  */
 
 const UNSAFE_TAGS = new Set(['script', 'foreignobject', 'iframe', 'object', 'embed']);
 const parsedSvgCache = new Map<string, SVGSVGElement>();
 const domParser = new DOMParser();
 
-/**
- * Parses and sanitizes raw SVG markup into a clean <svg> element.
- */
 function parseAndSanitizeElement(rawMarkup: string): SVGSVGElement {
   const doc = domParser.parseFromString(rawMarkup.trim(), 'image/svg+xml');
   const root = doc.documentElement;
@@ -47,17 +44,11 @@ function parseAndSanitizeElement(rawMarkup: string): SVGSVGElement {
   return root as unknown as SVGSVGElement;
 }
 
-/**
- * Parses and sanitizes raw SVG markup into a clean serialized string.
- */
 export function sanitizeSvg(rawMarkup: string): string {
   const cleanRoot = parseAndSanitizeElement(rawMarkup);
   return new XMLSerializer().serializeToString(cleanRoot);
 }
 
-/**
- * Mounts a sanitized, cached SVG node into a target element or CSS selector.
- */
 export function mountInlineSvg(
   rawMarkup: string,
   target: HTMLElement | string,
@@ -86,8 +77,9 @@ export function mountInlineSvg(
 }
 
 /**
- * Hydrates all [data-indian-svg] slots: above-the-fold hero icons mount
- * immediately, while below-the-fold icons hydrate smoothly via IntersectionObserver.
+ * Hydrates all [data-indian-svg] slots:
+ * 1. Immediately renders the crisp cached inline SVG (with live fire animations).
+ * 2. If a real Indian miniature PNG exists at `public/icons/<key>.png`, swaps it in smoothly.
  */
 export function mountIndianSvgsLazy(
   collection: Record<string, string>,
@@ -101,7 +93,18 @@ export function mountIndianSvgsLazy(
     const key = slot.dataset.indianSvg;
     if (!key || !(key in collection)) return;
     const svgClass = slot.dataset.svgClass || 'w-full h-full';
+
     mountInlineSvg(collection[key], slot, svgClass, key);
+
+    // Check for optional real miniature artwork PNG in public/icons/<key>.png
+    const artImg = new Image();
+    artImg.alt = '';
+    artImg.setAttribute('aria-hidden', 'true');
+    artImg.className = `${svgClass} object-contain drop-shadow-sm`;
+    artImg.onload = () => {
+      slot.replaceChildren(artImg);
+    };
+    artImg.src = `icons/${key}.png`;
   };
 
   if (!('IntersectionObserver' in window)) {
@@ -129,9 +132,6 @@ export function mountIndianSvgsLazy(
   });
 }
 
-/**
- * Fetches an external or local SVG asset, sanitizes it, and mounts it inline.
- */
 export async function fetchAndInlineSvg(
   url: string,
   target: HTMLElement | string,
