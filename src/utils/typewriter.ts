@@ -1,8 +1,6 @@
 /**
- * Exact-position sequential writing animation.
- * Every character is already laid out in its final DOM position (preserving <br>,
- * centered alignment, and colored/italic <span>s) with opacity: 0, then revealed
- * in sequence with a zero-width antique-gold caret so text never shifts or jumps.
+ * Fast sequential writing for the first screen + One-Way real-time
+ * scroll-synced typing for unrolled cards (stays visible when scrolling up).
  */
 
 function prepareCharSpans(el: HTMLElement): HTMLSpanElement[] {
@@ -25,7 +23,6 @@ function prepareCharSpans(el: HTMLElement): HTMLSpanElement[] {
 
   for (const node of textNodes) {
     const text = node.nodeValue ?? '';
-    // Skip pure-whitespace indentation nodes between tags
     if (/^\s+$/.test(text) && text.includes('\n')) {
       continue;
     }
@@ -44,7 +41,7 @@ function prepareCharSpans(el: HTMLElement): HTMLSpanElement[] {
   return chars;
 }
 
-function runTypewriter(el: HTMLElement, speedMs: number): Promise<void> {
+function runHeroTypewriter(el: HTMLElement, speedMs: number): Promise<void> {
   if (el.dataset.typewriterDone === 'true') {
     return Promise.resolve();
   }
@@ -70,21 +67,27 @@ function runTypewriter(el: HTMLElement, speedMs: number): Promise<void> {
 
       if (idx < chars.length) {
         const ch = span.textContent ?? '';
-        const pause = ch === ',' ? speedMs * 1.8 : ch === '.' ? speedMs * 2.5 : speedMs;
+        const pause = ch === ',' ? speedMs * 1.35 : ch === '.' ? speedMs * 1.65 : speedMs;
         window.setTimeout(step, pause);
       } else {
+        caret.classList.add('is-done');
         window.setTimeout(() => {
-          caret.classList.add('is-done');
-          window.setTimeout(() => {
-            caret.remove();
-            resolve();
-          }, 140);
-        }, 140);
+          caret.remove();
+          resolve();
+        }, 70);
       }
     };
 
     step();
   });
+}
+
+interface ScrollCardGroup {
+  card: HTMLElement;
+  chars: HTMLSpanElement[];
+  maxShown: number;
+  caret: HTMLSpanElement;
+  completed: boolean;
 }
 
 export function initTypewriterText(): void {
@@ -95,56 +98,104 @@ export function initTypewriterText(): void {
   if (prefersReducedMotion) return;
 
   const heroSequence: HTMLElement[] = [];
-  const scrollTargets: HTMLElement[] = [];
+  const cardMap = new Map<HTMLElement, HTMLSpanElement[]>();
 
   for (const el of targets) {
-    prepareCharSpans(el);
+    const chars = prepareCharSpans(el);
     if (el.closest('[data-hero-card], #scroll-closed-state')) {
       heroSequence.push(el);
     } else {
-      scrollTargets.push(el);
+      const card = el.closest<HTMLElement>('section, article, footer');
+      if (card) {
+        const list = cardMap.get(card) ?? [];
+        list.push(...chars);
+        cardMap.set(card, list);
+      }
     }
   }
 
-  // Run first-screen elements strictly one after another in exact sequence
+  // 1. Fast first-screen sequential writing (~1s total, never blocks guest)
   const runHeroQueue = async (): Promise<void> => {
-    await new Promise<void>((r) => window.setTimeout(r, 80));
+    await new Promise<void>((r) => window.setTimeout(r, 40));
     for (const el of heroSequence) {
       if (el.closest('#scroll-closed-state.is-closing, #scroll-closed-state.hidden')) {
         break;
       }
-      const speed = Number(el.dataset.typewriterSpeed || '14');
-      await runTypewriter(el, speed);
+      const rawSpeed = Number(el.dataset.typewriterSpeed || '8');
+      const fastSpeed = Math.max(5, Math.min(9, Math.round(rawSpeed * 0.55)));
+      await runHeroTypewriter(el, fastSpeed);
+    }
+  };
+  void runHeroQueue();
+
+  // 2. One-Way real-time scroll-synced typing for unrolled cards
+  const groups: ScrollCardGroup[] = [];
+  cardMap.forEach((chars, card) => {
+    const caret = document.createElement('span');
+    caret.setAttribute('aria-hidden', 'true');
+    caret.className = 'typewriter-caret';
+    groups.push({ card, chars, maxShown: 0, caret, completed: false });
+  });
+
+  if (groups.length === 0) return;
+
+  let rafPending = false;
+
+  const updateScrollTyping = (): void => {
+    rafPending = false;
+    const panel = document.getElementById('scroll-unroll-panel');
+    if (panel && !panel.classList.contains('is-open')) return;
+
+    const vh = window.innerHeight || 800;
+    const atBottom =
+      window.scrollY + vh >= document.documentElement.scrollHeight - 40;
+
+    for (const g of groups) {
+      if (g.completed) continue;
+
+      const rect = g.card.getBoundingClientRect();
+      // Start writing as card enters 92% of viewport; finish by 26% (or at page bottom)
+      const startY = vh * 0.92;
+      const endY = vh * 0.26;
+      const rawProgress = atBottom
+        ? 1
+        : (startY - rect.top) / Math.max(120, startY - endY);
+      const progress = Math.max(0, Math.min(1, rawProgress));
+
+      const targetCount = Math.min(
+        g.chars.length,
+        Math.max(g.maxShown, Math.ceil(progress * g.chars.length))
+      );
+
+      if (targetCount > g.maxShown) {
+        for (let i = g.maxShown; i < targetCount; i++) {
+          g.chars[i].classList.add('is-shown');
+        }
+        g.maxShown = targetCount;
+
+        if (targetCount < g.chars.length) {
+          g.chars[targetCount - 1].after(g.caret);
+        } else {
+          g.completed = true;
+          g.caret.remove();
+        }
+      }
     }
   };
 
-  void runHeroQueue();
+  const scheduleUpdate = (): void => {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(updateScrollTyping);
+  };
 
-  // Trigger unrolled sections sequentially per card/section as they scroll into view
-  if ('IntersectionObserver' in window && scrollTargets.length > 0) {
-    const cardQueues = new Map<Element | null, Promise<void>>();
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .map((e) => e.target as HTMLElement);
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
 
-        for (const el of visible) {
-          obs.unobserve(el);
-          const groupKey = el.closest('section, article, footer');
-          const prev = cardQueues.get(groupKey) ?? Promise.resolve();
-          const speed = Number(el.dataset.typewriterSpeed || '12');
-          cardQueues.set(
-            groupKey,
-            prev.then(() => runTypewriter(el, speed))
-          );
-        }
-      },
-      { threshold: 0.12 }
-    );
-
-    for (const el of scrollTargets) {
-      observer.observe(el);
-    }
-  }
+  // Trigger initial check once the royal scroll unrolls
+  const unrollBtn = document.getElementById('unroll-scroll-btn');
+  unrollBtn?.addEventListener('click', () => {
+    window.setTimeout(scheduleUpdate, 320);
+    window.setTimeout(scheduleUpdate, 750);
+  });
 }
