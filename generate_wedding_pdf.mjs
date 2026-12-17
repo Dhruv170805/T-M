@@ -41,18 +41,18 @@ function toDataUri(filePath) {
 }
 
 function buildHtml(widthPx = 920, heightPx = 4430, s = 2) {
-  const corner = toDataUri(path.join(PUBLIC_DIR, 'floral-corner.png'));
-  const mandala = toDataUri(path.join(PUBLIC_DIR, 'indian-mandala-art.png'));
+  const corner = toDataUri(path.join(PUBLIC_DIR, 'floral-corner.webp'));
+  const mandala = toDataUri(path.join(PUBLIC_DIR, 'indian-mandala-art.webp'));
   const peacockLeft =
-    toDataUri(path.join(PUBLIC_DIR, 'peacock-motif-left.png')) ||
-    toDataUri(path.join(PUBLIC_DIR, 'peacock-motif.png'));
-  const peacockRight = toDataUri(path.join(PUBLIC_DIR, 'peacock-motif.png'));
-  const ganpati = toDataUri(path.join(PUBLIC_DIR, 'ganpati-lineart.png'));
+    toDataUri(path.join(PUBLIC_DIR, 'peacock-motif-left.webp')) ||
+    toDataUri(path.join(PUBLIC_DIR, 'peacock-motif.webp'));
+  const peacockRight = toDataUri(path.join(PUBLIC_DIR, 'peacock-motif.webp'));
+  const ganpati = toDataUri(path.join(PUBLIC_DIR, 'ganpati-lineart.webp'));
   const mono = toDataUri(path.join(PUBLIC_DIR, 'tm-monogram.png'));
   const monoGold = toDataUri(path.join(PUBLIC_DIR, 'tm-monogram-gold.png'));
-  const couple = toDataUri(path.join(PUBLIC_DIR, 'couple-illustration.png'));
-  const sunflower = toDataUri(path.join(PUBLIC_DIR, 'sunflower.png'));
-  const icon = (name) => toDataUri(path.join(ICONS_DIR, `${name}.png`));
+  const couple = toDataUri(path.join(PUBLIC_DIR, 'couple-illustration.webp'));
+  const sunflower = toDataUri(path.join(PUBLIC_DIR, 'sunflower.webp'));
+  const icon = (name) => toDataUri(path.join(ICONS_DIR, `${name}.webp`));
 
   return `<!DOCTYPE html>
 <html lang="en">

@@ -31,7 +31,7 @@ export function renderProceduralMandala(
     strokeColor = '#c89b3c',
     accentColor = '#7a1919',
     className = 'w-full h-full',
-    artSrc = './indian-mandala-art.png',
+    artSrc = './indian-mandala-art.webp',
   } = options;
 
   container.replaceChildren();
