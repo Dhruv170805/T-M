@@ -3,7 +3,6 @@ import { INDIAN_SVG_COLLECTION } from './svg/indianCollection';
 import { mountIndianSvgsLazy } from './svg/svgLoader';
 import { renderProceduralMandala } from './svg/mandalaEngine';
 import { initLucideIcons } from './utils/icons';
-import { initCountdown } from './utils/countdown';
 import { initPetals } from './utils/petals';
 import { downloadICS, initCalendarModal, showToast, type WeddingDay } from './utils/calendar';
 
@@ -30,7 +29,7 @@ function initScrollReveal(): void {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     revealItems.forEach((el) => observer.observe(el));
   } else {
@@ -38,22 +37,54 @@ function initScrollReveal(): void {
   }
 }
 
-function initUnrollingScroll(onOpen: () => void): void {
+/**
+ * Kings'-era Royal Farman / Scroll unrolling choreography:
+ * Smoothly unfurls the entire wedding invitation in place from the antique-gold rods,
+ * triggers a golden petal shower, hydrates lazy SVGs, and gently glides the view downward.
+ */
+function initRoyalScroll(onOpen: () => void): void {
   const unrollBtn = document.getElementById('unroll-scroll-btn');
   const closedState = document.getElementById('scroll-closed-state');
   const unrollPanel = document.getElementById('scroll-unroll-panel');
+  const scrollShell = document.getElementById('royal-scroll-shell');
+  const bottomRod = document.getElementById('bottom-scroll-rod');
+
   if (!unrollBtn || !unrollPanel) return;
 
   let isOpened = false;
+
   unrollBtn.addEventListener('click', () => {
     if (isOpened) return;
     isOpened = true;
-    unrollPanel.classList.add('is-open');
-    unrollPanel.setAttribute('aria-hidden', 'false');
-    if (closedState) {
-      closedState.classList.add('hidden');
-    }
-    onOpen();
+
+    // 1. Add opening classes for smooth weighted parchment unfurl
+    scrollShell?.classList.add('is-unrolled');
+    bottomRod?.classList.add('rod-rolling');
+    closedState?.classList.add('is-closing');
+
+    window.setTimeout(() => {
+      if (closedState) {
+        closedState.classList.add('hidden');
+      }
+      unrollPanel.classList.add('is-open');
+      unrollPanel.setAttribute('aria-hidden', 'false');
+
+      // Ensure all newly revealed SVGs & cards inside the scroll hydrate smoothly
+      mountIndianSvgsLazy(INDIAN_SVG_COLLECTION, unrollPanel);
+      const innerCards = unrollPanel.querySelectorAll<HTMLElement>('.reveal-card');
+      innerCards.forEach((card, idx) => {
+        window.setTimeout(() => card.classList.add('visible'), 180 + idx * 140);
+      });
+
+      // Trigger celebratory marigold & gold petal burst
+      onOpen();
+
+      // Gently guide viewport to the unfurling royal invitation
+      window.setTimeout(() => {
+        const coupleAnchor = document.getElementById('unrolled-start');
+        coupleAnchor?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 360);
+    }, 240);
   });
 }
 
@@ -92,7 +123,6 @@ function initCelebrationsCarousel(): void {
   nextBtn?.addEventListener('click', () => goToSlide(activeIndex + 1));
   dots.forEach((dot, idx) => dot.addEventListener('click', () => goToSlide(idx)));
 
-  // Keyboard support when carousel track is focused
   track.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
@@ -152,13 +182,12 @@ function bootstrap(): void {
   mountProceduralMandalas();
   initLucideIcons();
   initScrollReveal();
-  initCountdown('2027-02-02T18:00:00+05:30');
   initCalendarModal();
   initCelebrationsCarousel();
   initShareButton();
 
   const { spawnBurst } = initPetals('petals-canvas', 'toggle-petals');
-  initUnrollingScroll(spawnBurst);
+  initRoyalScroll(spawnBurst);
 
   document.querySelectorAll<HTMLButtonElement>('[data-calendar-day]').forEach((btn) => {
     btn.addEventListener('click', () => {
