@@ -5,6 +5,7 @@ import { renderProceduralMandala } from './svg/mandalaEngine';
 import { initLucideIcons } from './utils/icons';
 import { initPetals } from './utils/petals';
 import { initRoyalAudio } from './utils/royalAudio';
+import { initSmartMapButtons } from './utils/smartMaps';
 import { downloadICS, initCalendarModal, showToast, type WeddingDay } from './utils/calendar';
 
 interface ReadingScrollController {
@@ -99,7 +100,7 @@ function initReadingAutoScroll(): ReadingScrollController {
 
     // Gentle reading pace (~22 px/sec) with soft sinusoidal breathing
     const wave = 1 + 0.14 * Math.sin(timestamp * 0.0012);
-    const basePxPerSec = 22 * wave;
+    const basePxPerSec = 32 * wave;
     subPixelCarry += basePxPerSec * dtSec;
 
     const wholePx = Math.floor(subPixelCarry);
@@ -282,6 +283,7 @@ function bootstrap(): void {
   initLucideIcons();
   initScrollReveal();
   initCalendarModal();
+  initSmartMapButtons();
   initShareButton();
 
   const audio = initRoyalAudio('toggle-audio');
