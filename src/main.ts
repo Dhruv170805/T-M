@@ -1,21 +1,11 @@
 import './styles/main.css';
-import { INDIAN_SVG_COLLECTION, type IndianSvgKey } from './svg/indianCollection';
-import { mountInlineSvg } from './svg/svgLoader';
+import { INDIAN_SVG_COLLECTION } from './svg/indianCollection';
+import { mountIndianSvgsLazy } from './svg/svgLoader';
 import { renderProceduralMandala } from './svg/mandalaEngine';
 import { initLucideIcons } from './utils/icons';
 import { initCountdown } from './utils/countdown';
 import { initPetals } from './utils/petals';
-import { downloadICS, initCalendarModal, type WeddingDay } from './utils/calendar';
-
-function mountIndianSvgCollection(): void {
-  const slots = document.querySelectorAll<HTMLElement>('[data-indian-svg]');
-  slots.forEach((slot) => {
-    const key = slot.dataset.indianSvg as IndianSvgKey | undefined;
-    if (!key || !(key in INDIAN_SVG_COLLECTION)) return;
-    const svgClass = slot.dataset.svgClass || 'w-full h-full';
-    mountInlineSvg(INDIAN_SVG_COLLECTION[key], slot, svgClass);
-  });
-}
+import { downloadICS, initCalendarModal, showToast, type WeddingDay } from './utils/calendar';
 
 function mountProceduralMandalas(): void {
   const slots = document.querySelectorAll<HTMLElement>('[data-mandala]');
@@ -71,10 +61,17 @@ function initCelebrationsCarousel(): void {
   const track = document.getElementById('celebrations-track');
   const prevBtn = document.getElementById('carousel-prev');
   const nextBtn = document.getElementById('carousel-next');
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('.celebration-slide'));
   const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'));
-  if (!track || dots.length === 0) return;
+  if (!track || slides.length === 0) return;
 
-  const setActiveDot = (index: number): void => {
+  let activeIndex = 0;
+
+  const setActiveState = (index: number): void => {
+    activeIndex = index;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === index);
+    });
     dots.forEach((dot, i) => {
       const active = i === index;
       dot.classList.toggle('bg-maroon', active);
@@ -86,43 +83,79 @@ function initCelebrationsCarousel(): void {
   };
 
   const goToSlide = (index: number): void => {
-    const clamped = Math.max(0, Math.min(dots.length - 1, index));
-    track.scrollTo({ left: clamped * track.clientWidth, behavior: 'smooth' });
-    setActiveDot(clamped);
+    const clamped = Math.max(0, Math.min(slides.length - 1, index));
+    slides[clamped].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    setActiveState(clamped);
   };
 
-  prevBtn?.addEventListener('click', () => {
-    const current = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-    goToSlide(current - 1);
+  prevBtn?.addEventListener('click', () => goToSlide(activeIndex - 1));
+  nextBtn?.addEventListener('click', () => goToSlide(activeIndex + 1));
+  dots.forEach((dot, idx) => dot.addEventListener('click', () => goToSlide(idx)));
+
+  // Keyboard support when carousel track is focused
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goToSlide(activeIndex - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToSlide(activeIndex + 1);
+    }
   });
 
-  nextBtn?.addEventListener('click', () => {
-    const current = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-    goToSlide(current + 1);
-  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+            const idx = slides.indexOf(entry.target as HTMLElement);
+            if (idx !== -1) setActiveState(idx);
+          }
+        }
+      },
+      { root: track, threshold: 0.55 }
+    );
+    slides.forEach((slide) => observer.observe(slide));
+  }
 
-  dots.forEach((dot, idx) => {
-    dot.addEventListener('click', () => goToSlide(idx));
-  });
+  setActiveState(0);
+}
 
-  let scrollTimer: number | undefined;
-  track.addEventListener('scroll', () => {
-    window.clearTimeout(scrollTimer);
-    scrollTimer = window.setTimeout(() => {
-      const current = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-      setActiveDot(current);
-    }, 60);
+function initShareButton(): void {
+  const shareBtn = document.getElementById('share-invite-btn');
+  if (!shareBtn) return;
+
+  shareBtn.addEventListener('click', async () => {
+    const shareData = {
+      title: 'Tejash & Mauli — Royal Wedding Invitation',
+      text: 'You are warmly invited to celebrate the Shubh Vivah of Tejash & Mauli (Feb 1–2, 2027).',
+      url: window.location.href,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Invitation link copied to clipboard!');
+      } else {
+        showToast('Copy the page link from your browser bar to share.');
+      }
+    } catch {
+      // User cancelled share sheet
+    }
   });
 }
 
 function bootstrap(): void {
-  mountIndianSvgCollection();
+  mountIndianSvgsLazy(INDIAN_SVG_COLLECTION);
   mountProceduralMandalas();
   initLucideIcons();
   initScrollReveal();
   initCountdown('2027-02-02T18:00:00+05:30');
   initCalendarModal();
   initCelebrationsCarousel();
+  initShareButton();
 
   const { spawnBurst } = initPetals('petals-canvas', 'toggle-petals');
   initUnrollingScroll(spawnBurst);

@@ -23,6 +23,19 @@ body {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #c89b3c #f6ecda;
+}
+
+/* Gentle Mobile Reel-Style Vertical Flow */
+@media (max-width: 640px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+  .reel-section {
+    scroll-snap-align: start;
+    scroll-margin-top: 14px;
+  }
 }
 
 /* Rich Royal Indian Jaali & Mandala Background */
@@ -51,6 +64,61 @@ body {
     inset 0 0 0 5px rgba(200, 155, 60, 0.28);
 }
 
+/* 1. Hero Ganpati / Palace Card Choreography */
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+.ganpati-aura {
+  position: relative;
+}
+
+.ganpati-aura::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 155, 60, 0.34) 0%, rgba(244, 180, 26, 0.12) 45%, transparent 72%);
+  animation: auraPulse 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.gold-foil-shimmer {
+  background: linear-gradient(
+    110deg,
+    #8c621b 0%,
+    #c89b3c 35%,
+    #f6e29c 50%,
+    #c89b3c 65%,
+    #8c621b 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6.5s ease-in-out infinite;
+}
+
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auraPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.7; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes goldShimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
 @keyframes bellSway {
   0%, 100% { transform: rotate(-4.5deg); }
   50% { transform: rotate(4.5deg); }
@@ -73,10 +141,16 @@ body {
 
 .mandala-spin {
   animation: slowSpin 55s linear infinite;
+  will-change: transform;
 }
 
 .mandala-spin-reverse {
   animation: slowSpin 70s linear infinite reverse;
+  will-change: transform;
+}
+
+.is-paused {
+  animation-play-state: paused !important;
 }
 
 @keyframes gentleFloat {
@@ -85,7 +159,8 @@ body {
 }
 
 .float-gentle {
-  animation: gentleFloat 4.2s ease-in-out infinite;
+  animation: gentleFloat 4.6s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* Scroll Rod Metallic Sheen */
@@ -117,8 +192,10 @@ body {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  padding-block: 4px 8px;
 }
 
 .celebrations-track::-webkit-scrollbar {
@@ -128,6 +205,24 @@ body {
 .celebration-slide {
   flex: 0 0 100%;
   scroll-snap-align: center;
+  transform: scale(0.975);
+  opacity: 0.84;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease, border-color 0.35s ease;
+}
+
+.celebration-slide.is-active {
+  transform: scale(1);
+  opacity: 1;
+  border-color: rgba(200, 155, 60, 0.88);
+}
+
+/* Heritage Wedding Palette Swatches */
+.palette-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1.5px solid #c89b3c;
+  box-shadow: 0 2px 6px rgba(82, 15, 15, 0.16);
 }
 
 /* Calendar Modal */
@@ -196,11 +291,18 @@ body {
   .bell-sway-delay,
   .mandala-spin,
   .mandala-spin-reverse,
-  .float-gentle {
+  .float-gentle,
+  .ganpati-aura::before,
+  .gold-foil-shimmer {
+    animation: none;
+  }
+  .hero-reveal {
+    opacity: 1;
+    transform: none;
     animation: none;
   }
   .reveal-card,
-  #cover-overlay,
+  .celebration-slide,
   #toast-msg {
     transition-duration: 0.01ms;
   }

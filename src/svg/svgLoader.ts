@@ -1,17 +1,18 @@
 /**
- * Safe SVG sanitization and DOM mounting utilities.
- * Ensures any fetched or inline SVG markup is stripped of scripts,
- * event handlers, and unsafe URIs before injection.
+ * Safe SVG sanitization, parsed-node caching, and lazy DOM mounting utilities.
+ * Strips scripts, event handlers, and unsafe URIs once per unique SVG,
+ * then clones the cached <svg> node for fast, zero-reparse hydration.
  */
 
 const UNSAFE_TAGS = new Set(['script', 'foreignobject', 'iframe', 'object', 'embed']);
+const parsedSvgCache = new Map<string, SVGSVGElement>();
+const domParser = new DOMParser();
 
 /**
- * Parses and sanitizes raw SVG markup using DOMParser.
+ * Parses and sanitizes raw SVG markup into a clean <svg> element.
  */
-export function sanitizeSvg(rawMarkup: string): string {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(rawMarkup.trim(), 'image/svg+xml');
+function parseAndSanitizeElement(rawMarkup: string): SVGSVGElement {
+  const doc = domParser.parseFromString(rawMarkup.trim(), 'image/svg+xml');
   const root = doc.documentElement;
 
   if (!root || root.nodeName.toLowerCase() !== 'svg') {
@@ -30,35 +31,102 @@ export function sanitizeSvg(rawMarkup: string): string {
     for (const attr of Array.from(el.attributes)) {
       const name = attr.name.toLowerCase();
       const val = attr.value.trim().toLowerCase();
-      if (name.startsWith('on') || val.startsWith('javascript:') || val.startsWith('data:text/html')) {
+      if (
+        name.startsWith('on') ||
+        val.startsWith('javascript:') ||
+        val.startsWith('data:text/html')
+      ) {
         el.removeAttribute(attr.name);
       }
     }
   };
 
   walk(root);
-  return new XMLSerializer().serializeToString(root);
+  root.setAttribute('aria-hidden', 'true');
+  root.setAttribute('focusable', 'false');
+  return root as unknown as SVGSVGElement;
 }
 
 /**
- * Mounts sanitized SVG markup into a target element or CSS selector.
+ * Parses and sanitizes raw SVG markup into a clean serialized string.
+ */
+export function sanitizeSvg(rawMarkup: string): string {
+  const cleanRoot = parseAndSanitizeElement(rawMarkup);
+  return new XMLSerializer().serializeToString(cleanRoot);
+}
+
+/**
+ * Mounts a sanitized, cached SVG node into a target element or CSS selector.
  */
 export function mountInlineSvg(
   rawMarkup: string,
   target: HTMLElement | string,
-  className?: string
+  className?: string,
+  cacheKey?: string
 ): SVGSVGElement | null {
   const container =
     typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
   if (!container) return null;
 
-  const clean = sanitizeSvg(rawMarkup);
-  container.innerHTML = clean;
-  const svg = container.querySelector('svg');
-  if (svg && className) {
-    svg.setAttribute('class', className);
+  const key = cacheKey ?? rawMarkup;
+  let templateSvg = parsedSvgCache.get(key);
+  if (!templateSvg) {
+    templateSvg = parseAndSanitizeElement(rawMarkup);
+    parsedSvgCache.set(key, templateSvg);
   }
-  return svg;
+
+  const clone = templateSvg.cloneNode(true) as SVGSVGElement;
+  if (className) {
+    clone.setAttribute('class', className);
+  }
+
+  container.replaceChildren(clone);
+  container.dataset.svgLoaded = 'true';
+  return clone;
+}
+
+/**
+ * Hydrates all [data-indian-svg] slots: above-the-fold hero icons mount
+ * immediately, while below-the-fold icons hydrate smoothly via IntersectionObserver.
+ */
+export function mountIndianSvgsLazy(
+  collection: Record<string, string>,
+  root: ParentNode = document
+): void {
+  const slots = Array.from(root.querySelectorAll<HTMLElement>('[data-indian-svg]'));
+  if (!slots.length) return;
+
+  const hydrate = (slot: HTMLElement): void => {
+    if (slot.dataset.svgLoaded === 'true') return;
+    const key = slot.dataset.indianSvg;
+    if (!key || !(key in collection)) return;
+    const svgClass = slot.dataset.svgClass || 'w-full h-full';
+    mountInlineSvg(collection[key], slot, svgClass, key);
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    slots.forEach(hydrate);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        hydrate(entry.target as HTMLElement);
+        obs.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '260px 0px' }
+  );
+
+  slots.forEach((slot) => {
+    if (slot.closest('[data-hero-card]')) {
+      hydrate(slot);
+    } else {
+      observer.observe(slot);
+    }
+  });
 }
 
 /**
@@ -74,5 +142,5 @@ export async function fetchAndInlineSvg(
     throw new Error(`Failed to fetch SVG (${res.status}): ${url}`);
   }
   const svgText = await res.text();
-  return mountInlineSvg(svgText, target, className);
+  return mountInlineSvg(svgText, target, className, url);
 }

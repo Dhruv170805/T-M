@@ -11,6 +11,7 @@ import {
   ChevronRight,
   X,
   ExternalLink,
+  Share2,
 } from 'lucide';
 
 /**
@@ -30,6 +31,7 @@ export function initLucideIcons(): void {
       ChevronRight,
       X,
       ExternalLink,
+      Share2,
     },
     attrs: {
       'stroke-width': '2',

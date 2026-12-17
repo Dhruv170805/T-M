@@ -12,7 +12,8 @@ export interface MandalaOptions {
 }
 
 /**
- * Procedurally generates an ornate Royal Gujarati Mandala using @svgdotjs/svg.js.
+ * Procedurally generates an ornate Royal Gujarati Mandala using @svgdotjs/svg.js
+ * and automatically pauses its rotation when scrolled out of the viewport.
  */
 export function renderProceduralMandala(
   target: HTMLElement | string,
@@ -29,12 +30,12 @@ export function renderProceduralMandala(
     className = 'w-full h-full',
   } = options;
 
-  container.innerHTML = '';
+  container.replaceChildren();
 
   const draw = SVG()
     .addTo(container)
     .viewbox(0, 0, 200, 200)
-    .attr({ class: className, 'aria-hidden': 'true' });
+    .attr({ class: className, 'aria-hidden': 'true', focusable: 'false' });
 
   const cx = 100;
   const cy = 100;
@@ -53,15 +54,23 @@ export function renderProceduralMandala(
     .fill('none')
     .stroke({ color: strokeColor, width: 1.2 });
 
-  // Outer lotus petals
+  // Outer lotus petals + antique gold perimeter beads
   const outerGroup = draw.group();
   const step = 360 / petals;
   for (let i = 0; i < petals; i++) {
+    const angle = i * step;
     outerGroup
       .path(`M ${cx} 8 Q ${cx + 14} 40 ${cx} 54 Q ${cx - 14} 40 ${cx} 8 Z`)
       .fill('none')
       .stroke({ color: strokeColor, width: 1 })
-      .rotate(i * step, cx, cy);
+      .rotate(angle, cx, cy);
+
+    outerGroup
+      .circle(3)
+      .center(cx, 5)
+      .fill(strokeColor)
+      .opacity(0.75)
+      .rotate(angle + step / 2, cx, cy);
   }
 
   // Inner rangoli diamond star
@@ -89,6 +98,17 @@ export function renderProceduralMandala(
     .stroke({ color: strokeColor, width: 1.2 });
 
   draw.circle(8).center(cx, cy).fill(accentColor).opacity(0.65);
+
+  // Save mobile GPU/battery by pausing CSS spin when off-screen
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        container.classList.toggle('is-paused', !entry.isIntersecting);
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(container);
+  }
 
   return draw;
 }

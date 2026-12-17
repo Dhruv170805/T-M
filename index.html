@@ -79,7 +79,7 @@
     <main class="relative z-10 mx-auto max-w-2xl px-3.5 sm:px-5 pb-20 pt-0 space-y-7">
 
         <!-- 1. HERO BLESSING CARD (Ganpati on Pink Lotus + Heritage Palace & Peacocks) -->
-        <section class="invite-card reveal-card visible rounded-b-[28px] rounded-t-none border-t-0 pt-0 pb-0 px-0 text-center relative overflow-hidden">
+        <section data-hero-card class="invite-card reel-section reveal-card visible rounded-b-[28px] rounded-t-none border-t-0 pt-0 pb-0 px-0 text-center relative overflow-hidden">
             <!-- Scalloped Golden Arch + Marigold Garlands + Swaying Brass Bells -->
             <div class="relative pointer-events-none select-none overflow-hidden">
                 <svg class="w-full h-14 sm:h-16" viewBox="0 0 600 72" preserveAspectRatio="none" fill="none">
@@ -110,23 +110,29 @@
             <!-- Procedural SVG.js Mandala Watermark -->
             <div data-mandala data-mandala-petals="14" class="mandala-spin pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-80 h-80 opacity-15"></div>
 
+            <!-- Transparent Botanical Corners Framing Hero -->
+            <img src="floral-corner.png" alt="" aria-hidden="true" class="hero-reveal pointer-events-none absolute top-14 left-0 w-20 sm:w-24 h-auto opacity-75" style="--delay: 450ms">
+            <img src="floral-corner.png" alt="" aria-hidden="true" class="hero-reveal pointer-events-none absolute top-14 right-0 w-20 sm:w-24 h-auto opacity-75 -scale-x-100" style="--delay: 450ms">
+
             <!-- Top Invocations & Shloka -->
             <div class="relative z-10 px-6 sm:px-10 pt-2">
-                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">
-                    || Shri Ganeshaya Namah ||
-                </p>
-                <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-maroon/80 mt-0.5">
-                    Jay Shri Vihod Maa &bull; Jay Shri Krishna
-                </p>
+                <div class="hero-reveal" style="--delay: 120ms">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-coral">
+                        || Shri Ganeshaya Namah ||
+                    </p>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-maroon/80 mt-0.5">
+                        Jay Shri Vihod Maa &bull; Jay Shri Krishna
+                    </p>
+                </div>
 
-                <p class="mt-3 font-serif text-base sm:text-lg italic text-maroon max-w-md mx-auto leading-relaxed">
+                <p class="hero-reveal mt-3 font-serif text-base sm:text-lg italic text-maroon max-w-md mx-auto leading-relaxed" style="--delay: 280ms">
                     &ldquo;Vakratunda Mahakaya Suryakoti Samaprabha,<br>
                     Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada.&rdquo;
                 </p>
 
                 <!-- Lord Ganesha on Blooming Pink Lotus -->
-                <div class="my-4 flex justify-center">
-                    <div class="float-gentle relative flex h-40 w-40 sm:h-44 sm:w-44 items-center justify-center">
+                <div class="hero-reveal my-4 flex justify-center" style="--delay: 460ms">
+                    <div class="ganpati-aura float-gentle relative flex h-40 w-40 sm:h-44 sm:w-44 items-center justify-center">
                         <div class="absolute inset-2 rounded-full bg-gradient-to-b from-amber-200/65 via-rose-200/30 to-transparent blur-md"></div>
                         <div data-indian-svg="balaGanesha" data-svg-class="relative z-10 h-40 w-40 sm:h-44 sm:w-44 drop-shadow-md"></div>
                     </div>
@@ -134,11 +140,11 @@
             </div>
 
             <!-- Heritage Palace Domes, Palms & Two Blue-Green Peacocks -->
-            <div data-indian-svg="palacePeacocks" class="relative z-10 w-full -mt-4 pointer-events-none"></div>
+            <div class="hero-reveal relative z-10 w-full -mt-4 pointer-events-none" style="--delay: 640ms" data-indian-svg="palacePeacocks"></div>
         </section>
 
         <!-- 2. INTERACTIVE UNROLLING ROYAL SCROLL (CENTERPIECE) -->
-        <section class="reveal-card relative flex flex-col items-center">
+        <section class="reel-section reveal-card relative flex flex-col items-center">
             <!-- Top Metallic Gold Scroll Rod -->
             <div class="scroll-rod h-6 w-full rounded-full relative z-20 flex items-center justify-between px-1">
                 <span class="h-8 w-3.5 rounded-full bg-gradient-to-b from-[#e8c973] to-[#4a320b] shadow-md"></span>
@@ -258,7 +264,7 @@
         </section>
 
         <!-- 3. THE CELEBRATIONS (HORIZONTAL SWIPEABLE CAROUSEL) -->
-        <section class="reveal-card space-y-4">
+        <section class="reel-section reveal-card space-y-4">
             <div class="flex items-center justify-between px-1">
                 <div>
                     <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-coral">The Celebrations</p>
@@ -274,7 +280,7 @@
                 </div>
             </div>
 
-            <div id="celebrations-track" class="celebrations-track gap-4">
+            <div id="celebrations-track" tabindex="0" aria-label="Wedding celebrations carousel" class="celebrations-track gap-4 focus:outline-none">
                 <!-- SLIDE 1: MANGLIK PRASANGO (DAY 1) -->
                 <article class="celebration-slide invite-card rounded-[28px] p-6 sm:p-8 relative overflow-hidden">
                     <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-24 sm:w-28 h-auto opacity-85">
@@ -409,7 +415,7 @@
         </section>
 
         <!-- 4. UNIFIED NIMANTRAK & AASHIRVACHAN CARD (SINGLE ROYAL TILE) -->
-        <section class="invite-card reveal-card rounded-[28px] p-6 sm:p-8 relative overflow-hidden">
+        <section class="invite-card reel-section reveal-card rounded-[28px] p-6 sm:p-8 relative overflow-hidden">
             <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 w-24 h-auto opacity-75 -scale-y-100">
             <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 w-24 h-auto opacity-75 rotate-180">
 
@@ -468,7 +474,7 @@
         </section>
 
         <!-- 6. THE VENUES CARD (DIRECT GOOGLE MAPS INTEGRATION) -->
-        <section class="invite-card reveal-card rounded-[28px] p-6 sm:p-8 text-center relative overflow-hidden">
+        <section class="invite-card reel-section reveal-card rounded-[28px] p-6 sm:p-8 text-center relative overflow-hidden">
             <img src="floral-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-24 h-auto opacity-80 -scale-x-100">
 
             <div class="relative z-10">
@@ -517,10 +523,31 @@
                 <p class="mt-1.5 text-sm font-medium text-[#fdfaf3]/95">
                     Your gracious presence and heartfelt blessings are our most precious gift.
                 </p>
+                <!-- Heritage Wedding Palette Swatches -->
+                <div class="mt-5 flex flex-col items-center">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-amber-200/80">
+                        Celebration Palette
+                    </p>
+                    <div class="mt-2.5 flex items-center justify-center gap-3">
+                        <span class="palette-swatch" style="background:#fdfaf3" title="Royal Ivory"></span>
+                        <span class="palette-swatch" style="background:#c89b3c" title="Antique Gold"></span>
+                        <span class="palette-swatch" style="background:#7a1919" title="Heritage Maroon"></span>
+                        <span class="palette-swatch" style="background:#f4b41a" title="Haldi Marigold"></span>
+                    </div>
+                </div>
+
+                <!-- Share Invitation CTA -->
+                <div class="mt-5">
+                    <button id="share-invite-btn" type="button" class="inline-flex items-center gap-2 rounded-full border border-gold/75 bg-ivory/10 px-5 py-2 text-xs font-semibold tracking-wider text-amber-100 hover:bg-ivory/20 active:scale-95 transition cursor-pointer">
+                        <i data-lucide="share-2" class="h-3.5 w-3.5 text-sunflower"></i>
+                        <span>Share Invitation</span>
+                    </button>
+                </div>
+
                 <div class="gold-divider my-5 opacity-75">
                     <span class="h-2 w-2 rotate-45 bg-sunflower"></span>
                 </div>
-                <p class="font-display text-sm tracking-[0.25em] text-amber-200/90">
+                <p class="font-display text-sm tracking-[0.25em] gold-foil-shimmer">
                     Tejash &amp; Mauli &bull; 2027
                 </p>
             </div>
