@@ -31,6 +31,8 @@ export function initRoyalAudio(toggleBtnId = 'toggle-audio'): RoyalAudioControll
       audioEl = new Audio('./royal-wedding-chime.wav');
       audioEl.loop = true;
       audioEl.volume = 0.55;
+      audioEl.playbackRate = 0.88;
+      audioEl.preservesPitch = true;
       audioEl.preload = 'auto';
     }
     return audioEl;
