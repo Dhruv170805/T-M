@@ -620,15 +620,30 @@ body {
 }
 
 
-/* Audio Mute State & Reading Auto-Scroll Pill */
+/* Audio Mute State & Hover Icon Visibility */
+#toggle-audio .audio-icon-on,
+#toggle-audio .audio-icon-off {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+#toggle-audio .audio-icon-on svg,
+#toggle-audio .audio-icon-off svg {
+  display: block;
+  stroke: currentColor;
+}
 #toggle-audio.is-muted .audio-icon-on {
   display: none;
 }
 #toggle-audio:not(.is-muted) .audio-icon-off {
   display: none;
 }
+#toggle-audio:hover {
+  color: #fdfaf3;
+}
 #toggle-audio.is-muted {
-  opacity: 0.65;
+  opacity: 0.85;
 }
 #toggle-autoscroll.is-active {
   background-color: #7a1919;
