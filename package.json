@@ -8,7 +8,11 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "pdf": "node generate_wedding_pdf.mjs"
+    "pdf": "node generate_wedding_pdf.mjs",
+    "pdf:reel": "node generate_reel_pdf.mjs",
+    "pdf:reel2": "node generate_reel2_pdf.mjs",
+    "reel": "node generate_reel_mp4.mjs",
+    "reel2": "node generate_reel2_mp4.mjs"
   },
   "dependencies": {
     "@svgdotjs/svg.js": "^3.2.4",
@@ -16,6 +20,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.4",
+    "ffmpeg-static": "^5.3.0",
     "playwright-core": "^1.66.0",
     "tailwindcss": "^4.1.4",
     "typescript": "^5.8.3",

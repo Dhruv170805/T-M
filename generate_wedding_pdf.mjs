@@ -330,19 +330,19 @@ function buildHtml(widthPx = 920, heightPx = 4430, s = 2) {
       <img class="corner-br" src="${corner}" />
 
       <div class="sub-box" style="text-align:center;">
+        <div class="kicker">Aashirvachan</div>
+        <div style="font-size:${11 * s}pt; font-weight:700; color:#7a1919; margin-top:${2 * s}px;">Late Jasuben &amp; Late Dr. Prabhudas Bakorbhai Patel</div>
+        <div style="font-style:italic; font-size:${8.8 * s}pt; color:#3a2d28; margin-top:${2 * s}px;">Forever guiding and showering blessings upon this sacred union.</div>
+      </div>
+
+      <div class="sub-box" style="text-align:center;">
         <div class="kicker">Nimantrak</div>
         <div style="font-size:${11.5 * s}pt; font-weight:700; color:#7a1919; margin-top:${2 * s}px;">Family of Late Dr. Prabhudas Bakorbhai Patel</div>
         <div class="host-row"><div class="host-name">Dr. Rajeshkumar Prabhudas Patel</div><div class="host-phone"><a class="phone-pill" href="tel:+917270044445">72700 44445</a></div></div>
         <div class="host-row"><div class="host-name">Jigishaben Rajeshkumar Patel</div><div class="host-phone"><a class="phone-pill" href="tel:+917270044446">72700 44446</a></div></div>
         <div class="host-row"><div class="host-name">Dr. Mihirkumar Rajeshkumar Patel</div><div class="host-phone"><a class="phone-pill" href="tel:+917270044447">72700 44447</a></div></div>
-        <div class="host-row"><div class="host-name">Kajal Mihirkumar Patel</div><div class="host-phone"><a class="phone-pill" href="tel:+918866861123">88668 61123</a></div></div>
+        <div class="host-row"><div class="host-name">Kajalben Mihirkumar Patel</div><div class="host-phone"><a class="phone-pill" href="tel:+918866861123">88668 61123</a></div></div>
         <a class="addr-strip" href="${MAP_RESIDENCE}">3254, Budheshwar Society, Ode &bull; Open with Map</a>
-      </div>
-
-      <div class="sub-box" style="text-align:center;">
-        <div class="kicker">Aashirvachan</div>
-        <div style="font-size:${11 * s}pt; font-weight:700; color:#7a1919; margin-top:${2 * s}px;">Late Jasuben &amp; Late Dr. Prabhudas Bakorbhai Patel</div>
-        <div style="font-style:italic; font-size:${8.8 * s}pt; color:#3a2d28; margin-top:${2 * s}px;">Forever guiding and showering blessings upon this sacred union.</div>
       </div>
 
       <div class="sub-box" style="text-align:center;">
@@ -350,7 +350,8 @@ function buildHtml(widthPx = 920, heightPx = 4430, s = 2) {
         <div style="font-size:${11 * s}pt; font-weight:700; color:#7a1919; margin-top:${2 * s}px;">Family of Late Fulabhai Mathurbhai Patel</div>
         <div style="font-size:${8.8 * s}pt; font-weight:600; color:#3a2d28; margin-top:${4 * s}px;">Shri Ishwarbhai Motibhai Patel</div>
         <div style="font-size:${8.8 * s}pt; font-weight:600; color:#3a2d28; margin-top:${2 * s}px;">Smt. Sonalben &amp; Shri Keturbhai Ishwarbhai Patel</div>
-        <div style="font-size:${8.8 * s}pt; font-weight:600; color:#3a2d28; margin-top:${2 * s}px;">Shri Charvi Keturbhai Patel &amp; Jeet Keturbhai Patel <span style="font-size:${8 * s}pt; font-weight:400; color:#6e5d56;">(Piplav, currently in Surat)</span></div>
+        <div style="font-size:${8.8 * s}pt; font-weight:600; color:#3a2d28; margin-top:${2 * s}px;">Charvi Keturbhai Patel &amp; Jeet Keturbhai Patel</div>
+        <div style="font-size:${8 * s}pt; font-weight:400; color:#6e5d56; margin-top:${1 * s}px;">(Piplav, currently in Surat)</div>
       </div>
 
       <div class="sub-box" style="text-align:center; background:#fffaf0;">

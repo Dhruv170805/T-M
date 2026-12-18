@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tejas &amp; Mouli — Sunset Vows Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf4ec;
+      --ivory: #fffcf7;
+      --maroon: #781b24;
+      --maroon-dark: #4f1016;
+      --gold: #c6923a;
+      --gold-light: #e5c687;
+      --sunset: #d96b43;
+      --ink: #382924;
+      --muted: #6e5a52;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .invite-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--cream);
+      position: relative;
+    }
+
+    /* 1. HERO SECTION */
+    .hero {
+      position: relative;
+      min-height: 760px;
+      padding: 36px 22px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(255, 206, 138, 0.75) 0%, rgba(235, 135, 92, 0.45) 38%, rgba(120, 27, 36, 0.12) 76%, transparent 100%),
+        linear-gradient(180deg, #fce7cf 0%, #f6caa6 42%, #f1b698 68%, #faf4ec 100%);
+    }
+
+    .hero-arch {
+      position: absolute;
+      inset: 14px;
+      border: 1.5px solid rgba(198, 146, 58, 0.55);
+      border-radius: 220px 220px 18px 18px;
+      pointer-events: none;
+    }
+
+    .hero-arch::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(198, 146, 58, 0.35);
+      border-radius: 214px 214px 14px 14px;
+    }
+
+    .bougainvillea-tl {
+      position: absolute;
+      top: -6px;
+      left: -8px;
+      width: 138px;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .bougainvillea-tr {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      width: 138px;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .ganesh-icon {
+      width: 62px;
+      height: auto;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 2px 6px rgba(120, 27, 36, 0.14));
+    }
+
+    .shloka {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--maroon);
+      text-transform: uppercase;
+    }
+
+    .hero-title-wrap {
+      position: relative;
+      z-index: 2;
+      margin: 18px 0 8px;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    .couple-hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      line-height: 1.04;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      text-shadow: 0 2px 14px rgba(255, 245, 230, 0.7);
+    }
+
+    .couple-hero-name .amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--sunset);
+      font-size: 42px;
+      display: inline-block;
+      margin: 0 6px;
+    }
+
+    .hero-date-pill {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(255, 252, 247, 0.88);
+      border: 1px solid rgba(198, 146, 58, 0.65);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      box-shadow: 0 6px 20px rgba(120, 27, 36, 0.08);
+    }
+
+    .palace-art-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .palace-art {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 12px 24px rgba(120, 27, 36, 0.14));
+    }
+
+    /* SECTION COMMON */
+    .section {
+      padding: 34px 20px;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--sunset);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.15;
+    }
+
+    .hashtag {
+      margin-top: 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .lotus-divider {
+      display: block;
+      width: 130px;
+      margin: 12px auto 0;
+      opacity: 0.85;
+    }
+
+    /* 2. THE COUPLE */
+    .double-gold-card {
+      background: var(--ivory);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 6px;
+      box-shadow: 0 10px 30px rgba(120, 27, 36, 0.06);
+    }
+
+    .double-gold-inner {
+      border: 1px solid rgba(198, 146, 58, 0.45);
+      border-radius: 17px;
+      padding: 24px 18px;
+    }
+
+    .couple-portrait-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .couple-portrait {
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      padding: 4px;
+      background: var(--cream);
+      box-shadow: 0 10px 24px rgba(120, 27, 36, 0.12);
+    }
+
+    .couple-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .person-role {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .person-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-top: 2px;
+    }
+
+    .person-parents {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .person-city {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .couple-amp-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .couple-amp-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(198, 146, 58, 0.6), transparent);
+    }
+
+    .couple-amp-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--sunset);
+    }
+
+    /* SAVE THE DATE STRIP */
+    .save-date-strip {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #781b24 0%, #5c1219 100%);
+      color: #fffaf2;
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      border: 1px solid rgba(229, 198, 135, 0.45);
+    }
+
+    .save-date-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .calendar-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .cal-day {
+      padding: 8px 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      color: rgba(255, 250, 242, 0.78);
+    }
+
+    .cal-day strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .cal-day.active {
+      background: linear-gradient(180deg, #e5c687 0%, #c6923a 100%);
+      color: var(--maroon-dark);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .cal-day.active strong {
+      color: var(--maroon-dark);
+    }
+
+    /* 3. EVENTS */
+    .day-block {
+      margin-bottom: 22px;
+    }
+
+    .day-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(198, 146, 58, 0.16);
+      border: 1px solid rgba(198, 146, 58, 0.45);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 10px;
+    }
+
+    .event-card {
+      background: var(--ivory);
+      border: 1px solid rgba(198, 146, 58, 0.48);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(120, 27, 36, 0.04);
+    }
+
+    .event-card.highlight {
+      background: linear-gradient(135deg, #fffaf0 0%, #fdf1dc 100%);
+      border-color: var(--gold);
+    }
+
+    .event-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.15;
+    }
+
+    .event-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .event-time {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(120, 27, 36, 0.08);
+      border: 1px solid rgba(120, 27, 36, 0.18);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--maroon);
+      white-space: nowrap;
+    }
+
+    .venue-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff;
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      padding: 11px 14px;
+      text-decoration: none;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .venue-link-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .venue-link-addr {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .map-btn {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--maroon);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* 4. RSVP & FOOTER */
+    .rsvp-card {
+      background: var(--ivory);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(120, 27, 36, 0.06);
+    }
+
+    .rsvp-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--sunset);
+    }
+
+    .rsvp-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-top: 4px;
+    }
+
+    .rsvp-copy {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .rsvp-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .rsvp-pill {
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(198, 146, 58, 0.55);
+      background: var(--cream);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .rsvp-pill.selected {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+
+    .rsvp-input {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(198, 146, 58, 0.45);
+      background: #fff;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .footer {
+      padding: 28px 20px 40px;
+      text-align: center;
+    }
+
+    .footer-monogram {
+      width: 72px;
+      height: auto;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .footer-names {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .footer-sub {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    @media print {
+      @page {
+        size: 480px 853px;
+        margin: 0;
+      }
+      body {
+        background: var(--cream);
+      }
+      .invite-shell {
+        max-width: 480px;
+      }
+      .section, .day-block, .rsvp-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="invite-shell">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-arch"></div>
+      <img class="bougainvillea-tl" src="./reel-bougainvillea-tl.webp" alt="" />
+      <img class="bougainvillea-tr" src="./reel-bougainvillea-tr.webp" alt="" />
+
+      <div class="hero-top">
+        <img class="ganesh-icon" src="./ganpati-lineart.webp" alt="Shri Ganesh" />
+        <p class="shloka">|| Shri Ganeshaya Namah ||</p>
+      </div>
+
+      <div class="hero-title-wrap">
+        <p class="eyebrow">Wedding Invitation</p>
+        <h1 class="couple-hero-name">Tejas <span class="amp">&amp;</span> Mouli</h1>
+        <div class="hero-date-pill">1st &amp; 2nd February 2027 &bull; Gujarat</div>
+      </div>
+
+      <div class="palace-art-wrap">
+        <img class="palace-art" src="./reel-palace.webp" alt="Royal Palace Sunset" />
+      </div>
+    </section>
+
+    <!-- THE COUPLE -->
+    <section class="section">
+      <div class="section-header">
+        <p class="section-kicker">Together With Their Families</p>
+        <h2 class="section-title">The Couple</h2>
+        <p class="hashtag">#TejasWedsMouli</p>
+        <img class="lotus-divider" src="./reel-lotus-divider.webp" alt="" />
+      </div>
+
+      <div class="double-gold-card">
+        <div class="double-gold-inner">
+          <div class="couple-portrait-wrap">
+            <img class="couple-portrait" src="./couple-reel.webp" alt="Tejas and Mouli" />
+          </div>
+
+          <div class="couple-grid">
+            <div>
+              <p class="person-role">The Groom</p>
+              <h3 class="person-name">Tejas</h3>
+              <p class="person-parents">Son of Smt. Jigishaben &amp; Dr. Rajeshkumar Prabhudas Patel</p>
+              <p class="person-city">Kanbhaipura (currently in Ode)</p>
+            </div>
+
+            <div class="couple-amp-row">
+              <span class="couple-amp-line"></span>
+              <span class="couple-amp-badge">&amp;</span>
+              <span class="couple-amp-line"></span>
+            </div>
+
+            <div>
+              <p class="person-role">The Bride</p>
+              <h3 class="person-name">Mouli</h3>
+              <p class="person-parents">Daughter of Smt. Heenaben &amp; Shri Chiragbhai Vitthalbhai Patel</p>
+              <p class="person-city">Sayama (currently in Anand)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="save-date-strip">
+        <p class="save-date-label">Save The Date &bull; February 2027</p>
+        <div class="calendar-row">
+          <div class="cal-day">SUN<strong>31</strong></div>
+          <div class="cal-day active">MON<strong>1</strong></div>
+          <div class="cal-day active">TUE<strong>2</strong></div>
+          <div class="cal-day">WED<strong>3</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR WEDDING: WHEN & WHERE -->
+    <section class="section" style="padding-top: 10px;">
+      <div class="section-header">
+        <p class="section-kicker">Our Wedding</p>
+        <h2 class="section-title">When &amp; Where</h2>
+        <img class="lotus-divider" src="./reel-lotus-divider.webp" alt="" />
+      </div>
+
+      <!-- DAY 1 -->
+      <div class="day-block">
+        <span class="day-pill">Day 1 &bull; Monday, 1st Feb 2027</span>
+
+        <div class="event-card">
+          <div>
+            <h3 class="event-name">Ganesh Sthapana &amp; Mandap Muhurat</h3>
+            <p class="event-sub">Manglik Prasango &bull; Paush Vad-10</p>
+          </div>
+          <span class="event-time">3:00 PM</span>
+        </div>
+
+        <div class="event-card highlight">
+          <div>
+            <h3 class="event-name">Pithi / Haldi Ceremony</h3>
+            <p class="event-sub">Dress Code: Festive Yellow &amp; Floral</p>
+          </div>
+          <span class="event-time">4:00 PM</span>
+        </div>
+
+        <div class="event-card">
+          <div>
+            <h3 class="event-name">Grahashanti</h3>
+            <p class="event-sub">Sacred Blessings &amp; Rituals</p>
+          </div>
+          <span class="event-time">4:30 PM</span>
+        </div>
+
+        <div class="event-card">
+          <div>
+            <h3 class="event-name">Bhojan Samarambh</h3>
+            <p class="event-sub">Traditional Dinner Feast</p>
+          </div>
+          <span class="event-time">6:30 PM</span>
+        </div>
+
+        <a class="venue-link-card" href="https://maps.app.goo.gl/tEiiVKHUGUMnJ3oB7" target="_blank" rel="noopener">
+          <div>
+            <p class="venue-link-title">Matrushree Sanskrutik Kendra</p>
+            <p class="venue-link-addr">Sarsa–Umreth Road, Ode, Gujarat</p>
+          </div>
+          <span class="map-btn">Open Map</span>
+        </a>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-block">
+        <span class="day-pill">Day 2 &bull; Tuesday, 2nd Feb 2027</span>
+
+        <div class="event-card">
+          <div>
+            <h3 class="event-name">Jaan Prasthan / Baraat</h3>
+            <p class="event-sub">From Residence, Ode</p>
+          </div>
+          <span class="event-time">3:00 PM</span>
+        </div>
+
+        <div class="event-card highlight">
+          <div>
+            <h3 class="event-name">Hast Melap &amp; Shubh Vivah</h3>
+            <p class="event-sub">The Sacred Union &bull; Paush Vad-11</p>
+          </div>
+          <span class="event-time">6:00 PM</span>
+        </div>
+
+        <a class="venue-link-card" href="https://maps.app.goo.gl/upXpwjCNZtTwhwiV9" target="_blank" rel="noopener">
+          <div>
+            <p class="venue-link-title">Umang Party Plot</p>
+            <p class="venue-link-addr">Near Chikhodra Chokdi, Anand, Gujarat</p>
+          </div>
+          <span class="map-btn">Open Map</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section" style="padding-top: 6px;">
+      <div class="rsvp-card">
+        <p class="rsvp-title">Kindly Respond</p>
+        <h2 class="rsvp-heading">Celebrate With Us</h2>
+        <p class="rsvp-copy">Your presence and blessings mean the world to us as we begin our forever.</p>
+
+        <div class="rsvp-options">
+          <div class="rsvp-pill selected">&#10003; Yes, I will be there</div>
+          <div class="rsvp-pill">Blessings from afar</div>
+        </div>
+        <div class="rsvp-input">Your Name &amp; Family Members</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <img class="footer-monogram" src="./tm-monogram-gold.png" alt="T&M Monogram" />
+      <p class="footer-names">Tejas &amp; Mouli</p>
+      <p class="footer-sub">1st &amp; 2nd February 2027 &bull; Ode &amp; Anand</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=540, initial-scale=1.0" />
+  <title>Tejas &amp; Mouli — Sunset Vows Reel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 540px;
+      height: 960px;
+      overflow: hidden;
+      background: #e9d9c8;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Champagne & Ivory Satin Table Backdrop */
+    .stage {
+      position: relative;
+      width: 540px;
+      height: 960px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(255, 250, 243, 0.92) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 82%, rgba(212, 178, 145, 0.65) 0%, transparent 55%),
+        linear-gradient(135deg, #f7ede1 0%, #ead8c4 36%, #dfc5aa 68%, #f1e3d3 100%);
+    }
+
+    /* Soft satin folds */
+    .satin-fold {
+      position: absolute;
+      inset: -40px;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          118deg,
+          rgba(255, 255, 255, 0.24) 0px,
+          rgba(255, 255, 255, 0.04) 48px,
+          rgba(164, 125, 92, 0.12) 96px,
+          rgba(255, 255, 255, 0.24) 150px
+        );
+      filter: blur(18px);
+      opacity: 0.78;
+    }
+
+    /* Scattered Pearls */
+    .pearl {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #fbf6ef 38%, #decbb8 78%, #bfa58d 100%);
+      box-shadow:
+        2px 6px 10px rgba(90, 62, 40, 0.26),
+        inset -2px -2px 4px rgba(140, 108, 82, 0.22);
+      z-index: 2;
+    }
+
+    /* Top Hook Overlay */
+    .hook-overlay {
+      position: absolute;
+      top: 48px;
+      left: 28px;
+      right: 28px;
+      z-index: 20;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.2s linear;
+    }
+
+    .hook-pill {
+      display: inline-block;
+      background: rgba(255, 251, 246, 0.92);
+      border: 1px solid rgba(198, 146, 58, 0.45);
+      border-radius: 18px;
+      padding: 12px 20px;
+      box-shadow: 0 12px 28px rgba(82, 46, 30, 0.14);
+    }
+
+    .hook-text {
+      font-size: 20px;
+      line-height: 1.28;
+      font-weight: 800;
+      color: #781b24;
+      letter-spacing: -0.01em;
+    }
+
+    /* Tablet Frame */
+    .tablet-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 416px;
+      height: 760px;
+      transform: translate(-50%, -48%);
+      z-index: 10;
+      transform-origin: center center;
+    }
+
+    .tablet-body {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #272526 0%, #141314 55%, #232122 100%);
+      border-radius: 30px;
+      padding: 14px;
+      box-shadow:
+        0 28px 54px rgba(68, 42, 24, 0.34),
+        0 6px 14px rgba(68, 42, 24, 0.18),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.18);
+      position: relative;
+    }
+
+    .tablet-camera {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0d0d10;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .tablet-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #faf4ec;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Mini Browser Bar inside Tablet */
+    .browser-bar {
+      height: 30px;
+      background: #f5ede3;
+      border-bottom: 1px solid rgba(198, 146, 58, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      flex-shrink: 0;
+    }
+
+    .browser-url {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(198, 146, 58, 0.25);
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #6e5a52;
+      letter-spacing: 0.02em;
+    }
+
+    .viewport-frame {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      background: #faf4ec;
+    }
+
+    #invite-iframe {
+      width: 388px;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #faf4ec;
+    }
+
+    /* Subtle glass reflection across tablet */
+    .tablet-glare {
+      position: absolute;
+      inset: 14px;
+      border-radius: 18px;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 52%);
+      z-index: 15;
+    }
+
+    /* Bottom Closing CTA Pill */
+    .cta-overlay {
+      position: absolute;
+      bottom: 42px;
+      left: 28px;
+      right: 28px;
+      z-index: 20;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .cta-pill {
+      display: inline-block;
+      background: rgba(120, 27, 36, 0.94);
+      color: #fffaf2;
+      border: 1px solid rgba(229, 198, 135, 0.65);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 26px rgba(68, 22, 24, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="satin-fold"></div>
+
+    <!-- Scattered Pearls -->
+    <div class="pearl" style="width: 18px; height: 18px; top: 88px; left: 32px;"></div>
+    <div class="pearl" style="width: 12px; height: 12px; top: 132px; left: 54px;"></div>
+    <div class="pearl" style="width: 15px; height: 15px; top: 112px; right: 36px;"></div>
+    <div class="pearl" style="width: 20px; height: 20px; bottom: 118px; left: 26px;"></div>
+    <div class="pearl" style="width: 13px; height: 13px; bottom: 86px; left: 58px;"></div>
+    <div class="pearl" style="width: 17px; height: 17px; bottom: 96px; right: 30px;"></div>
+    <div class="pearl" style="width: 11px; height: 11px; bottom: 144px; right: 44px;"></div>
+
+    <!-- Opening Hook -->
+    <div id="hook-overlay" class="hook-overlay">
+      <div class="hook-pill">
+        <p class="hook-text">I can&rsquo;t believe we designed<br />this wedding invite 😍✨</p>
+      </div>
+    </div>
+
+    <!-- Tablet Mockup -->
+    <div id="tablet-wrap" class="tablet-wrap">
+      <div class="tablet-body">
+        <div class="tablet-camera"></div>
+        <div class="tablet-screen">
+          <div class="browser-bar">
+            <div class="browser-url">invite.tejas-mouli.in/sunset-vows</div>
+          </div>
+          <div class="viewport-frame">
+            <iframe id="invite-iframe" src="./sunset-vows.html" title="Sunset Vows Invite"></iframe>
+          </div>
+        </div>
+        <div class="tablet-glare"></div>
+      </div>
+    </div>
+
+    <!-- Closing CTA -->
+    <div id="cta-overlay" class="cta-overlay">
+      <div class="cta-pill">Tejas &amp; Mouli &bull; 1st &amp; 2nd Feb 2027 💌</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const hookEl = document.getElementById('hook-overlay');
+      const tabletEl = document.getElementById('tablet-wrap');
+      const ctaEl = document.getElementById('cta-overlay');
+      const iframe = document.getElementById('invite-iframe');
+
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function easeInOutSine(t) {
+        return -(Math.cos(Math.PI * t) - 1) / 2;
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function getMaxScroll() {
+        try {
+          const doc = iframe.contentDocument || iframe.contentWindow.document;
+          const bodyHeight = doc.documentElement.scrollHeight || doc.body.scrollHeight || 2600;
+          const viewHeight = iframe.clientHeight || 702;
+          return Math.max(0, bodyHeight - viewHeight);
+        } catch {
+          return 1900;
+        }
+      }
+
+      function seek(ms) {
+        // 0..2600ms: Hook intro (tablet settles in gently, hook visible)
+        // 2600..25500ms: Smooth overhead scroll through the entire Sunset Vows invite
+        // 25500..28000ms: Hold on RSVP & Monogram with closing CTA pill
+        const introEnd = 2600;
+        const scrollEnd = 25500;
+
+        // Hook opacity: 1 until 2200ms, fades out by 3100ms
+        const hookAlpha = ms < 2200 ? 1 : 1 - clamp((ms - 2200) / 900, 0, 1);
+        hookEl.style.opacity = String(hookAlpha);
+
+        // Tablet entrance & gentle framing shift
+        const introP = easeOutCubic(clamp(ms / introEnd, 0, 1));
+        const scale = 0.96 + 0.04 * introP;
+        const rot = -1.4 * (1 - introP);
+        const yOffset = -46 - 2 * introP;
+        tabletEl.style.transform = `translate(-50%, ${yOffset}%) scale(${scale}) rotate(${rot}deg)`;
+
+        // Iframe scroll
+        const maxScroll = getMaxScroll();
+        let scrollProgress = 0;
+        if (ms > introEnd) {
+          scrollProgress = easeInOutSine(clamp((ms - introEnd) / (scrollEnd - introEnd), 0, 1));
+        }
+        try {
+          if (iframe.contentWindow) {
+            iframe.contentWindow.scrollTo(0, maxScroll * scrollProgress);
+          }
+        } catch {
+          // ignore
+        }
+
+        // Closing CTA pill: fades in 24800..25800ms
+        const ctaAlpha = clamp((ms - 24800) / 900, 0, 1);
+        ctaEl.style.opacity = String(ctaAlpha);
+      }
+
+      window.__REEL2_CONTROLLER__ = { seek };
+
+      // Auto-play preview when opened normally without ?export=1
+      if (!window.location.search.includes('export=1')) {
+        const start = performance.now();
+        function loop(now) {
+          const elapsed = (now - start) % 28000;
+          seek(elapsed);
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      }
+    })();
+  </script>
+</body>
+</html>
