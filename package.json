@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "pdf": "node generate_wedding_pdf.mjs",
     "pdf:reel": "node generate_reel_pdf.mjs",
-    "reel": "node generate_reel_mp4.mjs"
+    "pdf:reel2": "node generate_reel2_pdf.mjs",
+    "reel": "node generate_reel_mp4.mjs",
+    "reel2": "node generate_reel2_mp4.mjs"
   },
   "dependencies": {
     "@svgdotjs/svg.js": "^3.2.4",
