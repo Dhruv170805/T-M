@@ -3,13 +3,10 @@ import {
   MapPin,
   CalendarPlus,
   Phone,
-  Flower2,
   Sun,
   Calendar,
   X,
   ExternalLink,
-  Volume2,
-  VolumeX,
 } from 'lucide';
 
 /**
@@ -21,13 +18,10 @@ export function initLucideIcons(): void {
       MapPin,
       CalendarPlus,
       Phone,
-      Flower2,
       Sun,
       Calendar,
       X,
       ExternalLink,
-      Volume2,
-      VolumeX,
     },
     attrs: {
       'stroke-width': '2',

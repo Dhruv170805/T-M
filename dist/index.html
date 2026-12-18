@@ -15,9 +15,10 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-9J3Mdbj8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-hprol2uE.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/main-xV34C0F3.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/royalAudio-DlPDscJw.js">
+  <link rel="stylesheet" crossorigin href="./assets/royalAudio-BrnKlJ32.css">
 </head>
 <body class="royal-bg min-h-screen antialiased selection:bg-sunflower/30 selection:text-maroon">
 
@@ -29,7 +30,7 @@
         Event saved to your calendar file!
     </div>
 
-    <!-- Floating Ceremonial Controls (Audio + Reading Auto-Scroll + Petals) -->
+    <!-- Floating Ceremonial Controls (Reading Auto-Scroll + Reel) -->
     <div id="floating-controls" class="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3 sm:right-5 z-50 flex flex-col items-end gap-2 sm:gap-2.5">
         <button id="toggle-autoscroll" type="button" aria-label="Toggle reading auto-scroll" aria-pressed="false" class="hidden max-w-[calc(100vw-2rem)] items-center gap-1.5 rounded-full border border-gold/80 bg-ivory/95 px-3 py-1.5 sm:px-3.5 sm:py-2 text-[10px] sm:text-[11px] font-semibold text-maroon shadow-lg backdrop-blur hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer whitespace-nowrap">
             <span class="h-2 w-2 shrink-0 rounded-full bg-coral animate-pulse"></span>
@@ -37,26 +38,10 @@
         </button>
 
         <div class="flex items-center gap-1.5 sm:gap-2">
-            <button id="toggle-audio" type="button" aria-label="Toggle ceremonial music" aria-pressed="true" title="Toggle Ceremonial Music" class="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
-                <span class="audio-icon-on inline-flex items-center justify-center" aria-hidden="true">
-                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                    </svg>
-                </span>
-                <span class="audio-icon-off inline-flex items-center justify-center" aria-hidden="true">
-                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <line x1="22" y1="9" x2="16" y2="15"></line>
-                        <line x1="16" y1="9" x2="22" y2="15"></line>
-                    </svg>
-                </span>
-            </button>
-
-            <button id="toggle-petals" type="button" aria-label="Toggle falling petals" aria-pressed="true" title="Toggle Petals" class="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full border-2 border-gold bg-ivory/95 text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
-                <i data-lucide="flower-2" class="h-5 w-5"></i>
-            </button>
+            <a href="./reel.html" aria-label="Open 9:16 Palace Reel Edition" title="Open 9:16 Palace Reel" class="flex h-10 sm:h-11 items-center gap-1.5 rounded-full border-2 border-gold bg-ivory/95 px-3 sm:px-3.5 text-[11px] sm:text-xs font-bold text-maroon shadow-xl backdrop-blur hover:scale-105 hover:bg-maroon hover:text-[#fdfaf3] active:scale-95 transition cursor-pointer">
+                <i data-lucide="film" class="h-4 w-4"></i>
+                <span>Palace Reel</span>
+            </a>
         </div>
     </div>
 
@@ -338,7 +323,7 @@
                                                 <span class="block">Daughter of Smt. Heenaben</span>
                                                 <span class="block font-serif italic text-maroon text-sm sm:text-base my-0.5">&amp;</span>
                                                 <span class="block">Shri Chiragbhai Vitthalbhai Patel</span>
-                                                <span class="block mt-1 text-[11px] text-slateink/65">Sayamaa (currently in Anand)</span>
+                                                <span class="block mt-1 text-[11px] text-slateink/65">Sayama (currently in Anand)</span>
                                             </p>
                                         </div>
                                     </div>
@@ -363,12 +348,12 @@
 
                                 <!-- DAY 1: MANGLIK PRASANGO -->
                                 <article class="invite-card rounded-[24px] sm:rounded-[26px] p-4 sm:p-7 relative overflow-hidden">
-                                    <img src="./floral-corner.webp" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-20 sm:w-24 h-auto opacity-80">
-                                    <img src="./floral-corner.webp" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-20 sm:w-24 h-auto opacity-80 -scale-x-100">
+                                    <img src="./floral-corner.webp" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-14 sm:w-24 h-auto opacity-75 sm:opacity-80">
+                                    <img src="./floral-corner.webp" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-14 sm:w-24 h-auto opacity-75 sm:opacity-80 -scale-x-100">
 
-                                    <div class="relative z-10 text-center mb-5 pt-1">
-                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-sunflower/20 border border-sunflower/50 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-maroon">
-                                            <i data-lucide="sun" class="h-3.5 w-3.5 text-coral"></i>
+                                    <div class="relative z-10 text-center mb-5 pt-6 sm:pt-2">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-sunflower/20 border border-sunflower/50 px-3 sm:px-3.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-maroon whitespace-nowrap">
+                                            <i data-lucide="sun" class="h-3.5 w-3.5 text-coral shrink-0"></i>
                                             <span>Day 1 &bull; Monday, 1st Feb 2027</span>
                                         </span>
                                         <h3 data-typewriter data-typewriter-delay="120" data-typewriter-speed="18" class="mt-2 font-display text-2xl sm:text-3xl font-bold text-maroon">Manglik Prasango</h3>
@@ -448,11 +433,11 @@
                                     <div class="pointer-events-none absolute -bottom-16 left-1/2 -translate-x-1/2 w-64 h-64 opacity-15">
                                         <div data-mandala data-mandala-petals="14" class="mandala-spin-reverse w-full h-full"></div>
                                     </div>
-                                    <img src="./floral-corner.webp" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-20 sm:w-24 h-auto opacity-80">
-                                    <img src="./floral-corner.webp" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-20 sm:w-24 h-auto opacity-80 -scale-x-100">
+                                    <img src="./floral-corner.webp" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-14 sm:w-24 h-auto opacity-75 sm:opacity-80">
+                                    <img src="./floral-corner.webp" alt="" aria-hidden="true" class="pointer-events-none absolute top-0 right-0 w-14 sm:w-24 h-auto opacity-75 sm:opacity-80 -scale-x-100">
 
-                                    <div class="relative z-10 text-center mb-6 pt-1">
-                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-maroon/10 border border-maroon/25 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-maroon">
+                                    <div class="relative z-10 text-center mb-6 pt-6 sm:pt-2">
+                                        <span class="inline-flex items-center gap-1.5 rounded-full bg-maroon/10 border border-maroon/25 px-3 sm:px-3.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-maroon whitespace-nowrap">
                                             <span>Day 2 &bull; Tuesday, 2nd Feb 2027</span>
                                         </span>
                                         <h3 data-typewriter data-typewriter-delay="120" data-typewriter-speed="18" class="mt-2 font-display text-2xl sm:text-3xl font-bold text-maroon">Shubh Vivah</h3>
@@ -513,7 +498,18 @@
                                 </div>
 
                                 <div class="relative z-10 space-y-4">
-                                    <!-- Card 1: Nimantrak -->
+                                    <!-- Card 1: Aashirvachan (Above Nimantrak) -->
+                                    <div class="rounded-2xl border border-gold/50 bg-gradient-to-r from-amber-50/65 via-ivory/95 to-amber-50/65 px-4 sm:px-5 py-5 shadow-sm text-center overflow-hidden">
+                                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Aashirvachan</p>
+                                        <p data-typewriter data-typewriter-speed="12" class="mt-1.5 font-serif text-base sm:text-lg md:text-[19px] font-bold text-maroon leading-snug text-balance md:whitespace-nowrap">
+                                            Late Jasuben &amp; Late Dr. Prabhudas Bakorbhai Patel
+                                        </p>
+                                        <p data-typewriter data-typewriter-speed="10" class="mt-1.5 text-xs sm:text-[13px] italic text-slateink/80 leading-relaxed text-balance md:whitespace-nowrap">
+                                            Forever guiding and showering blessings upon this sacred union.
+                                        </p>
+                                    </div>
+
+                                    <!-- Card 2: Nimantrak -->
                                     <div class="rounded-2xl border border-gold/50 bg-ivory/95 p-4 sm:p-5 shadow-sm text-center overflow-hidden">
                                         <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Nimantrak</p>
                                         <p data-typewriter data-typewriter-speed="12" class="mt-1 font-serif text-base sm:text-xl font-bold text-maroon leading-snug">
@@ -547,7 +543,7 @@
                                             </div>
 
                                             <div class="flex items-center justify-between gap-2 rounded-xl border border-gold/30 bg-amber-50/45 px-2.5 sm:px-3.5 py-2.5">
-                                                <span data-typewriter data-typewriter-speed="10" class="min-w-0 flex-1 text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Kajal Mihirkumar Patel</span>
+                                                <span data-typewriter data-typewriter-speed="10" class="min-w-0 flex-1 text-xs sm:text-sm font-semibold text-slateink leading-snug text-left">Kajalben Mihirkumar Patel</span>
                                                 <a href="tel:+918866861123" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-ivory border border-gold/65 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-maroon shadow-sm hover:border-maroon hover:bg-maroon hover:text-[#fdfaf3] transition whitespace-nowrap">
                                                     <i data-lucide="phone" class="h-3 w-3 sm:h-3.5 sm:w-3.5"></i>
                                                     <span>88668 61123</span>
@@ -565,18 +561,7 @@
                                         </a>
                                     </div>
 
-                                    <!-- Card 2: Aashirvachan (Cleanly Clipped & Aligned) -->
-                                    <div class="rounded-2xl border border-gold/50 bg-gradient-to-r from-amber-50/65 via-ivory/95 to-amber-50/65 px-4 sm:px-5 py-5 shadow-sm text-center overflow-hidden">
-                                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Aashirvachan</p>
-                                        <p data-typewriter data-typewriter-speed="12" class="mt-1.5 font-serif text-base sm:text-lg md:text-[19px] font-bold text-maroon leading-snug text-balance md:whitespace-nowrap">
-                                            Late Jasuben &amp; Late Dr. Prabhudas Bakorbhai Patel
-                                        </p>
-                                        <p data-typewriter data-typewriter-speed="10" class="mt-1.5 text-xs sm:text-[13px] italic text-slateink/80 leading-relaxed text-balance md:whitespace-nowrap">
-                                            Forever guiding and showering blessings upon this sacred union.
-                                        </p>
-                                    </div>
-
-                                    <!-- Card 1B: Mosalu -->
+                                    <!-- Card 3: Mosalu -->
                                     <div class="rounded-2xl border border-gold/50 bg-ivory/95 p-4 sm:p-5 shadow-sm text-center overflow-hidden">
                                         <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-coral">Mosalu</p>
                                         <p data-typewriter data-typewriter-speed="12" class="mt-1 font-serif text-base sm:text-xl font-bold text-maroon leading-snug">
@@ -585,7 +570,7 @@
                                         <div class="mt-3 space-y-1.5 text-xs sm:text-sm font-semibold text-slateink leading-relaxed">
                                             <p data-typewriter data-typewriter-speed="10">Shri Ishwarbhai Motibhai Patel</p>
                                             <p data-typewriter data-typewriter-speed="10">Smt. Sonalben &amp; Shri Keturbhai Ishwarbhai Patel</p>
-                                            <p data-typewriter data-typewriter-speed="10">Charvi Keturbhai Patel &amp; Jeet Keturbhai Patel <span class="text-xs font-normal text-slateink/70">(Piplav, currently in Surat)</span></p>
+                                            <p data-typewriter data-typewriter-speed="10">Charvi Keturbhai Patel &amp; Jeet Keturbhai Patel <span class="block mt-0.5 text-xs font-normal text-slateink/70">(Piplav, currently in Surat)</span></p>
                                         </div>
                                     </div>
                                 </div>
