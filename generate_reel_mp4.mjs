@@ -14,7 +14,7 @@ const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const AUDIO_PATH = path.resolve(process.cwd(), 'public', 'royal-wedding-chime.wav');
 const OUTPUT_MP4 = path.resolve(process.cwd(), 'Tejas & Mouli Wedding Reel.mp4');
 
-const FPS = 30;
+const FPS = 60;
 const DURATION_MS = 44000;
 const TOTAL_FRAMES = Math.round((DURATION_MS / 1000) * FPS);
 
@@ -104,7 +104,7 @@ async function run() {
   ffmpegArgs.push(
     '-c:v', 'libx264',
     '-preset', 'medium',
-    '-crf', '20',
+    '-crf', '16',
     '-pix_fmt', 'yuv420p',
     ...(hasAudio ? ['-c:a', 'aac', '-b:a', '192k'] : []),
     '-movflags', '+faststart',

@@ -13,9 +13,10 @@ import { chromium } from 'playwright-core';
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const AUDIO_PATH = path.resolve(process.cwd(), 'public', 'royal-wedding-chime.wav');
 const OUTPUT_MP4 = path.resolve(process.cwd(), 'Tejas & Mouli Sunset Vows Reel.mp4');
+const TEMP_MP4 = path.resolve(process.cwd(), '.Tejas & Mouli Sunset Vows Reel.tmp.mp4');
 
 const FPS = 30;
-const DURATION_MS = 28000;
+const DURATION_MS = 36000;
 const TOTAL_FRAMES = Math.round((DURATION_MS / 1000) * FPS);
 
 const CHROME_PATHS = [
@@ -123,7 +124,7 @@ async function run() {
     '-pix_fmt', 'yuv420p',
     ...(hasAudio ? ['-c:a', 'aac', '-b:a', '192k'] : []),
     '-movflags', '+faststart',
-    OUTPUT_MP4
+    TEMP_MP4
   );
 
   const ffmpeg = spawn(ffmpegPath, ffmpegArgs, { stdio: ['pipe', 'inherit', 'pipe'] });
@@ -150,22 +151,17 @@ async function run() {
     await page.goto(`${url}/reel2.html?export=1`, { waitUntil: 'networkidle' });
     await page.evaluate(async () => {
       await document.fonts.ready;
-      const iframe = document.getElementById('invite-iframe');
-      if (iframe && iframe.contentDocument) {
-        const doc = iframe.contentDocument;
-        await doc.fonts.ready;
-        const imgs = Array.from(doc.querySelectorAll('img'));
-        await Promise.all(
-          imgs.map((img) =>
-            img.complete
-              ? Promise.resolve()
-              : new Promise((res) => {
-                  img.addEventListener('load', res, { once: true });
-                  img.addEventListener('error', res, { once: true });
-                })
-          )
-        );
-      }
+      const imgs = Array.from(document.querySelectorAll('img'));
+      await Promise.all(
+        imgs.map((img) =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      );
     });
 
     console.log(`Rendering ${TOTAL_FRAMES} frames at 1080x1920 (${FPS}fps) for Reel 2...`);
@@ -181,6 +177,7 @@ async function run() {
 
     ffmpeg.stdin.end();
     await ffmpegDone;
+    fs.renameSync(TEMP_MP4, OUTPUT_MP4);
     console.log(`Generated Sunset Vows MP4 Reel: ${OUTPUT_MP4}`);
   } finally {
     await browser.close();
