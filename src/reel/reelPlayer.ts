@@ -324,6 +324,9 @@ export function initReelMode(options?: {
   const palaceImg = root.querySelector<HTMLElement>('#reel-palace');
   const leftElephant = root.querySelector<HTMLElement>('#reel-elephant-left');
   const rightElephant = root.querySelector<HTMLElement>('#reel-elephant-right');
+  const foliageTr = root.querySelector<HTMLElement>('.reel-foliage-tr');
+  const foliageMl = root.querySelector<HTMLElement>('.reel-foliage-ml');
+  const lanterns = Array.from(root.querySelectorAll<HTMLElement>('.reel-lantern-img'));
 
   const sceneEls = Array.from(root.querySelectorAll<HTMLElement>('[data-reel-scene]'));
   const animEls = new Map<string, HTMLElement>();
@@ -386,14 +389,38 @@ export function initReelMode(options?: {
     }
     if (leftElephant) {
       const e1 = easeOutCubic((currentTimeMs - 400) / 1400);
+      const bob1 = Math.sin(currentTimeMs * 0.0024) * 2.5 * e1;
+      const nod1 = Math.sin(currentTimeMs * 0.0019) * 1.6 * e1;
       leftElephant.style.opacity = String(e1);
-      leftElephant.style.transform = `translate3d(${(1 - e1) * -36}px, 0, 0)`;
+      leftElephant.style.transformOrigin = 'bottom center';
+      leftElephant.style.transform = `translate3d(${(1 - e1) * -36}px, ${bob1}px, 0) rotate(${nod1}deg)`;
     }
     if (rightElephant) {
       const e2 = easeOutCubic((currentTimeMs - 400) / 1400);
+      const bob2 = Math.sin(currentTimeMs * 0.0024 + 1.4) * 2.5 * e2;
+      const nod2 = Math.sin(currentTimeMs * 0.0019 + 1.4) * 1.6 * e2;
       rightElephant.style.opacity = String(e2);
-      rightElephant.style.transform = `scaleX(-1) translate3d(${(1 - e2) * -36}px, 0, 0)`;
+      rightElephant.style.transformOrigin = 'bottom center';
+      rightElephant.style.transform = `scaleX(-1) translate3d(${(1 - e2) * -36}px, ${bob2}px, 0) rotate(${nod2}deg)`;
     }
+
+    // Gentle breeze sway on side bougainvillea branches & hanging brass lanterns
+    if (foliageTr) {
+      const swayTr = Math.sin(currentTimeMs * 0.0018) * 2.4;
+      const bobTr = Math.cos(currentTimeMs * 0.0014) * 2;
+      foliageTr.style.transformOrigin = 'top right';
+      foliageTr.style.transform = `translate3d(0, ${bobTr}px, 0) rotate(${swayTr}deg)`;
+    }
+    if (foliageMl) {
+      const swayMl = Math.sin(currentTimeMs * 0.0016 + 1.1) * 2.2;
+      const bobMl = Math.cos(currentTimeMs * 0.0013 + 0.7) * 2;
+      foliageMl.style.transformOrigin = 'center left';
+      foliageMl.style.transform = `translate3d(0, ${bobMl}px, 0) rotate(${swayMl}deg)`;
+    }
+    lanterns.forEach((lantern, idx) => {
+      const swayL = Math.sin(currentTimeMs * 0.0015 + idx * 0.85) * 1.8;
+      lantern.style.transform = `rotate(${swayL}deg)`;
+    });
 
     // Ganesha apex motif appears from Scene 2 onward (8500ms -> 38000ms)
     const ganeshaIn = currentTimeMs >= 8500 ? easeOutCubic((currentTimeMs - 8500) / 700) : 0;
@@ -404,8 +431,15 @@ export function initReelMode(options?: {
     // Scene 1 animations (0 - 8500ms)
     const s1OutStart = 7800;
     const s1OutEnd = 8500;
-    const s1Logo = fadeWindow(currentTimeMs, 400, 1100, s1OutStart, s1OutEnd);
-    setAnim('s1-logo', s1Logo, 0, 0.85 + 0.15 * s1Logo);
+    const s1Logo = fadeWindow(currentTimeMs, 350, 1200, s1OutStart, s1OutEnd);
+    const s1LogoPulse = 1 + 0.04 * Math.sin(currentTimeMs * 0.0035);
+    const s1LogoTilt = Math.sin(currentTimeMs * 0.0022) * 2.8;
+    const s1LogoEl = animEls.get('s1-logo');
+    if (s1LogoEl) {
+      s1LogoEl.style.opacity = String(clamp01(s1Logo));
+      s1LogoEl.style.transform = `translate3d(0, ${(1 - s1Logo) * -10}px, 0) scale(${(0.7 + 0.3 * s1Logo) * s1LogoPulse}) rotate(${(1 - s1Logo) * -12 + s1LogoTilt}deg)`;
+      s1LogoEl.style.filter = `drop-shadow(0 3px ${8 + 6 * Math.sin(currentTimeMs * 0.004)}px rgba(200, 155, 60, 0.45))`;
+    }
     const s1Inv = fadeWindow(currentTimeMs, 700, 1400, s1OutStart, s1OutEnd);
     setAnim('s1-invocation', s1Inv, (1 - s1Inv) * 12);
     const s1Kick = fadeWindow(currentTimeMs, 1100, 1800, s1OutStart, s1OutEnd);
@@ -502,7 +536,14 @@ export function initReelMode(options?: {
     setAnim('s6-div', s6G);
     setAnim('s6-nogifts', s6G, (1 - s6G) * 10);
     const s6Logo = fadeWindow(currentTimeMs, 41800, 42800, 44500, 45000);
-    setAnim('s6-logo', s6Logo, (1 - s6Logo) * 8, 0.82 + 0.18 * s6Logo);
+    const s6LogoPulse = 1 + 0.04 * Math.sin(currentTimeMs * 0.0035);
+    const s6LogoTilt = Math.sin(currentTimeMs * 0.0022) * 2.8;
+    const s6LogoEl = animEls.get('s6-logo');
+    if (s6LogoEl) {
+      s6LogoEl.style.opacity = String(clamp01(s6Logo));
+      s6LogoEl.style.transform = `translate3d(0, ${(1 - s6Logo) * 10}px, 0) scale(${(0.7 + 0.3 * s6Logo) * s6LogoPulse}) rotate(${(1 - s6Logo) * -12 + s6LogoTilt}deg)`;
+      s6LogoEl.style.filter = `drop-shadow(0 3px ${8 + 6 * Math.sin(currentTimeMs * 0.004)}px rgba(200, 155, 60, 0.45))`;
+    }
   };
 
   const syncAudioLabel = (): void => {
