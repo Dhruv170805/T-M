@@ -10,8 +10,6 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         reel: resolve(__dirname, 'reel.html'),
-        reel2: resolve(__dirname, 'reel2.html'),
-        sunsetVows: resolve(__dirname, 'sunset-vows.html'),
       },
     },
   },
